@@ -81,4 +81,5 @@ def test_main_with_uri_out(spark, tiny_inputs, tmp_path):  # noqa: F811
                    "--partitions", str(TEST_PARTITIONS), "--out", _uri(ana_out),
                    "--master", "local[2]"])
     assert (ana_out / "top20_ratio.csv").is_file() and (ana_out / "ratio_sensitivity.md").is_file()
+    assert "(67453)" in (ana_out / "top20_ppr.md").read_text(encoding="utf-8")   # --source title
     assert spark.conf.get("spark.sql.shuffle.partitions") == str(TEST_PARTITIONS)

@@ -13,7 +13,7 @@ which prints the `gcloud` commands without running them, so you can review a who
 | Decision | Choice | Why |
 |---|---|---|
 | Cluster sizes | 1 master + 2, 4 or 6 workers | Rule 11: at most 32 vCPU **including the master**. The largest cluster is 7 × 4 = 28 vCPU. |
-| Machine type | `n2-standard-4` (4 vCPU, 16 GB) for the master and every worker | All three configs use identical hardware per node. N2 runs on a fixed CPU platform family, so timings are reproducible. E2 is cheaper, but its VMs can land on different CPU platforms from run to run. You can switch with `WORKER_MACHINE_TYPE`. |
+| Machine type | `n2-standard-4` (4 vCPU, 16 GB) for the master and every worker | All three configs use identical hardware per node. N2 gives more consistent performance than E2, though it can still land on different Intel generations, so `dataproc_run.sh` records the CPU platform of every VM in `results/cloud/<N>w/cpu_platform_*.csv`. E2 is cheaper, but its VMs can land on different CPU platforms from run to run. You can switch with `WORKER_MACHINE_TYPE`. |
 | Workers | Primary, non-preemptible only (`--num-secondary-workers=0`) | `localCheckpoint` keeps the blocks on the executors. If an executor is lost, the lineage is gone and the job aborts. |
 | Image | `2.2-debian12`: Spark 3.5.x, Java 11, Python 3.11 **(verify)** | Same Spark minor version as the local Spark 3.5.10. Each run records the exact `spark.version` in `run_info.json` and in the plan header. |
 | Disks | 100 GB `pd-balanced` on every node | Identical across configs. `pd-standard` throughput scales with size and would make shuffles slow. |
@@ -202,6 +202,21 @@ Other options are set through environment variables or the env file:
   records AQE, auto-broadcast, `shuffle.partitions`, the Spark version and the partitioning of
   `links`, `nodes` and the ranks after the last iteration.
 
+### Troubleshooting
+
+- **Every job fails at SparkContext start with "Log directory ... does not exist":** the
+  `spark-events/.keep` placeholder was not accepted as a directory. Remove the
+  `spark:spark.eventLog.dir` and `spark:spark.history.fs.logDirectory` lines from
+  `cluster_properties` in `scripts/dataproc_common.sh` and use the image defaults. The event
+  logs then go to Dataproc's temp bucket.
+- **`executors` is one short of N:** YARN counted vcores and the application master took a
+  core on one worker. The cluster sets the memory-only `DefaultResourceCalculator` to avoid
+  this **(verify)**. Otherwise use `EXECUTOR_CORES=3`, the same in every config.
+- **`cores_total` is wrong but `executors` is right:** `cores_total` comes from
+  `defaultParallelism`. If the image sets `spark.default.parallelism`, add
+  `spark.default.parallelism=<4N>` to `job_properties` or relax that check.
+- **The cluster disappears mid-run:** `MAX_AGE` (4 h) was reached. Raise it when `REPEATS>1`.
+
 ## 4. How to verify a config
 
 - `run_info.json`: `executors = N`, `cores_total = 4N`, `spark_conf` shows AQE `false` and
@@ -226,7 +241,7 @@ Other options are set through environment variables or the env file:
 That gives **≈ $0.27 per node-hour**, or $0.81/h for the 2-worker cluster, $1.35/h for 4
 workers and $1.89/h for 6. Billing is per second **(verify the minimum)**.
 
-The run times below are estimated from the local 10 % run (about 6 s per iteration on 4
+Recalibrate this table from the local full-graph timings (branch `feature/full-run-local`) once they exist. The run times below are estimated from the local 10 % run (about 6 s per iteration on 4
 cores). The full graph has 10× the edges and 2.2× the pages, so a full iteration should take
 about 25–40 s on 8 cores. Each config also spends about 5 minutes on cluster creation and
 deletion.

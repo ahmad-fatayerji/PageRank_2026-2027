@@ -169,6 +169,8 @@ cluster_properties() {
     "spark:spark.sql.autoBroadcastJoinThreshold=-1"
     "yarn:yarn.nodemanager.resource.memory-mb=$YARN_NM_MEMORY_MB"
     "yarn:yarn.scheduler.maximum-allocation-mb=$YARN_NM_MEMORY_MB"
+    # Memory-only YARN accounting, so the 1-vcore AM never blocks a 4-core executor (verify).
+    "capacity-scheduler:yarn.scheduler.capacity.resource-calculator=org.apache.hadoop.yarn.util.resource.DefaultResourceCalculator"
   )
   local IFS=,
   echo "${props[*]}"
@@ -192,6 +194,12 @@ create_cluster() {
     --max-idle="$MAX_IDLE" --max-age="$MAX_AGE" \
     --properties="$(cluster_properties)" \
     --labels="app=pagerank,workers=$w"
+}
+
+# Rule 11 evidence: machine type and CPU platform of every VM of the cluster.
+record_platform() {
+  local name="$1" out="$2"
+  run_logged "$out" "${GC[@]}" compute instances list     --filter="labels.goog-dataproc-cluster-name=$name"     --format="csv(name,machineType.basename(),cpuPlatform,zone.basename())"     || warn "could not record the CPU platform of $name"
 }
 
 delete_cluster() {

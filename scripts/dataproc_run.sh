@@ -28,6 +28,9 @@ W="${1:-}"
 check_layout "$W"
 case " $WORKER_CONFIGS " in *" $W "*) ;; *) warn "$W is not in WORKER_CONFIGS ($WORKER_CONFIGS)" ;; esac
 
+if (( REPEATS > 1 )) && [[ "$MAX_AGE" == 4h ]]; then
+  warn "REPEATS=$REPEATS with MAX_AGE=4h: Dataproc deletes the cluster after 4 h even mid-job; raise MAX_AGE (e.g. 8h)"
+fi
 CLUSTER="$CLUSTER_PREFIX-${W}w"
 N_PART="$(partitions_for "$W")"
 OUT="$RESULTS_URI/${W}w"
@@ -66,6 +69,7 @@ package_code
 assert_no_cluster
 trap cleanup EXIT INT TERM
 create_cluster "$CLUSTER" "$W"
+record_platform "$CLUSTER" "$LOCAL_RESULTS/${W}w/cpu_platform_$STAMP.csv"
 
 # 10 % first (rule 9): correctness + plan proof on this Spark version before the full data.
 if [[ "${SKIP_10PCT:-0}" != 1 ]]; then
@@ -85,7 +89,7 @@ if [[ "${SKIP_FULL:-0}" != 1 ]]; then
     log "== job ${W}w_full_ratio (PPR/PR ranking from the saved ranks)"
     submit_pyspark "$CLUSTER" "$W" "$N_PART" "$LOGS/${W}w_full_ratio_$STAMP.log" \
       "$CODE/analysis.py" -- --ranks "$RANKS_URI/${W}w" --titles "$TITLES" \
-      --partitions "$N_PART" --out "$OUT/${W}w_full_ratio"
+      --partitions "$N_PART" --source 67453 --out "$OUT/${W}w_full_ratio"
   fi
 fi
 
