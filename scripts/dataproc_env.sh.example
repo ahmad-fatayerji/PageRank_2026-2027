@@ -1,0 +1,55 @@
+# Dataproc settings for scripts/dataproc_*.sh.
+#   cp scripts/dataproc_env.sh.example scripts/dataproc_env.sh    (gitignored), then edit.
+# Another file can be used with DATAPROC_ENV=/path/to/env.sh.
+# Plain shell assignments; every value below except PROJECT_ID and BUCKET has a default.
+# shellcheck shell=bash disable=SC2034
+
+# ---- project and location (required: PROJECT_ID, BUCKET)
+PROJECT_ID="my-gcp-project-id"           # gcloud projects list
+REGION="europe-west1"                    # Belgium: close to Nantes; check prices/quotas in yours
+ZONE="europe-west1-b"                    # empty = Dataproc Auto Zone placement
+BUCKET="my-gcp-project-id-pagerank"      # globally unique, no gs:// prefix
+
+# ---- cluster shape: identical per worker in the 2/4/6-worker configs (AGENTS.md rule 11)
+# Max cluster = 1 master + 6 workers = 7 x 4 = 28 vCPU <= 32 (the master counts).
+IMAGE_VERSION="2.2-debian12"             # Spark 3.5.x, Java 11, Python 3.11
+MASTER_MACHINE_TYPE="n2-standard-4"      # 4 vCPU, 16 GB
+WORKER_MACHINE_TYPE="n2-standard-4"      # 4 vCPU, 16 GB
+MASTER_VCPUS=4                           # must match the machine types (used for checks only)
+WORKER_VCPUS=4
+MAX_VCPUS=32                             # assignment cap, master included
+MASTER_BOOT_DISK_TYPE="pd-balanced"
+MASTER_BOOT_DISK_GB=100
+WORKER_BOOT_DISK_TYPE="pd-balanced"
+WORKER_BOOT_DISK_GB=100
+CLUSTER_PREFIX="pagerank"                # clusters: pagerank-prep, pagerank-2w, -4w, -6w
+MAX_IDLE="30m"                           # safety net: Dataproc deletes an idle cluster
+MAX_AGE="4h"                             # safety net: Dataproc deletes the cluster after this
+YARN_NM_MEMORY_MB=12288                  # YARN memory per worker (of 16 GB; rest: OS + daemons)
+
+# ---- executor layout, pinned (no dynamic allocation): 1 executor per worker, 4 cores
+EXECUTORS_PER_WORKER=1
+EXECUTOR_CORES=4
+EXECUTOR_MEMORY="8g"
+EXECUTOR_MEMORY_OVERHEAD="2g"            # 8g + 2g + 1g YARN AM <= YARN_NM_MEMORY_MB
+DRIVER_MEMORY="8g"                       # driver runs on the master (client mode)
+PARTITIONS_PER_CORE=3                    # n = 3 x total executor cores: 24 / 48 / 72
+# PARTITIONS=48                          # uncomment to force n for every config
+
+# ---- experiments
+WORKER_CONFIGS="2 4 6"                   # dataproc_all.sh
+REPEATS=1                                # full-data PR and PPR runs per config (2-3 for variance)
+MODES="pr ppr"                           # one job per mode: prep timed separately for each
+EXPLAIN_FULL=1                           # --explain on full-data jobs too (outside timed window)
+ANALYSIS_WORKERS="6"                     # configs that save ranks + run the PPR/PR ratio job
+BONUS_2008=0                             # 1: fetch/convert 2008 and run it on BONUS_WORKERS
+BONUS_WORKERS="6"
+
+# ---- data
+DATA_SOURCE="cluster"                    # cluster: the prep cluster fetches from Zenodo into GCS
+                                         # local:   upload $DATA_DIR/raw/*.gz from this machine
+DATA_DIR="/d/Codebase/PageRank_data"     # only for DATA_SOURCE=local
+SAMPLE_FRACTION=0.1
+SAMPLE_SEED=42
+CONVERT_PARTITIONS=64
+PREP_WORKERS=2

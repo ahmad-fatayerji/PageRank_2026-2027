@@ -172,6 +172,7 @@ There is a single function, `run_pagerank(spark, links, v_mode, iters=20, num_pa
     - `run_info.json` records the config, the chosen τ and the plan check.
 - Run on the 10% sample with 2 local workers. Validate the top-20 sanity (expect pages like United States and France in PR, and Pays de la Loire/Loire-Atlantique-like pages in PPR), the sum-to-one log, and the plan.
 - Try the **full dataset locally once**, if memory allows, to find memory and partition settings before paying for cloud time. Local timings are **not** used for the 2/4/6 comparison.
+  - **Done** (`results/local_full/`): 2 workers × (6 cores, 6 GB), 5 GB executors, 3 GB driver, n = 128. Prep 77 s, about 28 s per iteration, max |1−Σr| = 1.8e-12, 1 Exchange per iteration. n = 32 with 2 GB executors had run out of memory in the preparation.
 
 ## Phase 5: README skeleton (filled in progressively)
 1. Group names (max 3) and the repo URL.
@@ -197,7 +198,16 @@ README.md, PLAN.md, AGENTS.md, .gitignore
 
 ---
 
-## Phase 6 (later): Cloud on GCP Dataproc (outline only)
+## Phase 6 (later): Cloud on GCP Dataproc
+Runbook: [`docs/cloud.md`](docs/cloud.md). Scripts: `scripts/dataproc_{setup,prepare,run,collect,all}.sh`, settings in `scripts/dataproc_env.sh` (from the `.example`), all with `DRY_RUN=1`.
+Decisions taken (branch `feature/dataproc-scripts`):
+- `n2-standard-4` master and workers, image `2.2-debian12`, 100 GB pd-balanced, primary workers only, `--max-idle 30m --max-age 4h`.
+- Pinned executors: 1 per worker × 4 cores, 8g + 2g overhead, dynamic allocation off; `n = 3 × cores` (24/48/72). The script checks `executors`/`cores_total` in `run_info.json`.
+- 10 % `--mode both --explain` sanity job first on each config, then separate `--mode pr` and `--mode ppr` full jobs (prep timed per mode).
+- `.gz` streamed Zenodo → GCS by a job on the prep cluster (`scripts/dataproc_fetch.py`, MD5 checked), converted once there.
+- Outputs to `gs://` through `src/remote_io.py`, pulled into `results/cloud/<N>w/`.
+
+Original outline:
 - **Bucket:** upload the raw `.gz` once, run `prepare_data.py` once on Dataproc, and keep the Parquet (full data and 10%) in GCS.
 - **Cluster shapes, same hardware per worker:**
   - The 32-vCPU quota must cover the master as well as the workers. 6 workers × 4 vCPU (`n2-standard-4` or `e2-standard-4`) + a 4-vCPU master = 28 vCPU, which fits.
@@ -206,6 +216,7 @@ README.md, PLAN.md, AGENTS.md, .gitignore
 - `scripts/dataproc_*.sh`: create the cluster, submit the jobs (`gcloud dataproc jobs submit pyspark`), collect timings and the explain output to GCS, then delete the cluster to save credits.
 - Run the 10% data first, then the full data, for PR and PPR on each cluster size. Capture Spark UI and history-server screenshots.
 - **Bonus:** download the 2008 snapshot, check that id 67453 is still Nantes there, rerun both computations, and compare.
+  - **Done locally** (`results/bonus_2008/`, `docs/bonus_2008.md`). The MD5 matches, and 67453 is "Nantes" in 2008 (out/in degree 162/705). PR and PPR ran on the local 2-worker cluster with n = 64: max |1−Σr| = 8.6e-13, 1 Exchange per iteration.
 
 ## Verification checklist
 - [ ] `pytest` passes in the container: numpy exact match, networkx match, Σr = 1, and 1 Exchange.
