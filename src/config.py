@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 
+from pyspark import SparkConf
 from pyspark.sql import SparkSession
 
 DEFAULT_MASTER = "local[*]"
@@ -30,13 +31,18 @@ def get_spark(app_name: str, num_partitions: int, master: str | None = None,
               extra_conf: dict[str, str] | None = None) -> SparkSession:
     """Build (or reuse) a SparkSession with the mandatory settings applied.
 
-    master: explicit master URL; defaults to env SPARK_MASTER, else ``local[*]``.
+    master: explicit master URL; defaults to env SPARK_MASTER, else the master already set by
+        ``spark-submit --master`` (e.g. yarn on Dataproc), else ``local[*]``.
     extra_conf: additional settings; they can never override the mandatory ones.
     """
-    master = master or os.environ.get("SPARK_MASTER") or DEFAULT_MASTER
+    master = master or os.environ.get("SPARK_MASTER")
+    if master is None and not SparkConf().contains("spark.master"):
+        master = DEFAULT_MASTER          # plain `python ...`: no spark-submit master to keep
     confs = {**(extra_conf or {}), **required_confs(num_partitions)}
 
-    builder = SparkSession.builder.appName(app_name).master(master)
+    builder = SparkSession.builder.appName(app_name)
+    if master is not None:               # never override spark-submit's --master with local[*]
+        builder = builder.master(master)
     for key, value in confs.items():
         builder = builder.config(key, value)
     spark = builder.getOrCreate()
