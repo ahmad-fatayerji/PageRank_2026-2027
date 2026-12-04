@@ -386,6 +386,7 @@ def justification(res: AnalysisResult, num_pages: int, k: int = TOP_K) -> str:
 def main(argv=None) -> int:
     """Re-run the analysis from ranks saved by ``src/main.py --save-ranks`` (no PageRank rerun)."""
     from src.config import get_spark
+    from src.remote_io import exists, is_remote, join, remove_staging, staging_dir, upload_tree
 
     ap = argparse.ArgumentParser(description="PR/PPR rankings from saved rank tables")
     ap.add_argument("--ranks", required=True, help="dir with pr/ and ppr/ Parquet (id, r)")
@@ -394,6 +395,7 @@ def main(argv=None) -> int:
     ap.add_argument("--partitions", type=int, default=16)
     ap.add_argument("--tau", default=None, help="force tau (k/N, k/Nreach, topK or a number)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--source", type=int, default=67453, help="PPR source id (table title only)")
     ap.add_argument("--master", default=None)
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -401,8 +403,8 @@ def main(argv=None) -> int:
     spark = get_spark("pagerank-analysis", n, master=args.master)
 
     def load(name):
-        path = os.path.join(args.ranks, name)
-        if not os.path.exists(path) and not path.startswith(("gs://", "hdfs://")):
+        path = join(args.ranks, name)
+        if not exists(spark, path):
             return None
         df = spark.read.parquet(path).select("id", "r")
         # Re-read ranks lost their partitioning: one repartition per table (offline analysis).
@@ -411,7 +413,16 @@ def main(argv=None) -> int:
     pr, ppr = load("pr"), load("ppr")
     num_pages = args.num_pages or (pr or ppr).count()
     titles = spark.read.parquet(args.titles) if args.titles else None
-    res = analyse(pr, ppr, titles, num_pages, args.out, tau_spec=args.tau)
+    # A URI --out (gs://... on Dataproc): write on the driver, then upload (see src/remote_io.py).
+    stage = staging_dir("pagerank-analysis-") if is_remote(args.out) else None
+    try:
+        res = analyse(pr, ppr, titles, num_pages, stage or args.out, tau_spec=args.tau,
+                      source_id=args.source if ppr is not None else None)
+        if stage:
+            upload_tree(spark, stage, args.out)
+    finally:
+        if stage:
+            remove_staging(stage)
     print("wrote", ", ".join(res.files), "to", args.out)
     return 0
 

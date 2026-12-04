@@ -30,3 +30,7 @@ credentials*.json
 Thumbs.db
 .idea/
 .vscode/
+
+# Dataproc (scripts/dataproc_*.sh): real settings and local build/staging artefacts
+scripts/dataproc_env.sh
+build/

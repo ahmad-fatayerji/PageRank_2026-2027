@@ -10,6 +10,10 @@ Outputs (``--out``, default ``results``):
   <timings> (default <out>/timings.csv): one row per mode, prep separated from iterations.
 Optionally ``--save-ranks DIR``: full (id, r) tables as Parquet in DIR/pr, DIR/ppr (not in git).
 
+``--out`` may be a URI (``gs://bucket/results/6w`` on Dataproc): the files are then written on
+the driver and uploaded at the end (src/remote_io.py), and the timings default to one CSV per
+run, ``<out>/<run-label>/timings.csv`` (an object store cannot append; the cloud scripts merge).
+
 The links are read once and prepared once with :func:`src.pagerank.prepare_graph` (the only
 place that partitions them); with ``--mode both`` PR and PPR share that prepared graph.
 """
@@ -30,6 +34,8 @@ from src.config import get_spark
 from src.explain_iteration import (check_single_exchange, count_exchanges, explain_string,
                                    output_partitioning)
 from src.pagerank import DEFAULT_ITERS, NANTES_ID, prepare_graph, run_pagerank
+from src.remote_io import (download_file, is_remote, join, remove_staging, staging_dir,
+                           upload_file, upload_tree)
 from src.timing import append_timings, timing_row, utc_now, write_iterations
 
 log = logging.getLogger("main")
@@ -49,8 +55,11 @@ def parse_args(argv=None) -> argparse.Namespace:
                     help="worker nodes, for the timings (default: detected executors)")
     ap.add_argument("--cores", type=int, default=None,
                     help="total executor cores, for the timings (default: detected)")
-    ap.add_argument("--out", default="results", help="results root folder")
-    ap.add_argument("--timings", default=None, help="timings CSV (default: <out>/timings.csv)")
+    ap.add_argument("--out", default="results",
+                    help="results root folder, local or a URI such as gs://bucket/results")
+    ap.add_argument("--timings", default=None,
+                    help="timings CSV, appended to (default: <out>/timings.csv for a local --out, "
+                         "<out>/<run-label>/timings.csv for a URI --out)")
     ap.add_argument("--tau", default=None,
                     help="force the PPR threshold (k/N, k/Nreach, topK or a number)")
     ap.add_argument("--top", type=int, default=20)
@@ -95,12 +104,40 @@ def _plan_header(mode: str, it: int, n: int, args, graph, spark, exchange: str, 
 
 
 def run(args: argparse.Namespace, spark: SparkSession) -> dict:
-    n = args.partitions
+    """Run the job; with a URI ``--out``/``--timings`` (gs://...), write locally then upload.
+
+    A URI ``--out`` (Dataproc: gs://bucket/results/<N>w) is staged in a temporary folder on the
+    driver and copied file by file at the end, also when the job fails (partial evidence).
+    A URI timings file is downloaded first if it exists, appended to, and uploaded again.
+    """
     run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
     args.run_label = args.run_label or run_id
-    out_dir = os.path.join(args.out, args.run_label)
-    timings_path = args.timings or os.path.join(args.out, "timings.csv")
+    remote_out = is_remote(args.out)
+    stage = staging_dir() if remote_out else None
+    out_dir = os.path.join(stage or args.out, args.run_label)
+    final_out_dir = join(args.out, args.run_label)
+    timings_path = args.timings or (join(final_out_dir, "timings.csv") if remote_out
+                                    else os.path.join(args.out, "timings.csv"))
+    tstage = staging_dir("pagerank-timings-") if is_remote(timings_path) else None
+    local_timings = os.path.join(tstage, "timings.csv") if tstage else timings_path
+    if tstage:
+        download_file(spark, timings_path, local_timings)       # keep earlier rows (append)
     os.makedirs(out_dir, exist_ok=True)
+    try:
+        return _run(args, spark, run_id, out_dir, final_out_dir, local_timings, timings_path)
+    finally:
+        if stage:
+            upload_tree(spark, out_dir, final_out_dir)
+            remove_staging(stage)
+        if tstage:
+            if os.path.exists(local_timings):
+                upload_file(spark, local_timings, timings_path)
+            remove_staging(tstage)
+
+
+def _run(args: argparse.Namespace, spark: SparkSession, run_id: str, out_dir: str,
+         final_out_dir: str, local_timings: str, timings_path: str) -> dict:
+    n = args.partitions
     timestamp = utc_now()
 
     # ---- data preparation (rule 12): read Parquet + partition + materialise, timed alone
@@ -148,7 +185,7 @@ def run(args: argparse.Namespace, spark: SparkSession) -> dict:
             plans[mode] = {"exchanges": count_exchanges(captured["formatted"]), "exchange": exchange,
                            "file": os.path.basename(path)}
             log.info("[%s] explain: exactly 1 Exchange (%s) -> %s", mode, exchange, path)
-    append_timings(timings_path, rows)
+    append_timings(local_timings, rows)
 
     # ---- rankings (after the timed iterations)
     t1 = time.perf_counter()
@@ -176,7 +213,7 @@ def run(args: argparse.Namespace, spark: SparkSession) -> dict:
                   for m, r in results.items()},
         "tau": ({"spec": ana.chosen.spec, "value": ana.chosen.tau, "kept": ana.chosen.kept,
                  "n_reach": ana.num_reach, "reason": ana.reason} if ana.chosen else None),
-        "plans": plans, "files": ana.files, "timings": timings_path,
+        "plans": plans, "files": ana.files, "timings": timings_path, "out": final_out_dir,
         "spark_conf": {k: spark.conf.get(k) for k in (
             "spark.sql.adaptive.enabled", "spark.sql.autoBroadcastJoinThreshold",
             "spark.sql.shuffle.partitions")},
