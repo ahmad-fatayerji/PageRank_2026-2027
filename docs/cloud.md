@@ -241,7 +241,8 @@ Other options are set through environment variables or the env file:
 That gives **≈ $0.27 per node-hour**, or $0.81/h for the 2-worker cluster, $1.35/h for 4
 workers and $1.89/h for 6. Billing is per second **(verify the minimum)**.
 
-Recalibrate this table from the local full-graph timings (branch `feature/full-run-local`) once they exist. The run times below are estimated from the local 10 % run (about 6 s per iteration on 4
+The local full-graph run (`results/local_full/`) took about 28 s per iteration on 12 local cores,
+which is in line with the estimate below. The run times below were estimated from the local 10 % run (about 6 s per iteration on 4
 cores). The full graph has 10× the edges and 2.2× the pages, so a full iteration should take
 about 25–40 s on 8 cores. Each config also spends about 5 minutes on cluster creation and
 deletion.
