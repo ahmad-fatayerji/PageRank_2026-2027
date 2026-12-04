@@ -42,6 +42,26 @@ Run everything from **Git Bash**. `make` (GNU make, e.g. `choco install make`) i
 - Every session is created through `src/config.get_spark(app, n)`, which always sets
   `spark.sql.adaptive.enabled=false`, `spark.sql.autoBroadcastJoinThreshold=-1` and `spark.sql.shuffle.partitions=n`.
 
+### The PageRank job (`src/main.py`)
+```bash
+make up WORKERS=2
+make submit ARGS="--input /data/parquet/links_10pct --titles /data/parquet/titles --mode both \
+  --iters 20 --partitions 16 --run-label local_10pct --explain --nodes 2"
+```
+- The links are read and prepared once by `prepare_graph`. With `--mode both`, PR and PPR share that preparation.
+- `--explain` saves the plan of iteration 2 and asserts that it has a single `Exchange hashpartitioning(dst, n)`.
+- `--nodes` and `--cores` are metadata for the timings. By default they are detected from the running executors.
+- Outputs:
+  - `results/<run-label>/`: `top20_pr`, `top20_ppr` and `top20_ratio` as `.csv` and `.md`, plus `ratio_sensitivity.md`, `iterations_<mode>.csv` (Σr, |1−Σr|, D and seconds per iteration), `plan_iteration_<mode>.txt` and `run_info.json`.
+  - `results/timings.csv`: one row per run and mode.
+- `--save-ranks DIR` writes the full rank tables as Parquet, which are not committed. `python3 -m src.analysis --ranks DIR ...` then recomputes the rankings, for example with another `--tau`, without rerunning PageRank.
+- `results/timings.csv` columns:
+  - `prep_s`: read Parquet, partition and materialise links and nodes.
+  - `prep_shared`: true when PR and PPR reused the same preparation. Count `prep_s` once per run.
+  - `init_s`: v, r = v and the first Σr check.
+  - `iter_1..iter_20`: the wall time of each iteration (step, eager checkpoint, Σr and D job).
+  - `iter_mean_s`, `iter_total_s` and `total_s` (= prep + init + iterations).
+
 ## Data preparation
 _TODO: gz → Parquet, cleaning choices, 10% sample_
 

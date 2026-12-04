@@ -206,6 +206,7 @@ def main(argv=None, stop: bool = False) -> dict:
     args = parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     spark = get_spark(f"pagerank-{args.mode}", args.partitions, master=args.master)
+    spark.sparkContext.setLogLevel("WARN")      # keep the job's own sum r / timing log readable
     try:
         return run(args, spark)
     finally:
