@@ -1,8 +1,8 @@
 # PageRank and Personalized PageRank from Nantes on Wikipedia (PySpark DataFrames)
 
-**Group:** TODO — add names
-**Source code:** https://github.com/ahmad-fatayerji/PageRank_2026-2027
-**Course:** Large Scale Data Management 2026-2027 (P. Molli)
+- **Group:** TODO — add names
+- **Source code:** https://github.com/ahmad-fatayerji/PageRank_2026-2027
+- **Course:** Large Scale Data Management 2026-2027 (P. Molli)
 
 We compute PageRank (PR) and Personalized PageRank (PPR) from **Nantes** (page id 67453) on the English Wikipedia link graph of 2018-03-01 (WikiLinkGraphs). The code uses the **PySpark DataFrame API only**: no RDDs and no GraphFrames. It runs exactly 20 iterations from r = v. The links ⋈ ranks join is co-partitioned, so each iteration has **one Exchange**, the `groupBy(dst)`. The lineage is cut at every iteration with `localCheckpoint(eager=True)`.
 
@@ -213,22 +213,22 @@ A page with a tiny PPR can still get a large ratio if its PR is tiny too. Such a
 
 **The rule was fixed before looking at results:** take the smallest τ on the grid {1, 10, 100, 1000}/N whose top 20 shares at least 15 of its 20 pages with the top 20 of the next, 10× larger τ. On the full graph, it picks **τ = 1/N**.
 
-Sensitivity table (excerpt of [`results/local_full/ratio_sensitivity.md`](results/local_full/ratio_sensitivity.md)). N_reach = 7,805,674 pages have PPR > 0.
+Sensitivity table (excerpt of [`results/local_full/ratio_sensitivity.md`](results/local_full/ratio_sensitivity.md)). N_reach = 7,805,674 pages have PPR > 0. "Overlap with next tau" is the stability criterion of the rule; "low-PPR pages" have PPR < 10/N.
 
-| tau | value | pages kept | PPR mass kept | overlap with chosen top-20 | min PPR x N in top-20 |
-|---|---:|---:|---:|---:|---:|
-| 0 | 0.000e+00 | 7,805,674 | 1.0000 | 20/20 | 3,026.4 |
-| 1/N **(chosen)** | 7.307e-08 | 876,341 | 0.9371 | 20/20 | 3,026.4 |
-| 10/N | 7.307e-07 | 137,653 | 0.7819 | 20/20 | 3,026.4 |
-| 100/N | 7.307e-06 | 12,501 | 0.5394 | 20/20 | 3,026.4 |
-| 1000/N | 7.307e-05 | 846 | 0.3516 | 20/20 | 3,026.4 |
-| 10000/N | 7.307e-04 | 13 | 0.1653 | 1/13 | 10,466.8 |
-| 10/Nreach | 1.281e-06 | 81,422 | 0.7280 | 20/20 | 3,026.4 |
-| top1000 | 5.900e-05 | 1,000 | 0.3616 | 20/20 | 3,026.4 |
+| tau | value | pages kept | PPR mass kept | overlap with chosen top-20 | overlap with next tau | min PPR x N in top-20 | low-PPR pages in top-20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.000e+00 | 7,805,674 | 1.0000 | 20/20 | 20 | 3,026.4 | 0 |
+| 1/N **(chosen)** | 7.307e-08 | 876,341 | 0.9371 | 20/20 | 20 | 3,026.4 | 0 |
+| 10/N | 7.307e-07 | 137,653 | 0.7819 | 20/20 | 20 | 3,026.4 | 0 |
+| 100/N | 7.307e-06 | 12,501 | 0.5394 | 20/20 | 20 | 3,026.4 | 0 |
+| 1000/N | 7.307e-05 | 846 | 0.3516 | 20/20 | 1 | 3,026.4 | 0 |
+| 10000/N | 7.307e-04 | 13 | 0.1653 | 1/13 | 1 | 10,466.8 | 0 |
+| 10/Nreach | 1.281e-06 | 81,422 | 0.7280 | 20/20 | 20 | 3,026.4 | 0 |
+| top1000 | 5.900e-05 | 1,000 | 0.3616 | 20/20 | - | 3,026.4 | 0 |
 
 - **Why τ hardly matters here.** Every page has PR ≥ (1 − d)/N, so PPR/PR ≤ PPR·N/(1 − d). The 20th ratio is 5,241.9, so a page needs PPR > 786/N to enter the top 20. Every τ below that bound gives the same list, as the table confirms from τ = 0 up to 1000/N.
 - **When it matters.** At τ = 10000/N, only 13 pages pass. The "ratio" list then degenerates into the PPR hubs (Communes of the Loire-Atlantique department, Loire-Atlantique, Loire …), down to United States with a ratio of about 1.
-- **Why we keep it.** τ = 1/N is explicit, as rule 6 asks. It removes the 6.9 M reachable pages with less than the average share, which hold 6.3 % of the PPR mass, and it costs nothing in the top 20. On the 10 % sample and on 2008, the same rule also picks 1/N.
+- **Why we keep it.** τ = 1/N is explicit, as the assignment asks. It removes the 6.9 M reachable pages with less than the average share, which hold 6.3 % of the PPR mass, and it costs nothing in the top 20. On the 10 % sample and on 2008, the same rule also picks 1/N.
 
 ### 4.4 Effect of the redirect-like pages
 
@@ -242,7 +242,7 @@ Sensitivity table (excerpt of [`results/local_full/ratio_sensitivity.md`](result
 
 ## 5. Execution times
 
-Rule 12 asks for **data preparation** (read Parquet, split, partition and materialise links and nodes) separately from the **per-iteration** time, for PR and for PPR. `src/timing.py` writes these to `timings.csv`, one row per (run, mode):
+The assignment asks for **data preparation** (read Parquet, split, partition and materialise links and nodes) separately from the **per-iteration** time, for PR and for PPR. `src/timing.py` writes these to `timings.csv`, one row per (run, mode):
 
 - `prep_s` is the preparation.
 - `init_s` is v, r = v and the first Σr check.
@@ -268,7 +268,7 @@ The cloud runs are **prepared but not executed yet**: scripts in `scripts/datapr
 | 6 | 28 | 24 | 72 | PR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
 | 6 | 28 | 24 | 72 | PPR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
 
-The results will be collected into `results/cloud/` (`bash scripts/dataproc_all.sh`, then `dataproc_collect.sh`).
+The results will be collected into `results/cloud/` (`bash scripts/dataproc_all.sh`, then `dataproc_collect.sh`). Spark UI screenshots (SQL tab of one iteration, Executors tab) will be taken during those runs.
 
 ### 5.2 Local development runs (NOT part of the comparison)
 
@@ -293,7 +293,7 @@ These runs used the local Docker standalone cluster: 2 workers in a single Docke
 
 ### 6.1 The plan of one iteration (full 2018 graph)
 
-This is the physical plan of **PR iteration 2** in the full-graph run. It was saved by `src/main.py --explain` after the iteration had been checkpointed and timed. The excerpt is trimmed; the full file is [`results/local_full/plan_iteration_pr.txt`](results/local_full/plan_iteration_pr.txt), and the PPR plan, [`plan_iteration_ppr.txt`](results/local_full/plan_iteration_ppr.txt), is identical in structure.
+This is the physical plan of **PR iteration 2** in the full-graph run. It was saved by `src/main.py --explain` after the iteration had been checkpointed and timed. The excerpt is trimmed; the full file is [`results/local_full/plan_iteration_pr.txt`](results/local_full/plan_iteration_pr.txt), and the PPR plan, [`plan_iteration_ppr.txt`](results/local_full/plan_iteration_ppr.txt), has the same operator tree.
 
 ```
 # Physical plan of PR iteration 2, run 'local_full', generated by src/main.py --explain
@@ -470,7 +470,7 @@ The graph grew 3.7× in pages and 3.3× in links in ten years. The redirect-like
 | 10 | Machines of the Isle of Nantes | 7,791.3 | Paul-Louis Rossi | 7,317.5 |
 
 - **The same mechanism.** In both years, the top of the ratio list is pages reached almost only through the Nantes article. Ranks 2–5 in 2008 and 2–4 in 2018 have exactly the PPR and PR of a page whose only in-link is Nantes. Nantes had 162 out-links in 2008 against 585 in 2018, so each such page got a larger share in 2008.
-- **Different pages.** Only Nantes and Passage Pommeraye are in both ratio top 20s. 2008 names the mayor of the time, Jean-Marc Ayrault; 2018 names Johanna Rolland. Several 2008 titles look renamed or merged by 2018: "Castle of the Dukes of Brittany" became "Château des Ducs de Bretagne", and "Lucy Schwob" is Claude Cahun's birth name.
+- **Different pages.** Only Nantes and Passage Pommeraye are in both ratio top 20s. 2008 names the mayor of the time, Jean-Marc Ayrault; 2018 names Johanna Rolland. Several 2008 titles look renamed or merged by 2018: "Castle of the Dukes of Brittany" appears to have become "Château des Ducs de Bretagne" (a reading of ranks and titles, not a check against the move log), and "Lucy Schwob" is Claude Cahun's birth name.
 - **PPR.** Ten pages are in both PPR top 20s: Nantes, Departments of France, Communes of France, Paris, Loire-Atlantique, Brittany, Pays de la Loire, Latin, United States and Germany. Nantes keeps 17.0 % of the PPR mass in 2008 and 15.2 % in 2018.
 
 ---
