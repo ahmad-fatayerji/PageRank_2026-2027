@@ -34,7 +34,9 @@ Run everything from **Git Bash**. `make` (GNU make, e.g. `choco install make`) i
 - The Docker Desktop VM has about 8 GB here, so `WORKERS>2` overcommits memory locally. Local timings are for development only.
 - Worker size: `SPARK_WORKER_CORES` (default 2) and `SPARK_WORKER_MEMORY` (default `4g`).
 - Data lives outside the repo, in `D:\Codebase\PageRank_data`, mounted at `/data` in every container.
-  `dev.sh` finds it at `../PageRank_data` (main checkout) or `../../PageRank_data` (worktrees); set `DATA_DIR` to override.
+  `dev.sh` uses `DATA_DIR` if set; otherwise it locates the main checkout with `git rev-parse --git-common-dir`
+  (same answer from every worktree) and uses its sibling `PageRank_data`. It stops with an error if that folder
+  does not exist, instead of letting Docker mount a new empty one. `dev.sh datadir` prints the resolved path.
   With plain `docker compose`, set `DATA_DIR` yourself when running from a worktree.
 - The repo is mounted at `/app`; a named volume `spark-scratch` is mounted at `/scratch` (event logs in `/scratch/spark-events`, checkpoints).
 - Every session is created through `src/config.get_spark(app, n)`, which always sets
