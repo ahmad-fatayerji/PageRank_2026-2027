@@ -206,6 +206,7 @@ README.md, PLAN.md, AGENTS.md, .gitignore
 - `scripts/dataproc_*.sh`: create the cluster, submit the jobs (`gcloud dataproc jobs submit pyspark`), collect timings and the explain output to GCS, then delete the cluster to save credits.
 - Run the 10% data first, then the full data, for PR and PPR on each cluster size. Capture Spark UI and history-server screenshots.
 - **Bonus:** download the 2008 snapshot, check that id 67453 is still Nantes there, rerun both computations, and compare.
+  - **Done locally** (`results/bonus_2008/`, `docs/bonus_2008.md`). The MD5 matches, and 67453 is "Nantes" in 2008 (out/in degree 162/705). PR and PPR ran on the local 2-worker cluster with n = 64: max |1−Σr| = 8.6e-13, 1 Exchange per iteration.
 
 ## Verification checklist
 - [ ] `pytest` passes in the container: numpy exact match, networkx match, Σr = 1, and 1 Exchange.

@@ -1,0 +1,66 @@
+{
+  "run_id": "20261204-133808-74dea5",
+  "timestamp": "2026-12-04T13:38:08Z",
+  "label": "bonus_2008",
+  "input": "/data/parquet/2008/links",
+  "titles": "/data/parquet/2008/titles",
+  "mode": "both",
+  "iters": 20,
+  "partitions": 64,
+  "source": 67453,
+  "master": "spark://spark-master:7077",
+  "spark_version": "3.5.10",
+  "nodes": 2,
+  "executors": 2,
+  "cores_total": 12,
+  "N": 3676126,
+  "links": 50270571,
+  "prep_s": 17.4,
+  "analysis_s": 4.227,
+  "modes": {
+    "pr": {
+      "init_s": 0.587,
+      "iter_total_s": 70.821,
+      "max_abs_sum_err": 8.639755577632968e-13
+    },
+    "ppr": {
+      "init_s": 1.181,
+      "iter_total_s": 72.773,
+      "max_abs_sum_err": 6.439293542825908e-15
+    }
+  },
+  "tau": {
+    "spec": "1/N",
+    "value": 2.7202549640572714e-07,
+    "kept": 239430,
+    "n_reach": 2253750,
+    "reason": "smallest tau on the grid 1/N, 10/N, 100/N, 1000/N whose ratio top-20 shares 20/20 pages with the top-20 at tau = 10/N (stability threshold 15)"
+  },
+  "plans": {
+    "pr": {
+      "exchanges": 1,
+      "exchange": "hashpartitioning(dst#1, 64), ENSURE_REQUIREMENTS, [plan_id=426]",
+      "file": "plan_iteration_pr.txt"
+    },
+    "ppr": {
+      "exchanges": 1,
+      "exchange": "hashpartitioning(dst#1, 64), ENSURE_REQUIREMENTS, [plan_id=2994]",
+      "file": "plan_iteration_ppr.txt"
+    }
+  },
+  "files": [
+    "top20_pr.csv",
+    "top20_pr.md",
+    "top20_ppr.csv",
+    "top20_ppr.md",
+    "top20_ratio.csv",
+    "top20_ratio.md",
+    "ratio_sensitivity.md"
+  ],
+  "timings": "results/timings.csv",
+  "spark_conf": {
+    "spark.sql.adaptive.enabled": "false",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.shuffle.partitions": "64"
+  }
+}
