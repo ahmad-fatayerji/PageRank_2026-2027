@@ -43,10 +43,12 @@ from typing import Optional
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
+from src.pagerank import DAMPING
+
 log = logging.getLogger("analysis")
 
 TOP_K = 20
-SENSITIVITY_SPECS = ("1/N", "10/N", "100/N", "1000/N", "10/Nreach", "top1000")
+SENSITIVITY_SPECS = ("0", "1/N", "10/N", "100/N", "1000/N", "10000/N", "10/Nreach", "top1000")
 TAU_GRID = ("1/N", "10/N", "100/N", "1000/N")     # candidates for the default (choose_tau)
 STABLE_OVERLAP = 15                                # of 20
 FALLBACK_TAU = "100/N"
@@ -361,8 +363,22 @@ def justification(res: AnalysisResult, num_pages: int, k: int = TOP_K) -> str:
         txt += (f"; with tau = {lowest.spec}, {n_low} of the top-{k} pages have PPR < "
                 f"{LOW_PPR_FACTOR}/N and the list shares only {overlap(lowest.top, c.top)}/{k} "
                 f"pages with the chosen one")
-    txt += (". A larger tau would only remove pages from the candidate set without changing "
-            "the top of the ranking much, while a smaller one lets low-PPR pages in.")
+    txt += "."
+    if c.top:
+        # PR(p) >= (1-d)/N (teleport term), so ratio(p) <= PPR(p) * N / (1-d): a page can only
+        # beat the k-th ratio if its PPR exceeds ratio_k * (1-d) / N.
+        r_k = c.top[-1]["ratio"]
+        bound = r_k * (1 - DAMPING)
+        txt += (f" Why the list hardly depends on tau: the teleport term gives every page "
+                f"PR >= (1-d)/N, hence PPR/PR <= PPR x N/(1-d). The {len(c.top)}th ratio is "
+                f"{r_k:,.0f}, so only pages with PPR > {bound:,.0f}/N could enter the top-{len(c.top)}; "
+                f"every tau below that gives the same list, and tau mainly protects longer lists "
+                f"(e.g. a top-100 or top-1000) and pages whose PR is inflated by nothing but "
+                f"walks from Nantes.")
+        nobody = by.get("0")
+        if nobody is not None:
+            txt += (f" Without any threshold (PPR > 0) the top-{len(c.top)} shares "
+                    f"{overlap(nobody.top, c.top)}/{len(c.top)} pages with the chosen one.")
     return txt
 
 
