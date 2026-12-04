@@ -45,14 +45,16 @@ Parsing decisions
 
 Sampling (``sample`` subcommand)
 --------------------------------
-Reads ``links/`` (Parquet, never the ``.gz``) and writes a seeded Bernoulli
-**edge** sample (``DataFrame.sample(fraction, seed)``) to ``links_10pct/``. The
+Reads ``links/`` (Parquet, never the ``.gz``) and writes a seeded **edge**
+sample to ``links_10pct/``: an edge is kept iff
+``pmod(xxhash64(src, dst, seed), 1e6) < fraction * 1e6``. The
 sample must contain Nantes (id 67453) **with out-degree > 0**, otherwise PPR
 from Nantes degenerates (all mass on Nantes, redistributed to itself). If the
 sample with ``seed`` does not satisfy this, the job retries with ``seed+1``,
 ``seed+2``... up to ``--max-retries`` attempts and fails loudly if none works.
-The seed actually used is recorded in the stats JSON. The sample is
-deterministic for a given input layout (same Parquet files) and seed.
+The seed actually used is recorded in the stats JSON. The sample depends only
+on (edges, seed, fraction), not on file layout or core count, unlike
+``DataFrame.sample`` which seeds each input split.
 
 Usage
 -----
@@ -350,6 +352,21 @@ def convert(args: argparse.Namespace) -> dict:
 # --------------------------------------------------------------------------- #
 # sample: links/ -> links_10pct/
 # --------------------------------------------------------------------------- #
+SAMPLE_BUCKETS = 1_000_000
+
+
+def _edge_in_sample(fraction: float, seed: int) -> F.Column:
+    """Keep an edge iff hash(src, dst, seed) falls in the first ``fraction`` buckets.
+
+    Unlike ``DataFrame.sample`` (seeded per input partition, so the result
+    depends on how files are packed into splits, i.e. on the core count),
+    this depends only on the edge and the seed: the same sample on a laptop
+    and on Dataproc.
+    """
+    h = F.pmod(F.xxhash64(F.col("src"), F.col("dst"), F.lit(seed)), F.lit(SAMPLE_BUCKETS))
+    return h < F.lit(int(round(fraction * SAMPLE_BUCKETS)))
+
+
 def sample(args: argparse.Namespace) -> dict:
     t0 = time.time()
     spark = build_spark("prepare_data-sample", args.partitions)
@@ -364,7 +381,7 @@ def sample(args: argparse.Namespace) -> dict:
     chosen = None
     for k in range(args.max_retries):
         seed = args.seed + k
-        s = links.sample(withReplacement=False, fraction=args.fraction, seed=seed)
+        s = links.filter(_edge_in_sample(args.fraction, seed))
         nantes_out = s.filter(F.col("src") == NANTES_ID).count()
         attempts.append({"seed": seed, "nantes_out_degree": nantes_out})
         log.info("sample seed=%d: Nantes out-degree=%d", seed, nantes_out)
@@ -378,7 +395,7 @@ def sample(args: argparse.Namespace) -> dict:
         )
 
     (
-        links.sample(withReplacement=False, fraction=args.fraction, seed=chosen)
+        links.filter(_edge_in_sample(args.fraction, chosen))
         .repartition(args.partitions)
         .sortWithinPartitions("src", "dst")
         .write.mode("overwrite")

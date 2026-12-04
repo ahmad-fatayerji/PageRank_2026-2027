@@ -91,9 +91,9 @@ The 2008 bonus uses `--snapshot 2008`, which writes to `/data/parquet/2008/`.
 spark-submit src/prepare_data.py sample --fraction 0.1 --seed 42
 ```
 
-- **What it samples:** a Bernoulli **edge** sample
-  (`DataFrame.sample(False, 0.1, seed)`) of `links/`. It never reads the
-  `.gz`.
+- **What it samples:** a seeded hash **edge** sample of `links/`. An edge is
+  kept if and only if `pmod(xxhash64(src, dst, seed), 10^6) < 0.1 · 10^6`.
+  The job never reads the `.gz`.
 - **Nantes check:** the sample must contain Nantes (67453) **with out-degree
   > 0**. Otherwise PPR from Nantes degenerates, since all the mass sits on
   Nantes and its dangling mass flows back to it.
@@ -101,8 +101,11 @@ spark-submit src/prepare_data.py sample --fraction 0.1 --seed 42
   `--max-retries`, and fails loudly if no seed works. The seed it actually
   used is stored as `seed_used`, and the final output is asserted again
   after it is written.
-- **Reproducibility:** the sample is deterministic for a given seed and a
-  given `links/` file layout, because Spark seeds each input partition.
+- **Reproducibility:** the sample depends only on the edges, the seed and the
+  fraction. It does not depend on the Parquet file layout or the core count,
+  so the laptop and Dataproc get the same sample. `DataFrame.sample` was not
+  used because it seeds each input split, and how files are packed into
+  splits depends on the core count.
 
 ## Test graphs
 
@@ -135,15 +138,31 @@ These were measured locally in Docker: `pagerank-spark:3.5`, `local[*]` on
 | Rows read | 163,380,007 | – |
 | Malformed rows dropped | 0 | – |
 | Duplicate `(src, dst)` removed | 0 | – |
-| Edges | 163,380,007 | 16,335,536 |
-| Self-loops | 17,366 | 1,717 |
-| N (distinct src ∪ dst) | 13,685,337 | 6,175,460 |
-| Pages with out-links | 13,668,917 | 4,887,248 |
-| Dangling pages (out-degree 0) | 16,420 | 1,288,212 |
-| Pages without in-links | 5,380,306 | 2,554,750 |
-| Nantes (67453) out / in degree | 585 / 2,769 | 66 / 292 |
-| Parquet size | links 1.21 GB, titles 0.31 GB | 136 MB |
-| Runtime | 612 s, of which 444 s is the single-task gz read | 24 s |
+| Edges | 163,380,007 | 16,338,379 |
+| Self-loops | 17,366 | 1,737 |
+| N (distinct src ∪ dst) | 13,685,337 | 6,172,735 |
+| Pages with out-links | 13,668,917 | 4,886,213 |
+| Dangling pages (out-degree 0) | 16,420 | 1,286,522 |
+| Pages without in-links | 5,380,306 | 2,553,208 |
+| Nantes (67453) out / in degree | 585 / 2,769 | 53 / 293 |
+| Parquet size | links 1.21 GB (65 files), titles 0.31 GB | 136 MB |
+| Runtime | 612 s, of which 444 s is the single-task gz read | 35 s |
+
+Exact commands, run from the worktree root in Git Bash:
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -u root \
+  -v "$PWD":/work -v D:/Codebase/PageRank_data:/data -w /work -e PYTHONPATH=/work \
+  pagerank-spark:3.5 /opt/spark/bin/spark-submit --master 'local[*]' \
+  --driver-memory 10g --conf spark.local.dir=/tmp/spark \
+  /work/src/prepare_data.py convert --partitions 64
+# same container command, then:
+#   ... --driver-memory 8g ... /work/src/prepare_data.py sample --fraction 0.1 --seed 42 --partitions 16
+```
+
+`spark.local.dir` points at container-local disk because shuffle spill on
+the Windows bind mount (`/data`) is slow. With the Docker VM at 8 GB, use a
+driver of 5g instead.
 
 Observations:
 
@@ -152,13 +171,14 @@ Observations:
 - **Titles:** 132 ids carry two titles. They are upper/lower-case variants of
   single Unicode letters (`Ꝗ`/`ꝗ`, `Ⅱ`/`ⅱ`), and the smallest one is kept.
   16,147 titles contain `"`.
-- **Redirect pages appear as sources.** 5.38 M of the N pages have no in-link,
-  and 5.14 M of those have exactly one out-link. Their titles (for example
-  `BaltimoreRavens`, `Anastasius III`) are redirect pages. Link targets are
-  resolved in WikiLinkGraphs, so nothing points at a redirect, but the
-  redirect page itself is listed with its single link. The assignment defines
-  N as the distinct pages that are a source or target, so these pages stay in
-  N. Each one gets teleport mass `(1-d)/N` and passes it on to its target.
+- **Pages that look like redirects:** 5.38 M of the N pages have no in-link.
+  About 5.14 M of those have exactly one out-link, and their titles look like
+  redirects (for example `BaltimoreRavens`, `Anastasius III`,
+  `Government of Bouvet Island`). This is evidence, not something we have
+  verified against a redirect list. The assignment defines N as the distinct
+  pages that are a source or target, so these pages stay in N, which they
+  make up about 38 % of. Each one receives teleport mass `(1-d)/N` and
+  passes it on to its single target.
 - **Few dangling pages.** Only 16,420 pages have no out-link. In the 10 %
   edge sample, most pages lose all their out-edges, so the dangling share is
   much higher there (1.29 M of 6.18 M).
