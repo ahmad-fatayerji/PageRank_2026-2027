@@ -172,6 +172,7 @@ There is a single function, `run_pagerank(spark, links, v_mode, iters=20, num_pa
     - `run_info.json` records the config, the chosen τ and the plan check.
 - Run on the 10% sample with 2 local workers. Validate the top-20 sanity (expect pages like United States and France in PR, and Pays de la Loire/Loire-Atlantique-like pages in PPR), the sum-to-one log, and the plan.
 - Try the **full dataset locally once**, if memory allows, to find memory and partition settings before paying for cloud time. Local timings are **not** used for the 2/4/6 comparison.
+  - **Done** (`results/local_full/`): 2 workers × (6 cores, 6 GB), 5 GB executors, 3 GB driver, n = 128. Prep 77 s, about 28 s per iteration, max |1−Σr| = 1.8e-12, 1 Exchange per iteration. n = 32 with 2 GB executors had run out of memory in the preparation.
 
 ## Phase 5: README skeleton (filled in progressively)
 1. Group names (max 3) and the repo URL.

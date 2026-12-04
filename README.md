@@ -20,7 +20,7 @@ Run everything from **Git Bash**. `make` (GNU make, e.g. `choco install make`) i
 | make | scripts/dev.sh | What it does |
 |---|---|---|
 | `make build` | `dev.sh build` | Build `pagerank-spark:3.5` |
-| `make up WORKERS=2` | `dev.sh up 2` | Master + N workers (fixed 2 cores / 4 GB each) + `spark-client` driver container |
+| `make up WORKERS=2` | `dev.sh up 2` | Master + N workers (2 cores / 4 GB each by default, see `SPARK_WORKER_*` below) + `spark-client` driver container |
 | `make test` | `dev.sh test` | `pytest` inside `spark-client` (local[2]); `PYTEST_ARGS="-v -k smoke"` to filter |
 | `make submit ARGS="..."` | `dev.sh submit ...` | `spark-submit --master spark://spark-master:7077 src/main.py ARGS` (`APP=...` to submit another script) |
 | `make smoke` | `dev.sh smoke` | Submit `scripts/cluster_smoke.py` to check the workers execute tasks |
@@ -31,8 +31,13 @@ Run everything from **Git Bash**. `make` (GNU make, e.g. `choco install make`) i
   If another program already listens on `127.0.0.1:8080` (e.g. Steam), use `MASTER_UI_PORT=8090 make up`.
   Only one local cluster (one worktree) can hold these host ports at a time.
 - `make test` does not need the cluster: tests run on `local[2]` in the running client, or in a throw-away container if the cluster is down.
-- The Docker Desktop VM has about 8 GB here, so `WORKERS>2` overcommits memory locally. Local timings are for development only.
-- Worker size: `SPARK_WORKER_CORES` (default 2) and `SPARK_WORKER_MEMORY` (default `4g`).
+- Local timings are for development only. With the default worker size (2 cores / 4 GB), `WORKERS>2` overcommits a Docker VM of 8 GB.
+- Worker size: `SPARK_WORKER_CORES` (default 2) and `SPARK_WORKER_MEMORY` (default `4g`), read by `up`, e.g.
+  `SPARK_WORKER_CORES=6 SPARK_WORKER_MEMORY=6g make up WORKERS=2` (`dev.sh up` prints the size it used).
+- Extra `spark-submit` options: `SUBMIT_OPTS` (env or make variable) is inserted before the application by `submit` and `smoke`,
+  e.g. `SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g --conf spark.cleaner.periodicGC.interval=2min"`.
+  It is split on spaces, so values cannot contain spaces. Unset, the command is unchanged.
+  `--executor-memory` must not exceed `SPARK_WORKER_MEMORY`, otherwise the standalone master never starts an executor and the job waits forever.
 - Data lives outside the repo, in `D:\Codebase\PageRank_data`, mounted at `/data` in every container.
   `dev.sh` uses `DATA_DIR` if set; otherwise it locates the main checkout with `git rev-parse --git-common-dir`
   (same answer from every worktree) and uses its sibling `PageRank_data`. It stops with an error if that folder
@@ -55,6 +60,17 @@ make submit ARGS="--input /data/parquet/links_10pct --titles /data/parquet/title
   - `results/<run-label>/`: `top20_pr`, `top20_ppr` and `top20_ratio` as `.csv` and `.md`, plus `ratio_sensitivity.md`, `iterations_<mode>.csv` (Σr, |1−Σr|, D and seconds per iteration), `plan_iteration_<mode>.txt` and `run_info.json`.
   - `results/timings.csv`: one row per run and mode.
 - `--out` may be a URI such as `gs://bucket/results/6w`. The files are then written on the driver and uploaded at the end (`src/remote_io.py`), with one `timings.csv` per run. This is how the Dataproc runs work; see [`docs/cloud.md`](docs/cloud.md).
+- Full 2018 graph on the local cluster (development run, label `local_full`, **not** part of the 2/4/6-node comparison;
+  results in [`results/local_full/`](results/local_full/), draft commentary in [`docs/results_commentary.md`](docs/results_commentary.md)):
+  ```bash
+  SPARK_WORKER_CORES=6 SPARK_WORKER_MEMORY=6g MASTER_UI_PORT=8090 make up WORKERS=2   # Docker VM with 16 GB
+  make submit SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g --conf spark.cleaner.periodicGC.interval=2min" \
+    ARGS="--input /data/parquet/links --titles /data/parquet/titles --mode both --iters 20 --partitions 128 \
+          --run-label local_full --nodes 2 --explain --save-ranks /data/output/full_2018"
+  ```
+  With 2 GB executors and n = 32, the preparation ran out of memory. With 5 GB executors and n = 128, about 1.3 M edges per partition, it completes:
+  prep 77 s, then about 28 s per iteration.
+  `spark.cleaner.periodicGC.interval` lets the driver's ContextCleaner drop the checkpoints and shuffle files of finished iterations sooner.
 - `--save-ranks DIR` writes the full rank tables as Parquet, which are not committed. `python3 -m src.analysis --ranks DIR ...` then recomputes the rankings, for example with another `--tau`, without rerunning PageRank.
 - `results/timings.csv` columns:
   - `prep_s`: read Parquet, partition and materialise links and nodes.

@@ -11,6 +11,16 @@
 #   scripts/dev.sh logs [service]        follow logs
 #   scripts/dev.sh ps                    list containers
 #   scripts/dev.sh datadir               print the resolved shared data dir (DATA_DIR)
+#
+# Environment knobs (all optional; unset = previous behaviour):
+#   WORKERS=N                       default worker count for `up`
+#   SPARK_WORKER_CORES=c            cores offered by EACH worker (`up`; compose default 2)
+#   SPARK_WORKER_MEMORY=m           memory offered by EACH worker (`up`; compose default 4g)
+#   SUBMIT_OPTS="..."               extra spark-submit options for `submit`/`smoke`, inserted
+#                                   before the application, e.g.
+#                                   SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g --conf k=v"
+#                                   (word-split on spaces; values must not contain spaces)
+#   MASTER_UI_PORT / DRIVER_UI_PORT host ports of the master / driver UIs
 set -euo pipefail
 
 # Git Bash would otherwise rewrite /opt/... and /data/... arguments into Windows paths.
@@ -56,7 +66,7 @@ case "$cmd" in
   up)
     n="${1:-${WORKERS:-2}}"
     "${COMPOSE[@]}" up -d --scale spark-worker="$n"
-    echo "Master UI: http://localhost:${MASTER_UI_PORT:-8080}   (DATA_DIR=$DATA_DIR, workers=$n)" ;;
+    echo "Master UI: http://localhost:${MASTER_UI_PORT:-8080}   (DATA_DIR=$DATA_DIR, workers=$n, each ${SPARK_WORKER_CORES:-2} cores / ${SPARK_WORKER_MEMORY:-4g})" ;;
   down)
     "${COMPOSE[@]}" down "$@" ;;
   test)
@@ -69,8 +79,9 @@ case "$cmd" in
     fi ;;
   submit)
     app="${APP:-src/main.py}"
+    read -r -a submit_opts <<< "${SUBMIT_OPTS:-}"   # empty/unset -> no extra options
     "${COMPOSE[@]}" exec -T spark-client /opt/spark/bin/spark-submit \
-      --master "$MASTER_URL" "$app" "$@" ;;
+      --master "$MASTER_URL" ${submit_opts[@]+"${submit_opts[@]}"} "$app" "$@" ;;
   smoke)
     APP=scripts/cluster_smoke.py "$0" submit "$@" ;;
   shell)
@@ -82,5 +93,5 @@ case "$cmd" in
   datadir)
     echo "$DATA_DIR" ;;
   *)
-    sed -n '2,14p' "$0"; exit 1 ;;
+    sed -n '2,23p' "$0"; exit 1 ;;
 esac
