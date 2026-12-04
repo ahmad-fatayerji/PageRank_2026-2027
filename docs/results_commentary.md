@@ -94,9 +94,11 @@ teleport floor (PR × N ≈ 0.4–0.6), while their PPR is about 3,000 × averag
   Île de Nantes at rank 12), West France and Coupes de France. As in
   [`docs/data.md`](data.md), this is a reading of the titles, not a check
   against a redirect list.
-- **An entry that is noise.** "Kindia" (a Guinean town) showed up in the 10 %
-  sample's list and is gone from the full list. This is expected: the
-  sample's degrees are noisy.
+- **Compared with the 10 % sample.** The sample's ratio list (for example
+  "Kindia", a Guinean town) differs from the full one. One measured reason is
+  that Nantes has out-degree 53 in the sample and 585 in the full graph. Each
+  page Nantes links to therefore gets an 11× smaller direct share of
+  Nantes' PPR in the full graph, which reshuffles the pages fed mainly by Nantes.
 
 ## Choice of τ (from `results/local_full/ratio_sensitivity.md`)
 
