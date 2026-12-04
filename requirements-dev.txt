@@ -1,0 +1,7 @@
+# Host-side tooling (Spark itself runs only in Docker; see docker/Dockerfile).
+pyspark==3.5.10
+pytest
+numpy
+networkx
+pandas
+pyarrow
