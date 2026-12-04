@@ -132,6 +132,10 @@ There is a single function, `run_pagerank(spark, links, v_mode, iters=20, num_pa
 **Proof step (verify, don't assume)**
 - `src/explain_iteration.py` dumps `explain("formatted")` for iteration ≥ 2, after a checkpoint, to `results/plan_iteration.txt`. It also counts the `Exchange` nodes and asserts **exactly 1**: `hashpartitioning(dst, n)`.
 - Check that `localCheckpoint` keeps `outputPartitioning`, by confirming there is no Exchange on the `id` side of either join.
+- **Verified (Spark 3.5.10, `feature/pagerank-core`):** `localCheckpoint(eager=True)` keeps both `outputPartitioning` and `outputOrdering` (`Scan ExistingRDD ... hashpartitioning(id, n), [id ASC]`). The fallback below is therefore not needed. Implementation decisions:
+  - `links` is persisted with `repartition(n, "src").sortWithinPartitions("src").localCheckpoint(eager=True)` rather than `cache()`. A cached plan's explain output would still show the original repartition Exchange, and the sort removes the per-iteration Sort on the links side. `nodes` is sorted by `id` in the same way.
+  - Pitfall: on an input that is already `int`, `cast("int").alias("src")` becomes a redundant alias that the optimizer strips. The checkpoint then reports `hashpartitioning` on the pre-alias attribute, so the join re-shuffles links. `partition_links` casts only non-int columns, and `assert_hash_partitioned` checks every checkpoint at the driver.
+  - D and Σr come from one small aggregation job after each checkpoint (a scalar, passed to the next iteration as a literal). That job has its own `Exchange SinglePartition`, which is not part of the join plan.
 - **Fallback** if partitioning is not preserved:
   - Write `links` and `nodes` as **bucketed tables** (`bucketBy(n, key)`) and reread them each iteration. The read cuts the lineage and keeps the bucket partitioning.
   - Or re-apply `repartition` only on the side that is already partitioned. Spark elides that repartition when partitioning matches.
