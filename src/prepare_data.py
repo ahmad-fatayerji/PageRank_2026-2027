@@ -30,9 +30,11 @@ Outputs (under ``--out``, default ``/data/parquet`` for 2018 and
 
 Parsing decisions
 -----------------
-* ``sep="\\t"``, ``header=True``, ``quote=""``: titles contain ``"`` (e.g.
-  ``"Weird Al" Yankovic``), so no quote character may be set, otherwise a stray
-  quote swallows the following lines.
+* ``sep="\\t"``, ``header=True``, ``quote=""``: about 16k titles contain ``"``.
+  The dump CSV-quotes them (``"James ""Bubber"" Miley"``). We read with no
+  quote character, so that a malformed quote can never swallow a tab or a
+  line and corrupt the ids. ``_clean_title`` then undoes the quoting on the
+  title columns only.
 * The file uses CRLF line endings; a trailing ``\\r`` is stripped from the
   last column defensively.
 * Ids are read as strings and cast to ``int`` (IntegerType) only if they are
@@ -226,6 +228,20 @@ def _to_int(col: str) -> F.Column:
     return F.when(c.rlike(ID_RE), as_int).otherwise(F.lit(None).cast(IntegerType()))
 
 
+def _clean_title(col: str) -> F.Column:
+    """Strip the CRLF ``\\r`` and undo the CSV quoting of titles containing ``"``.
+
+    The dump writes such titles CSV-style: ``"James ""Bubber"" Miley"``. We
+    read with ``quote=""`` (so that a quote can never swallow a tab or a line
+    and corrupt the ids), then unquote here: drop the outer quotes and turn
+    ``""`` back into ``"``. Ids are unaffected either way.
+    """
+    t = F.regexp_replace(F.col(col), "\r$", "")
+    quoted = t.rlike('^".*"$') & (F.length(t) >= 2)
+    inner = t.substr(F.lit(2), F.length(t) - 2)
+    return F.when(quoted, F.regexp_replace(inner, '""', '"')).otherwise(t)
+
+
 def convert(args: argparse.Namespace) -> dict:
     t0 = time.time()
     spark = build_spark(f"prepare_data-convert-{args.snapshot}", args.partitions)
@@ -240,9 +256,9 @@ def convert(args: argparse.Namespace) -> dict:
     raw = read_raw(spark, args.input)
     parsed = raw.select(
         _to_int("page_id_from").alias("src"),
-        F.regexp_replace(F.col("page_title_from"), "\r$", "").alias("src_title"),
+        _clean_title("page_title_from").alias("src_title"),
         _to_int("page_id_to").alias("dst"),
-        F.regexp_replace(F.col("page_title_to"), "\r$", "").alias("dst_title"),
+        _clean_title("page_title_to").alias("dst_title"),
     )
     t_read = time.time()
     # Hash on src rather than round-robin: round-robin makes the single gz task
@@ -274,23 +290,32 @@ def convert(args: argparse.Namespace) -> dict:
     links.write.mode("overwrite").parquet(links_path)
 
     # 3) titles: (id int, title string), from both endpoints, one title per id.
-    ids_titles = (
-        valid.select(F.col("src").alias("id"), F.col("src_title").alias("title"))
-        .union(valid.select(F.col("dst").alias("id"), F.col("dst_title").alias("title")))
-        .filter(F.col("title").isNotNull())
-        .distinct()
-    )
-    titles_per_id = ids_titles.groupBy("id").agg(
-        F.min("title").alias("title"), F.count("*").alias("n_titles")
+    #    A single groupBy (one shuffle); min != max flags ids with several titles.
+    ids_titles = valid.select(
+        F.col("src").alias("id"), F.col("src_title").alias("title")
+    ).union(valid.select(F.col("dst").alias("id"), F.col("dst_title").alias("title")))
+    titles_per_id = (
+        ids_titles.filter(F.col("title").isNotNull())
+        .groupBy("id")
+        .agg(F.min("title").alias("title"), F.max("title").alias("title_max"))
+        .persist()
     )
     titles_per_id.select("id", "title").sortWithinPartitions("id").write.mode(
         "overwrite"
     ).parquet(titles_path)
+    several = titles_per_id.filter(F.col("title") != F.col("title_max"))
+    ids_with_several_titles = several.count()
+    if ids_with_several_titles:
+        log.warning(
+            "%d ids have several titles (kept the smallest); e.g. %s",
+            ids_with_several_titles,
+            [tuple(r) for r in several.limit(5).collect()],
+        )
+    titles_per_id.unpersist()
 
     # 4) statistics, computed from the written Parquet.
     links_pq = spark.read.parquet(links_path)
     titles_pq = spark.read.parquet(titles_path)
-    ids_with_several_titles = titles_per_id.filter(F.col("n_titles") > 1).count()
     gstats = graph_stats(links_pq, titles_pq)
 
     if not args.keep_staging:

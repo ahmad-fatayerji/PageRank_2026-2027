@@ -8,8 +8,8 @@ Format (same as ``enwiki.wikilink_graph.<date>.csv.gz``)::
 Files written to ``$DATA_DIR/test/`` (default ``./data/test``):
 
 * ``tiny.tsv`` / ``tiny.tsv.gz``: hand-made graph exercising every edge case
-    - a title containing ``"`` (``"Weird Al" Yankovic``), which breaks any
-      CSV reader that keeps ``"`` as quote character;
+    - a title containing ``"`` (``"Weird Al" Yankovic``), encoded like the real
+      dump with CSV quoting (outer quotes added, inner quotes doubled);
     - dangling nodes (no out-link): 4 (Dangling page) and 7 (Leaf);
     - a node with no in-links: 6 (Orphan source);
     - a self-loop: 5 -> 5;
@@ -76,10 +76,16 @@ DIRTY_ROWS = [
 ]
 
 
+def _field(x) -> str:
+    """Encode a field like the real dump: CSV-quote it if it contains ``"``."""
+    x = str(x)
+    return '"' + x.replace('"', '""') + '"' if '"' in x else x
+
+
 def _lines(rows, eol="\n"):
     yield "\t".join(HEADER) + eol
     for r in rows:
-        yield "\t".join(str(x) for x in r) + eol
+        yield "\t".join(_field(x) for x in r) + eol
 
 
 def write_tsv(path: str, rows, gz_too: bool = True) -> None:
