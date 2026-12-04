@@ -65,7 +65,7 @@ global center of Wikipedia". It mixes local relevance with general popularity.
 ## PPR / PR (top 20 ratio): what is specific to Nantes
 
 The ratio divides out general popularity, and the list changes completely.
-After Nantes itself (ratio 14,067), every page is specific to Nantes:
+After Nantes itself (ratio 14,066), every page is specific to Nantes:
 
 - **Places and monuments:** Château des Ducs de Bretagne, Île de Nantes,
   Passage Pommeraye, Palais de la Bourse, Tour Bretagne.

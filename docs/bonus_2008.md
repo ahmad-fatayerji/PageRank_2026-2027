@@ -4,8 +4,7 @@ Draft for the README "Bonus: 2008 vs 2018" section.
 
 - **2008:** [`results/bonus_2008/`](../results/bonus_2008/), run `20261204-133808-74dea5`.
 - **2018:** the full-graph development run `results/local_full/`, run
-  `20261204-130642-1ba5e7`. It lives on branch `feature/full-run-local`;
-  see that branch's `docs/results_commentary.md`.
+  `20261204-130642-1ba5e7`; commentary in [`results_commentary.md`](results_commentary.md).
 
 Both runs used the same code, d = 0.85 and 20 iterations from r = v, on the
 same local Docker standalone cluster (2 workers × 6 cores / 6 GB, 5 GB executors).
@@ -128,7 +127,7 @@ than the graph.
 
 | # | 2008 | ratio | 2018 | ratio |
 |---|---|---:|---|---:|
-| 1 | Nantes | 17,194 | Nantes | 14,067 |
+| 1 | Nantes | 17,194 | Nantes | 14,066 |
 | 2 | Alain Barbe-Torte | 9,006 | Brittany (region) | 8,276 |
 | 3 | Passage Pommeraye | 9,006 | Château des Ducs de Bretagne | 8,276 |
 | 4 | Castle of the Dukes of Brittany | 9,006 | Ile de Nantes | 8,276 |
@@ -213,5 +212,5 @@ docker compose exec -T spark-client /opt/spark/bin/spark-submit --master spark:/
   --partitions 64 --run-label bonus_2008 --nodes 2 --explain --save-ranks /data/output/bonus_2008
 ```
 
-With `feature/full-run-local` merged, the same submit is
+Equivalently, through `scripts/dev.sh`:
 `SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g ..." bash scripts/dev.sh submit ...`.
