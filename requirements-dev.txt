@@ -3,5 +3,6 @@ pyspark==3.5.10
 pytest
 numpy
 networkx
+scipy
 pandas
 pyarrow

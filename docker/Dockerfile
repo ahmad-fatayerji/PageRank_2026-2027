@@ -6,10 +6,11 @@ FROM apache/spark:${SPARK_TAG}
 USER root
 
 # Test/analysis dependencies. numpy and networkx are used only in tests as references
-# (AGENTS.md rule 1); pandas/pyarrow are used for small result tables.
+# (AGENTS.md rule 1; scipy is needed by nx.pagerank); pandas/pyarrow are used for small result tables.
 RUN pip install --no-cache-dir \
         numpy \
         networkx \
+        scipy \
         pandas \
         pyarrow \
         pytest \
