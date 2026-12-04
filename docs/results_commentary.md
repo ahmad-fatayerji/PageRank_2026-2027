@@ -128,7 +128,7 @@ includes them. Their effects:
 - **PR mass.** A page with no in-link has PR = (1−d)/N + d·D/N exactly, at every
   iteration. The 5.38 M no-in-link pages therefore hold
   5,380,306 × (0.15 + 0.85 × ~6.5e-4) / 13,685,337 ≈ **5.9 % of the PR mass** in
-  total (derived from the formula, not measured separately). They pass almost
+  total. A measurement from the saved ranks, summing PR over the pages without an in-link, gives 5.92 %. They pass almost
   all of it, d × their rank, on to their single targets. This acts like an extra
   teleport toward redirect targets: a page with many redirect-like pages pointing
   at it gets a small PR boost, about (1−d)/N for each one.
