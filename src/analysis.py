@@ -372,9 +372,9 @@ def justification(res: AnalysisResult, num_pages: int, k: int = TOP_K) -> str:
         txt += (f" Why the list hardly depends on tau: the teleport term gives every page "
                 f"PR >= (1-d)/N, hence PPR/PR <= PPR x N/(1-d). The {len(c.top)}th ratio is "
                 f"{r_k:,.0f}, so only pages with PPR > {bound:,.0f}/N could enter the top-{len(c.top)}; "
-                f"every tau below that gives the same top-{len(c.top)}. The threshold matters for longer "
-                f"lists (top-100, top-1000), where pages with a PPR of a few 1/N would otherwise "
-                f"compete on ratios made of two tiny numbers.")
+                f"every tau below that gives the same top-{len(c.top)} (see the table for the first tau "
+                f"that changes it). The threshold is kept because rule 6 requires an explicit one, "
+                f"and its value comes from the rule above, fixed in advance.")
         nobody = by.get("0")
         if nobody is not None:
             txt += (f" Without any threshold (PPR > 0) the top-{len(c.top)} shares "

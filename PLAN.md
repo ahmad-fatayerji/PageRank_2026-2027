@@ -143,13 +143,14 @@ There is a single function, `run_pagerank(spark, links, v_mode, iters=20, num_pa
 
 **Ranking outputs** (`src/analysis.py`)
 - Top 20 PR and top 20 PPR, joined with `titles`.
-- **PPR/PR ratio:** filter on `PPR > τ`. Default τ = 10/N_reachable, or alternatively keep the top-K by PPR. The script prints a **sensitivity table** for 3 thresholds to justify the choice in the README.
+- **PPR/PR ratio:** filter on `PPR > τ`. The script prints a **sensitivity table** over several thresholds to justify the choice in the README. The first idea was τ = 10/N_reachable or a top-K by PPR; it was superseded by the stability rule below, and both remain rows of the table.
 - Save as CSV and Markdown in `results/`.
 - **Implemented (`feature/analysis-timing`):**
   - Rankings are `orderBy(r desc, id asc).limit(k)`; titles come from one filtered scan (`id IN (...)`) for every printed id.
   - PR ⋈ PPR on `id` uses the two final checkpoints, both `hashpartitioning(id, n)`, so it is a sort-merge join with no Exchange (tested). It runs once after the iterations and is outside the per-iteration proof.
-  - Thresholds are multiples of the run's own 1/N. Sensitivity grid: `1/N, 10/N, 100/N, 1000/N`, plus `10/Nreach` and `top1000`.
+  - Thresholds are multiples of the run's own 1/N. Sensitivity rows: `0` (no threshold, reference only), `1/N, 10/N, 100/N, 1000/N, 10000/N`, `10/Nreach` and `top1000`. The default is chosen only from the `1/N … 1000/N` grid.
   - The default τ rule was fixed before looking at results: the smallest τ on the k/N grid whose ratio top-20 shares ≥ 15/20 pages with the top-20 of the next (10× larger) τ. If none qualifies, fall back to 100/N. `--tau` overrides it.
+  - Since PR(p) ≥ (1−d)/N, PPR/PR ≤ PPR·N/(1−d), so a page needs PPR > ratio₂₀·(1−d)/N to enter the top-20. Any τ below that leaves the top-20 unchanged. On the 10% sample this bound is about 1,041/N; the top-20 first changes at 10000/N.
   - `ratio_sensitivity.md` holds the table (pages kept, PPR mass kept, overlaps, min PPR·N, low-PPR count, the top-20 titles per τ) and a generated justification paragraph.
 
 ## Phase 3: Tests (`tests/`, pytest inside the container)
