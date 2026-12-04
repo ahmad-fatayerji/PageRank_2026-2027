@@ -1,0 +1,57 @@
+# Local Spark standalone cluster: 1 master + N workers (scale with --scale spark-worker=N)
+# plus a client container used as the driver for spark-submit and pytest.
+#
+# DATA_DIR: shared data folder OUTSIDE the repo (D:\Codebase\PageRank_data). Relative paths are
+# resolved from this file's directory, so worktrees under ../PageRank_wt/<name> need
+# DATA_DIR=../../PageRank_data (scripts/dev.sh detects this automatically).
+
+x-spark-common: &spark-common
+  image: pagerank-spark:3.5
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  pull_policy: never
+  volumes:
+    - .:/app
+    - ${DATA_DIR:-../PageRank_data}:/data
+    - spark-scratch:/scratch
+    - ./docker/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+  networks:
+    - spark
+
+services:
+  spark-master:
+    <<: *spark-common
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "${MASTER_UI_PORT:-8080}:8080"
+
+  spark-worker:
+    <<: *spark-common
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077"]
+    environment:
+      # Fixed per-worker resources so 2/4/6-worker runs use identical per-node hardware.
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-4g}
+    depends_on:
+      - spark-master
+
+  spark-client:
+    <<: *spark-common
+    hostname: spark-client
+    command: ["sleep", "infinity"]
+    environment:
+      SPARK_MASTER: spark://spark-master:7077
+    ports:
+      - "${DRIVER_UI_PORT:-4040}:4040"
+    depends_on:
+      - spark-master
+
+volumes:
+  spark-scratch:
+
+networks:
+  spark:
