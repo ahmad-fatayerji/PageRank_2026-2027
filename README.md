@@ -20,7 +20,7 @@ Run everything from **Git Bash**. `make` (GNU make, e.g. `choco install make`) i
 | make | scripts/dev.sh | What it does |
 |---|---|---|
 | `make build` | `dev.sh build` | Build `pagerank-spark:3.5` |
-| `make up WORKERS=2` | `dev.sh up 2` | Master + N workers (fixed 2 cores / 4 GB each) + `spark-client` driver container |
+| `make up WORKERS=2` | `dev.sh up 2` | Master + N workers (2 cores / 4 GB each by default, see `SPARK_WORKER_*` below) + `spark-client` driver container |
 | `make test` | `dev.sh test` | `pytest` inside `spark-client` (local[2]); `PYTEST_ARGS="-v -k smoke"` to filter |
 | `make submit ARGS="..."` | `dev.sh submit ...` | `spark-submit --master spark://spark-master:7077 src/main.py ARGS` (`APP=...` to submit another script) |
 | `make smoke` | `dev.sh smoke` | Submit `scripts/cluster_smoke.py` to check the workers execute tasks |
@@ -63,7 +63,9 @@ make submit ARGS="--input /data/parquet/links_10pct --titles /data/parquet/title
   results in [`results/local_full/`](results/local_full/), draft commentary in [`docs/results_commentary.md`](docs/results_commentary.md)):
   ```bash
   SPARK_WORKER_CORES=6 SPARK_WORKER_MEMORY=6g MASTER_UI_PORT=8090 make up WORKERS=2   # Docker VM with 16 GB
-  make submit SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g --conf spark.cleaner.periodicGC.interval=2min"     ARGS="--input /data/parquet/links --titles /data/parquet/titles --mode both --iters 20 --partitions 128           --run-label local_full --nodes 2 --explain --save-ranks /data/output/full_2018"
+  make submit SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g --conf spark.cleaner.periodicGC.interval=2min" \
+    ARGS="--input /data/parquet/links --titles /data/parquet/titles --mode both --iters 20 --partitions 128 \
+          --run-label local_full --nodes 2 --explain --save-ranks /data/output/full_2018"
   ```
   With 2 GB executors and n = 32, the preparation ran out of memory. With 5 GB executors and n = 128, about 1.3 M edges per partition, it completes:
   prep 77 s, then about 28 s per iteration.
