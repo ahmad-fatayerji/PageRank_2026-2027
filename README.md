@@ -28,6 +28,10 @@ Run everything from **Git Bash**. `make` (GNU make, e.g. `choco install make`) i
 | `make down` | `dev.sh down` | Stop and remove the containers |
 
 - Master UI: http://localhost:8080, driver UI: http://localhost:4040 (override with `MASTER_UI_PORT` / `DRIVER_UI_PORT`).
+  If another program already listens on `127.0.0.1:8080` (e.g. Steam), use `MASTER_UI_PORT=8090 make up`.
+  Only one local cluster (one worktree) can hold these host ports at a time.
+- `make test` does not need the cluster: tests run on `local[2]` in the running client, or in a throw-away container if the cluster is down.
+- The Docker Desktop VM has about 8 GB here, so `WORKERS>2` overcommits memory locally. Local timings are for development only.
 - Worker size: `SPARK_WORKER_CORES` (default 2) and `SPARK_WORKER_MEMORY` (default `4g`).
 - Data lives outside the repo, in `D:\Codebase\PageRank_data`, mounted at `/data` in every container.
   `dev.sh` finds it at `../PageRank_data` (main checkout) or `../../PageRank_data` (worktrees); set `DATA_DIR` to override.
