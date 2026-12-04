@@ -10,6 +10,7 @@
 #   scripts/dev.sh shell                 bash inside the client container
 #   scripts/dev.sh logs [service]        follow logs
 #   scripts/dev.sh ps                    list containers
+#   scripts/dev.sh datadir               print the resolved shared data dir (DATA_DIR)
 set -euo pipefail
 
 # Git Bash would otherwise rewrite /opt/... and /data/... arguments into Windows paths.
@@ -19,14 +20,30 @@ export MSYS2_ARG_CONV_EXCL='*'
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-# Shared data dir lives outside the repo. Works from the main checkout
-# (../PageRank_data) and from worktrees under ../PageRank_wt/<name> (../../PageRank_data).
-if [[ -z "${DATA_DIR:-}" ]]; then
-  for cand in ../PageRank_data ../../PageRank_data; do
-    if [[ -d "$cand" ]]; then DATA_DIR="$cand"; break; fi
-  done
-  DATA_DIR="${DATA_DIR:-../PageRank_data}"
+# Shared data dir lives outside the repo, next to the MAIN checkout:
+#   <parent of main checkout>/PageRank_data   (D:\Codebase\PageRank_data)
+# An explicit DATA_DIR always wins. Otherwise the main checkout is found through
+# `git rev-parse --git-common-dir` (the same .git for the main checkout and every worktree),
+# so the result does not depend on where the worktree lives. A missing directory is a hard
+# error: docker would otherwise silently create an empty one and mount it at /data.
+resolve_data_dir() {
+  if [[ -n "${DATA_DIR:-}" ]]; then
+    printf '%s\n' "$DATA_DIR"; return
+  fi
+  local common main
+  common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || {
+    echo "dev.sh: not a git checkout and DATA_DIR is not set" >&2; return 1; }
+  main="$(cd "$common/.." && pwd)"
+  printf '%s\n' "$(dirname "$main")/PageRank_data"
+}
+DATA_DIR="$(resolve_data_dir)"
+if [[ ! -d "$DATA_DIR" ]]; then
+  echo "dev.sh: DATA_DIR '$DATA_DIR' does not exist; set DATA_DIR to the shared data folder" >&2
+  exit 1
 fi
+DATA_DIR="$(cd "$DATA_DIR" && pwd)"
+# Docker on Windows wants D:/... rather than the MSYS /d/... form.
+if command -v cygpath >/dev/null 2>&1; then DATA_DIR="$(cygpath -m "$DATA_DIR")"; fi
 export DATA_DIR
 
 COMPOSE=(docker compose)   # run from $ROOT (cd above); no -f: MSYS_NO_PATHCONV breaks /d/... paths
@@ -62,6 +79,8 @@ case "$cmd" in
     "${COMPOSE[@]}" logs -f "$@" ;;
   ps)
     "${COMPOSE[@]}" ps ;;
+  datadir)
+    echo "$DATA_DIR" ;;
   *)
-    sed -n '2,13p' "$0"; exit 1 ;;
+    sed -n '2,14p' "$0"; exit 1 ;;
 esac

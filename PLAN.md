@@ -143,8 +143,15 @@ There is a single function, `run_pagerank(spark, links, v_mode, iters=20, num_pa
 
 **Ranking outputs** (`src/analysis.py`)
 - Top 20 PR and top 20 PPR, joined with `titles`.
-- **PPR/PR ratio:** filter on `PPR > τ`. Default τ = 10/N_reachable, or alternatively keep the top-K by PPR. The script prints a **sensitivity table** for 3 thresholds to justify the choice in the README.
+- **PPR/PR ratio:** filter on `PPR > τ`. The script prints a **sensitivity table** over several thresholds to justify the choice in the README. The first idea was τ = 10/N_reachable or a top-K by PPR; it was superseded by the stability rule below, and both remain rows of the table.
 - Save as CSV and Markdown in `results/`.
+- **Implemented (`feature/analysis-timing`):**
+  - Rankings are `orderBy(r desc, id asc).limit(k)`; titles come from one filtered scan (`id IN (...)`) for every printed id.
+  - PR ⋈ PPR on `id` uses the two final checkpoints, both `hashpartitioning(id, n)`, so it is a sort-merge join with no Exchange (tested). It runs once after the iterations and is outside the per-iteration proof.
+  - Thresholds are multiples of the run's own 1/N. Sensitivity rows: `0` (no threshold, reference only), `1/N, 10/N, 100/N, 1000/N, 10000/N`, `10/Nreach` and `top1000`. The default is chosen only from the `1/N … 1000/N` grid.
+  - The default τ rule was fixed before looking at results: the smallest τ on the k/N grid whose ratio top-20 shares ≥ 15/20 pages with the top-20 of the next (10× larger) τ. If none qualifies, fall back to 100/N. `--tau` overrides it.
+  - Since PR(p) ≥ (1−d)/N, PPR/PR ≤ PPR·N/(1−d), so a page needs PPR > ratio₂₀·(1−d)/N to enter the top-20. Any τ below that leaves the top-20 unchanged. On the 10% sample this bound is about 1,041/N; the top-20 first changes at 10000/N.
+  - `ratio_sensitivity.md` holds the table (pages kept, PPR mass kept, overlaps, min PPR·N, low-PPR count, the top-20 titles per τ) and a generated justification paragraph.
 
 ## Phase 3: Tests (`tests/`, pytest inside the container)
 - Use a small graph with **dangling nodes**, **nodes with no in-links**, a self-loop and a cycle.
@@ -159,6 +166,10 @@ There is a single function, `run_pagerank(spark, links, v_mode, iters=20, num_pa
 - Timing harness, written to `results/timings.csv` with run_id, mode, nodes, cores, partitions, prep_s, and per-iteration seconds:
   - **prep** = read Parquet + repartition + cache + `count()`.
   - **per iteration** = time of each checkpointed iteration.
+  - **Implemented:** `src/timing.py` writes one row per (run, mode). Its columns are `run_id, timestamp, label, input, mode, master, spark_version, nodes, executors, cores_total, partitions, n_nodes, n_links, prep_s, prep_shared, init_s, iter_1..iter_20, iters, iter_mean_s, iter_total_s, total_s`.
+    - With `--mode both`, PR and PPR share one `prepare_graph`, so `prep_shared=True`. Count `prep_s` once per run.
+    - `iterations_<mode>.csv` logs Σr, |1−Σr|, D and the seconds of each iteration.
+    - `run_info.json` records the config, the chosen τ and the plan check.
 - Run on the 10% sample with 2 local workers. Validate the top-20 sanity (expect pages like United States and France in PR, and Pays de la Loire/Loire-Atlantique-like pages in PPR), the sum-to-one log, and the plan.
 - Try the **full dataset locally once**, if memory allows, to find memory and partition settings before paying for cloud time. Local timings are **not** used for the 2/4/6 comparison.
 
