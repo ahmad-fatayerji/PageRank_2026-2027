@@ -11,7 +11,7 @@ single-core scan the bottleneck of every job.
 So we pay for it **exactly once**, here:
 
 1. read the ``.gz`` once (one task), with an explicit schema;
-2. immediately ``repartition(P)`` (round-robin) so that every later stage runs
+2. immediately ``repartition(P, "src")`` (hash) so that every later stage runs
    on P tasks in parallel;
 3. write a staging Parquet copy; every statistic and output below is computed
    from that Parquet, never from the ``.gz`` again;
@@ -245,7 +245,10 @@ def convert(args: argparse.Namespace) -> dict:
         F.regexp_replace(F.col("page_title_to"), "\r$", "").alias("dst_title"),
     )
     t_read = time.time()
-    parsed.repartition(args.partitions).write.mode("overwrite").parquet(staging)
+    # Hash on src rather than round-robin: round-robin makes the single gz task
+    # sort all its rows first (spark.sql.execution.sortBeforeRepartition), which
+    # spills the whole file to disk several times; hashing streams.
+    parsed.repartition(args.partitions, "src").write.mode("overwrite").parquet(staging)
     read_s = time.time() - t_read
     log.info("gz -> staging Parquet in %.1f s", read_s)
 

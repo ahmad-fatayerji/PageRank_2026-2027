@@ -34,7 +34,9 @@ core has to decompress and parse the whole 2.4 GB file, whatever the cluster
 size. `src/prepare_data.py convert` pays that cost **once**:
 
 1. It reads the `.gz` with an explicit schema, in a single task.
-2. It immediately calls `repartition(P)` and writes a staging Parquet copy.
+2. It immediately calls `repartition(P, "src")` and writes a staging Parquet
+   copy. It hashes on src instead of using round-robin, because round-robin
+   would make the single task sort the whole file first.
 3. It computes every output and statistic from Parquet.
 4. It deletes the staging copy.
 
