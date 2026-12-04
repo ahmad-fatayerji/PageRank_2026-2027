@@ -106,15 +106,13 @@ def build_spark(app_name: str, shuffle_partitions: int) -> SparkSession:
 
     Whichever path is taken, AQE and auto-broadcast are disabled (AGENTS.md §2).
     """
-    spark = None
     try:
         from src.config import get_spark  # type: ignore
-
-        try:
-            spark = get_spark(app_name)
-        except TypeError:
-            spark = get_spark()
     except ImportError:
+        get_spark = None
+    if get_spark is not None:
+        spark = get_spark(app_name, shuffle_partitions)
+    else:
         spark = (
             SparkSession.builder.appName(app_name)
             .config("spark.sql.adaptive.enabled", "false")
