@@ -45,9 +45,12 @@ compressed and splittable.
 
 ## Parsing decisions
 
-- **`quote=""`** (together with `sep="\t"` and `header=True`): titles contain
-  `"`, as in `"Weird Al" Yankovic`. With the default quote character, a stray
-  `"` would swallow tabs and newlines until the next quote.
+- **`quote=""`** (together with `sep="\t"` and `header=True`): about 16,000
+  titles contain `"`. The dump CSV-quotes them, as in
+  `"James ""Bubber"" Miley"`. We read with no quote character, so a malformed
+  quote can never swallow a tab or a line and corrupt the ids. The title
+  columns are then unquoted (outer quotes removed, `""` turned back into
+  `"`). Ids are not affected by this choice.
 - **CRLF:** a trailing `\r` is stripped from the last column.
 - **`int` ids everywhere:** ids are read as strings. A value that is all digits
   becomes `IntegerType` (`try_cast`). Anything else (empty, text, overflow)
@@ -120,3 +123,42 @@ spark-submit src/prepare_data.py sample --fraction 0.1 --seed 42
 
 Each graph has expected statistics in `*_expected.json`.
 `prepare_data.py` reproduces them exactly.
+
+## Real statistics (2018-03-01)
+
+These were measured locally in Docker: `pagerank-spark:3.5`, `local[*]` on
+20 cores, driver 10g, Docker VM with 16 GB. They come from
+`/data/parquet/stats.json` and `/data/parquet/stats_links_10pct.json`.
+
+| | Full graph | 10 % sample (seed 42) |
+|---|---|---|
+| Rows read | 163,380,007 | – |
+| Malformed rows dropped | 0 | – |
+| Duplicate `(src, dst)` removed | 0 | – |
+| Edges | 163,380,007 | 16,335,536 |
+| Self-loops | 17,366 | 1,717 |
+| N (distinct src ∪ dst) | 13,685,337 | 6,175,460 |
+| Pages with out-links | 13,668,917 | 4,887,248 |
+| Dangling pages (out-degree 0) | 16,420 | 1,288,212 |
+| Pages without in-links | 5,380,306 | 2,554,750 |
+| Nantes (67453) out / in degree | 585 / 2,769 | 66 / 292 |
+| Parquet size | links 1.21 GB, titles 0.31 GB | 136 MB |
+| Runtime | 612 s, of which 444 s is the single-task gz read | 24 s |
+
+Observations:
+
+- **Ids are clean.** No row was malformed and the dump has no duplicate
+  edges, so deduplication is a no-op on 2018.
+- **Titles:** 132 ids carry two titles. They are upper/lower-case variants of
+  single Unicode letters (`Ꝗ`/`ꝗ`, `Ⅱ`/`ⅱ`), and the smallest one is kept.
+  16,147 titles contain `"`.
+- **Redirect pages appear as sources.** 5.38 M of the N pages have no in-link,
+  and 5.14 M of those have exactly one out-link. Their titles (for example
+  `BaltimoreRavens`, `Anastasius III`) are redirect pages. Link targets are
+  resolved in WikiLinkGraphs, so nothing points at a redirect, but the
+  redirect page itself is listed with its single link. The assignment defines
+  N as the distinct pages that are a source or target, so these pages stay in
+  N. Each one gets teleport mass `(1-d)/N` and passes it on to its target.
+- **Few dangling pages.** Only 16,420 pages have no out-link. In the 10 %
+  edge sample, most pages lose all their out-edges, so the dangling share is
+  much higher there (1.29 M of 6.18 M).
