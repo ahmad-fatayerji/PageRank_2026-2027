@@ -43,7 +43,13 @@ case "$cmd" in
   down)
     "${COMPOSE[@]}" down "$@" ;;
   test)
-    "${COMPOSE[@]}" exec -T spark-client python3 -m pytest "${@:--q}" ;;
+    # Tests use local[2], so no cluster is needed: reuse the running client if any,
+    # otherwise start a throw-away client container (no ports published, no master).
+    if [[ -n "$("${COMPOSE[@]}" ps -q --status running spark-client 2>/dev/null)" ]]; then
+      "${COMPOSE[@]}" exec -T spark-client python3 -m pytest "${@:--q}"
+    else
+      "${COMPOSE[@]}" run --rm --no-deps -T spark-client python3 -m pytest "${@:--q}"
+    fi ;;
   submit)
     app="${APP:-src/main.py}"
     "${COMPOSE[@]}" exec -T spark-client /opt/spark/bin/spark-submit \
