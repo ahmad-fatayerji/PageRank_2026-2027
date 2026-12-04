@@ -54,6 +54,7 @@ make submit ARGS="--input /data/parquet/links_10pct --titles /data/parquet/title
 - Outputs:
   - `results/<run-label>/`: `top20_pr`, `top20_ppr` and `top20_ratio` as `.csv` and `.md`, plus `ratio_sensitivity.md`, `iterations_<mode>.csv` (Σr, |1−Σr|, D and seconds per iteration), `plan_iteration_<mode>.txt` and `run_info.json`.
   - `results/timings.csv`: one row per run and mode.
+- `--out` may be a URI such as `gs://bucket/results/6w`. The files are then written on the driver and uploaded at the end (`src/remote_io.py`), with one `timings.csv` per run. This is how the Dataproc runs work; see [`docs/cloud.md`](docs/cloud.md).
 - `--save-ranks DIR` writes the full rank tables as Parquet, which are not committed. `python3 -m src.analysis --ranks DIR ...` then recomputes the rankings, for example with another `--tau`, without rerunning PageRank.
 - `results/timings.csv` columns:
   - `prep_s`: read Parquet, partition and materialise links and nodes.

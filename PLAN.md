@@ -197,7 +197,16 @@ README.md, PLAN.md, AGENTS.md, .gitignore
 
 ---
 
-## Phase 6 (later): Cloud on GCP Dataproc (outline only)
+## Phase 6 (later): Cloud on GCP Dataproc
+Runbook: [`docs/cloud.md`](docs/cloud.md). Scripts: `scripts/dataproc_{setup,prepare,run,collect,all}.sh`, settings in `scripts/dataproc_env.sh` (from the `.example`), all with `DRY_RUN=1`.
+Decisions taken (branch `feature/dataproc-scripts`):
+- `n2-standard-4` master and workers, image `2.2-debian12`, 100 GB pd-balanced, primary workers only, `--max-idle 30m --max-age 4h`.
+- Pinned executors: 1 per worker × 4 cores, 8g + 2g overhead, dynamic allocation off; `n = 3 × cores` (24/48/72). The script checks `executors`/`cores_total` in `run_info.json`.
+- 10 % `--mode both --explain` sanity job first on each config, then separate `--mode pr` and `--mode ppr` full jobs (prep timed per mode).
+- `.gz` streamed Zenodo → GCS by a job on the prep cluster (`scripts/dataproc_fetch.py`, MD5 checked), converted once there.
+- Outputs to `gs://` through `src/remote_io.py`, pulled into `results/cloud/<N>w/`.
+
+Original outline:
 - **Bucket:** upload the raw `.gz` once, run `prepare_data.py` once on Dataproc, and keep the Parquet (full data and 10%) in GCS.
 - **Cluster shapes, same hardware per worker:**
   - The 32-vCPU quota must cover the master as well as the workers. 6 workers × 4 vCPU (`n2-standard-4` or `e2-standard-4`) + a 4-vCPU master = 28 vCPU, which fits.
