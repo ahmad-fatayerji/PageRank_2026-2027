@@ -30,21 +30,21 @@ cd PageRank_2026-2027
 
 ## 2. Settings
 
+Only the project is needed. Export it once per shell; every script below reads it:
+
 ```bash
-cp scripts/dataproc_env.sh.example scripts/dataproc_env.sh
-PROJECT=your-project-id                        # gcloud projects list
-sed -i "s/^PROJECT_ID=.*/PROJECT_ID=\"$PROJECT\"/; s/^BUCKET=.*/BUCKET=\"$PROJECT-pagerank\"/" \
-    scripts/dataproc_env.sh
-sed -i 's/^BONUS_2008=0/BONUS_2008=1/' scripts/dataproc_env.sh   # optional: the 2008 bonus too
+export PROJECT_ID=your-project-id     # gcloud projects list; the bucket will be <project>-pagerank
+export BONUS_2008=1                   # optional: also the 2008 bonus snapshot
 ```
+
+`BUCKET`, `REGION` and `ZONE` can be overridden the same way (defaults: `<project>-pagerank`,
+`europe-west1`, `europe-west1-b`). For a persistent configuration, copy
+`scripts/dataproc_env.sh.example` to `scripts/dataproc_env.sh` and edit it instead.
 
 Keep every other value as it is: they define the hardware, and the 2/4/6 configs are only
-comparable if it is identical. If you change `REGION`/`ZONE`, check that the zone offers the
-pinned CPU platform:
-
-```bash
-gcloud compute zones describe europe-west1-b --format="value(availableCpuPlatforms)" | tr ';' '\n' | grep "Ice Lake"
-```
+comparable if it is identical. The scripts check before creating a cluster that the zone
+offers the pinned CPU platform (Intel Ice Lake), and stop with the list of available
+platforms if it does not.
 
 ## 3. One-time setup (no VM, about $0)
 
@@ -65,7 +65,7 @@ bash scripts/dataproc_all.sh               # prep, then 2, 4 and 6 workers, one 
 
 This makes the following steps happen:
 
-1. **Prep cluster** (3 VMs, about 30 min). It streams the `.gz` from Zenodo into your bucket
+1. **Prep cluster** (3 VMs, about 40 min). It streams the `.gz` from Zenodo into your bucket
    (MD5 checked), converts it to Parquet once, and draws the 10 % sample. It is the only
    cluster with external IPs, because image 2.2 VMs have none by default and the download
    needs the internet.
@@ -121,7 +121,7 @@ the comparable quantity.
 
 ```bash
 gcloud dataproc clusters list --region=europe-west1   # must be empty
-gcloud storage rm -r gs://$PROJECT-pagerank           # when done with the data
+gcloud storage rm -r gs://$PROJECT_ID-pagerank        # when done with the data
 gcloud storage ls | grep dataproc-temp                # Dataproc's temp bucket: delete it too
 ```
 
@@ -130,7 +130,7 @@ gcloud storage ls | grep dataproc-temp                # Dataproc's temp bucket: 
 | Symptom | Cause | Handled by |
 |---|---|---|
 | Fetch fails: `Network is unreachable` | Image 2.2 VMs have internal IPs only | The prep cluster gets `--public-ip-address` |
-| `executors=1`, `master=local[*]` in `run_info.json` | Spark started in local mode on the master VM | Jobs are submitted with `--master yarn`; the executor check aborts otherwise |
+| `executors=1`, `master=local[*]` in `run_info.json` | Spark started in local mode on the master VM | Fixed in `src/config.py` (`resolve_master`, commit `90e6dfb`); the jobs are also submitted with `--master yarn`, and the executor check aborts otherwise |
 | Quota check: `SSD_TOTAL_GB` too low | 7 × 100 GB disks > 500 GB default quota | 64 GB disks on every node (448 GB) |
 | VMs on different Intel generations | N2 mixes Cascade Lake and Ice Lake | `--*-min-cpu-platform="Intel Ice Lake"` plus a per-VM check |
 | Windows: `gcloud crashed (LayoutException)` | Git Bash's MSYS2 python3 is used | The scripts call gcloud's bundled Python |

@@ -4,6 +4,11 @@ This is the record of the actual Dataproc runs. The runbook (how to run) is
 [`cloud.md`](cloud.md); the final timing table goes in README §5.1. Fill in one section per
 config right after its run, from `results/cloud/<N>w/`.
 
+**Code version.** Every timed job ran commit `c8a7a82`. Later commits change only how the
+Spark master is chosen (`90e6dfb`: `resolve_master`, the root-cause fix for the `local[*]`
+attempt below) and the scripts' convenience options (`95c390e`). The algorithm, the plan and
+the results are unchanged, so the runs were not repeated.
+
 ## Fixed configuration (identical for every config, rule 11)
 
 Do **not** change any of these values between the 2-, 4- and 6-worker runs. Only the number of
