@@ -69,8 +69,9 @@ load_env() {
   : "${REGION:=europe-west1}" "${ZONE:=}" "${IMAGE_VERSION:=2.2-debian12}"
   : "${MASTER_MACHINE_TYPE:=n2-standard-4}" "${WORKER_MACHINE_TYPE:=n2-standard-4}"
   : "${MASTER_VCPUS:=4}" "${WORKER_VCPUS:=4}" "${MAX_VCPUS:=32}"
-  : "${MASTER_BOOT_DISK_TYPE:=pd-balanced}" "${MASTER_BOOT_DISK_GB:=100}"
-  : "${WORKER_BOOT_DISK_TYPE:=pd-balanced}" "${WORKER_BOOT_DISK_GB:=100}"
+  : "${MASTER_BOOT_DISK_TYPE:=pd-balanced}" "${MASTER_BOOT_DISK_GB:=64}"
+  : "${WORKER_BOOT_DISK_TYPE:=pd-balanced}" "${WORKER_BOOT_DISK_GB:=64}"
+  : "${MIN_CPU_PLATFORM=Intel Ice Lake}"
   : "${CLUSTER_PREFIX:=pagerank}" "${MAX_IDLE:=30m}" "${MAX_AGE:=4h}" "${YARN_NM_MEMORY_MB:=12288}"
   : "${EXECUTORS_PER_WORKER:=1}" "${EXECUTOR_CORES:=4}" "${EXECUTOR_MEMORY:=8g}"
   : "${EXECUTOR_MEMORY_OVERHEAD:=2g}" "${DRIVER_MEMORY:=8g}" "${PARTITIONS_PER_CORE:=3}"
@@ -198,10 +199,14 @@ cluster_properties() {
 
 # create_cluster NAME WORKERS
 create_cluster() {
-  local name="$1" w="$2" zone_args=()
+  local name="$1" w="$2" zone_args=() cpu_args=()
   [[ -n "$ZONE" ]] && zone_args=(--zone="$ZONE")
+  # Same CPU generation on every VM of every config: N2 may otherwise mix Cascade Lake and
+  # Ice Lake. Ice Lake is the newest N2 platform, so "min" pins it exactly.
+  [[ -n "$MIN_CPU_PLATFORM" ]] && cpu_args=(--master-min-cpu-platform="$MIN_CPU_PLATFORM"
+                                            --worker-min-cpu-platform="$MIN_CPU_PLATFORM")
   run "${GC[@]}" dataproc clusters create "$name" \
-    --region="$REGION" "${zone_args[@]}" \
+    --region="$REGION" "${zone_args[@]}" "${cpu_args[@]}" \
     --image-version="$IMAGE_VERSION" \
     --master-machine-type="$MASTER_MACHINE_TYPE" \
     --master-boot-disk-type="$MASTER_BOOT_DISK_TYPE" --master-boot-disk-size="${MASTER_BOOT_DISK_GB}GB" \
@@ -220,6 +225,51 @@ create_cluster() {
 record_platform() {
   local name="$1" out="$2"
   run_logged "$out" "${GC[@]}" compute instances list     --filter="labels.goog-dataproc-cluster-name=$name"     --format="csv(name,machineType.basename(),cpuPlatform,zone.basename())"     || warn "could not record the CPU platform of $name"
+}
+
+# record_specs NAME DIR STAMP: full hardware record of the cluster (rule 11), then a hard
+# check that every VM is identical. Writes DIR/specs_STAMP.{csv,md} and the Dataproc config.
+record_specs() {
+  local name="$1" dir="$2" stamp="$3"
+  local vms="$dir/specs_$stamp.csv" md="$dir/specs_$stamp.md"
+  run_logged "$dir/cluster_config_$stamp.yaml" "${GC[@]}" dataproc clusters describe "$name" \
+    --region="$REGION" --format=yaml || warn "could not save the cluster config of $name"
+  is_dry && { log "(dry run) would record and check the VM specs of $name"; return 0; }
+  # One row per VM: the boot disk has the VM's name; vCPU/RAM come from the machine type.
+  local inst disks mt
+  inst="$("${GC[@]}" compute instances list --filter="labels.goog-dataproc-cluster-name=$name" \
+    --format="csv[no-heading](name,machineType.basename(),cpuPlatform,zone.basename())")"
+  disks="$("${GC[@]}" compute disks list --filter="name~^$name-" \
+    --format="csv[no-heading](name,type.basename(),sizeGb)")"
+  mt="$("${GC[@]}" compute machine-types describe "$WORKER_MACHINE_TYPE" --zone="${ZONE:-${REGION}-b}" \
+    --format="csv[no-heading](guestCpus,memoryMb)")"
+  [[ -n "$inst" ]] || die "no VMs found for cluster $name"
+  {
+    echo "vm,role,machine_type,vcpu,memory_gb,cpu_platform,disk_type,disk_gb,zone,image"
+    local vm mtype plat zone role dline
+    while IFS=, read -r vm mtype plat zone; do
+      [[ "$vm" == *-m ]] && role=master || role=worker
+      dline="$(awk -F, -v v="$vm" '$1 == v {print $2 "," $3}' <<<"$disks")"
+      echo "$vm,$role,$mtype,${mt%%,*},$(( ${mt##*,} / 1024 )),$plat,${dline:-?,?},$zone,$IMAGE_VERSION"
+    done <<<"$inst"
+  } > "$vms"
+  {
+    echo "# Hardware of cluster \`$name\` ($stamp)"
+    echo
+    echo "| VM | Role | Machine type | vCPU | RAM (GB) | CPU platform | Disk | Disk (GB) | Zone | Image |"
+    echo "|---|---|---|---:|---:|---|---|---:|---|---|"
+    tail -n +2 "$vms" | awk -F, '{printf "| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10}'
+  } > "$md"
+  cat "$md" >&2
+  # Identical hardware on every VM: machine type, CPU platform, disk type and size.
+  local variants
+  variants="$(tail -n +2 "$vms" | cut -d, -f3,6,7,8 | sort -u)"
+  [[ "$(wc -l <<<"$variants")" == 1 ]] \
+    || die "VMs of $name are not identical (machine,cpu,disk,size):"$'\n'"$variants"
+  if [[ -n "$MIN_CPU_PLATFORM" ]] && [[ "$(cut -d, -f2 <<<"$variants")" != "$MIN_CPU_PLATFORM" ]]; then
+    die "$name runs on $(cut -d, -f2 <<<"$variants"), expected $MIN_CPU_PLATFORM"
+  fi
+  log "specs OK: every VM of $name is $variants"
 }
 
 delete_cluster() {

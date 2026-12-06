@@ -75,6 +75,7 @@ assert_no_cluster
 trap cleanup EXIT INT TERM
 log "creating $CLUSTER ($W workers, $(cluster_vcpus "$W") vCPU)"
 create_cluster "$CLUSTER" "$W"
+record_specs "$CLUSTER" "$LOCAL_RESULTS/prep" "$(date -u +%Y%m%dT%H%M%SZ)"   # same hardware as the 2/4/6 clusters
 for s in "${steps[@]}"; do
   log "== prepare: $s"
   case "$s" in

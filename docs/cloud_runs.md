@@ -15,6 +15,7 @@ workers, and so the executor count and n, changes.
 | Image | `2.2-debian12` (Spark version recorded in each `run_info.json`) |
 | Master | `n2-standard-4` (4 vCPU, 16 GB), 64 GB pd-balanced |
 | Each worker | `n2-standard-4` (4 vCPU, 16 GB), 64 GB pd-balanced, primary (no spot/preemptible) |
+| CPU platform | `Intel Ice Lake` on every VM, pinned with `--master/worker-min-cpu-platform`; checked by `record_specs` |
 | YARN memory per worker | 12288 MB |
 | Executors | 1 per worker, 4 cores, 8g heap + 2g overhead, dynamic allocation off |
 | Driver | 8g, on the master |
@@ -33,6 +34,8 @@ workers, and so the executor count and n, changes.
 
 - Date (UTC):
 - Commit (code sha in `gs://BUCKET/code/<sha>/`):
+- Hardware (`results/cloud/prep/specs_*.md`): 3 × n2-standard-4, Intel Ice Lake, 64 GB pd-balanced
+- First attempt stopped during the fetch: its VMs landed on Intel Cascade Lake, before the CPU platform was pinned
 - Command: `bash scripts/dataproc_prepare.sh`
 - Wall time (cluster create → delete):
 - `results/cloud/prep/stats.json`: N = , links =
@@ -46,7 +49,7 @@ workers, and so the executor count and n, changes.
 - Date (UTC), start → end:
 - Commit:
 - Command: `bash scripts/dataproc_run.sh N`
-- CPU platform of every VM (`results/cloud/Nw/cpu_platform_*.csv`):
+- Hardware of every VM (`results/cloud/Nw/specs_*.md`, all identical, checked by the script):
 - Checks:
   - [ ] `run_info.json`: executors = N, cores_total = 4N
   - [ ] AQE `false`, broadcast `-1`, `plans.*.exchanges = 1`

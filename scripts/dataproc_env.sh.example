@@ -17,6 +17,7 @@ MASTER_MACHINE_TYPE="n2-standard-4"      # 4 vCPU, 16 GB
 WORKER_MACHINE_TYPE="n2-standard-4"      # 4 vCPU, 16 GB
 MASTER_VCPUS=4                           # must match the machine types (used for checks only)
 WORKER_VCPUS=4
+MIN_CPU_PLATFORM="Intel Ice Lake"         # same CPU generation on every VM of every cluster (rule 11)
 MAX_VCPUS=32                             # assignment cap, master included
 MASTER_BOOT_DISK_TYPE="pd-balanced"
 MASTER_BOOT_DISK_GB=64                  # 7 x 64 = 448 GB <= 500 GB SSD_TOTAL_GB quota

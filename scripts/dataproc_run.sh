@@ -69,7 +69,7 @@ package_code
 assert_no_cluster
 trap cleanup EXIT INT TERM
 create_cluster "$CLUSTER" "$W"
-record_platform "$CLUSTER" "$LOCAL_RESULTS/${W}w/cpu_platform_$STAMP.csv"
+record_specs "$CLUSTER" "$LOCAL_RESULTS/${W}w" "$STAMP"   # dies (cluster deleted) if VMs differ
 
 # 10 % first (rule 9): correctness + plan proof on this Spark version before the full data.
 if [[ "${SKIP_10PCT:-0}" != 1 ]]; then
