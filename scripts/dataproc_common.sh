@@ -97,8 +97,28 @@ load_env() {
   GC=(gcloud --project="$PROJECT_ID")
 }
 
+# Windows/Git Bash: find a winget/installer gcloud that is not on PATH yet, and make its sh
+# wrapper use the bundled Python. Otherwise it picks MSYS2's python3, which cannot read the
+# C:\ paths and crashes with "LayoutException: ... lib/surface does not exist".
+setup_gcloud_windows() {
+  command -v cygpath >/dev/null 2>&1 || return 0
+  local sdk="" cand
+  for cand in "${LOCALAPPDATA:+$(cygpath -u "$LOCALAPPDATA")/Google/Cloud SDK/google-cloud-sdk}" \
+              "/c/Program Files (x86)/Google/Cloud SDK/google-cloud-sdk" \
+              "/c/Program Files/Google/Cloud SDK/google-cloud-sdk"; do
+    [[ -n "$cand" && -x "$cand/bin/gcloud" ]] && { sdk="$cand"; break; }
+  done
+  [[ -n "$sdk" && -x "$sdk/platform/bundledpython/python.exe" ]] || return 0
+  # Call the bundled Python like gcloud.cmd does. The script path must be D:/... form, since
+  # MSYS_NO_PATHCONV=1 (set above for gs:// URIs) stops Git Bash from converting it.
+  GCLOUD_PYTHON="$sdk/platform/bundledpython/python.exe"
+  GCLOUD_PY="$(cygpath -m "$sdk/lib/gcloud.py")"
+  gcloud() { "$GCLOUD_PYTHON" "$GCLOUD_PY" "$@"; }
+}
+
 require_gcloud() {
   is_dry && return 0
+  setup_gcloud_windows
   command -v gcloud >/dev/null 2>&1 || die "gcloud not found: install the Google Cloud SDK (docs/cloud.md)"
 }
 
