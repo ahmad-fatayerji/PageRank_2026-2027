@@ -1,0 +1,63 @@
+Job [c5006e195a1349249fc2f6dba08cc61a] submitted.
+Waiting for job output...
+[1/3] https://zenodo.org/api/records/2539424/files/enwiki.wikilink_graph.2018-03-01.csv.gz/content -> gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2018-03-01.csv.gz
+Copying file://- to gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2018-03-01.csv.gz
+  
+.........................................................................................................................  0.27 GB, 11 MB/s
+..........................................................................................  0.54 GB, 12 MB/s
+............................................................................  0.81 GB, 14 MB/s
+................................................................................................................  1.07 GB, 13 MB/s
+.................................................................................................  1.34 GB, 13 MB/s
+....................................................................................................  1.61 GB, 13 MB/s
+............................................................................................................  1.88 GB, 13 MB/s
+..............................................................................................  2.15 GB, 13 MB/s
+........................................................................................................
+
+Average throughput: 13.7MiB/s
+OK gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2018-03-01.csv.gz md5=e40dd3800f23777816ce55086c9372d2 bytes=2397200707 in 182s
+Job [c5006e195a1349249fc2f6dba08cc61a] finished successfully.
+done: true
+driverControlFilesUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/c5006e195a1349249fc2f6dba08cc61a/
+driverOutputResourceUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/c5006e195a1349249fc2f6dba08cc61a/driveroutput
+jobUuid: 01f11be9-01a3-3a79-b1c0-0d779a86179b
+labels:
+  app: pagerank
+  workers: '2'
+placement:
+  clusterName: pagerank-prep
+  clusterUuid: 0756447c-fe66-4b9b-95bf-51c42037bc37
+pysparkJob:
+  args:
+  - --year
+  - '2018'
+  - --dest
+  - gs://soy-tower-516711-f6-pagerank/raw
+  mainPythonFileUri: gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/dataproc_fetch.py
+  properties:
+    spark.driver.memory: 8g
+    spark.dynamicAllocation.enabled: 'false'
+    spark.executor.cores: '4'
+    spark.executor.instances: '2'
+    spark.executor.memory: 8g
+    spark.executor.memoryOverhead: 2g
+    spark.scheduler.maxRegisteredResourcesWaitingTime: 300s
+    spark.scheduler.minRegisteredResourcesRatio: '1.0'
+    spark.sql.adaptive.enabled: 'false'
+    spark.sql.autoBroadcastJoinThreshold: '-1'
+    spark.sql.shuffle.partitions: '64'
+  pythonFileUris:
+  - gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/src.zip
+reference:
+  jobId: c5006e195a1349249fc2f6dba08cc61a
+  projectId: soy-tower-516711-f6
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T17:41:12.945433Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T17:38:01.651033Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T17:38:01.743994Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T17:38:02.136319Z'

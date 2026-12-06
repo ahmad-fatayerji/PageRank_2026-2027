@@ -1,0 +1,1433 @@
+Job [4ad460ab2c1c48688326652b292b43e4] submitted.
+Waiting for job output...
+26/12/06 18:05:30 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 18:05:30 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 18:05:30 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 18:05:30 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 18:05:31 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 18:05:31 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 18:05:31 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 18:05:31 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 18:05:31 INFO DataprocSparkPlugin: Registered 188 executor metrics
+26/12/06 18:05:32 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:05:32 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580331477.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+2026-12-06 18:05:34,049 INFO prepare_data: Reading gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2008-03-01.csv.gz once (gzip is not splittable: single task)
+26/12/06 18:05:38 INFO ZlibFactory: Successfully loaded & initialized native-zlib library
+26/12/06 18:05:38 INFO CodecPool: Got brand-new decompressor [.gz]
+26/12/06 18:09:04 INFO GhfsGlobalStorageStatistics: periodic connector metrics: {action_http_delete_request=1, action_http_delete_request_duration=29, action_http_delete_request_max=29, action_http_delete_request_mean=29, action_http_delete_request_min=29, action_http_post_request=6, action_http_post_request_duration=297, action_http_post_request_max=82, action_http_post_request_mean=49, action_http_post_request_min=36, action_http_put_request=2, action_http_put_request_duration=139, action_http_put_request_max=73, action_http_put_request_mean=69, action_http_put_request_min=66, directories_created=2, files_created=1, gcs_api_client_non_found_response_count=14, gcs_api_client_precondition_failed_response_count=1, gcs_api_client_side_error_count=15, gcs_api_time=1369, gcs_api_total_request_count=37, gcs_connector_time=2867, gcs_get_media_request=1, gcs_get_media_request_duration=66, gcs_get_media_request_max=66, gcs_get_media_request_mean=66, gcs_get_media_request_min=66, gcs_get_other_request=1, gcs_list_dir_request=1, gcs_list_dir_request_duration=29, gcs_list_dir_request_max=29, gcs_list_dir_request_mean=29, gcs_list_dir_request_min=29, gcs_list_file_request=5, gcs_list_file_request_duration=242, gcs_list_file_request_max=136, gcs_list_file_request_mean=48, gcs_list_file_request_min=23, gcs_metadata_request=20, gcs_metadata_request_duration=550, gcs_metadata_request_max=132, gcs_metadata_request_mean=27, gcs_metadata_request_min=13, gs_filesystem_create=3, gs_filesystem_initialize=2, op_create=1, op_create_duration=86, op_create_max=86, op_create_mean=86, op_create_min=86, op_exists=2, op_get_file_status=4, op_get_file_status_duration=503, op_get_file_status_max=424, op_get_file_status_mean=125, op_get_file_status_min=23, op_get_list_status_result_size=1, op_hflush=9, op_hflush_duration=387, op_hflush_max=236, op_hflush_mean=43, op_list_status=1, op_list_status_duration=25, op_list_status_max=25, op_list_status_mean=25, op_list_status_min=25, op_mkdirs=2, op_mkdirs_duration=276, op_mkdirs_max=165, op_mkdirs_mean=138, op_mkdirs_min=111, op_open=1, op_open_duration=41, op_open_max=41, op_open_mean=41, op_open_min=41, stream_read_bytes=643111066, stream_read_close_operations=1, stream_read_operations=9814, stream_read_operations_duration=1549, stream_read_operations_incomplete=2, stream_read_operations_max=75, stream_write_bytes=122146, uptimeSeconds=215}
+[CONTEXT ratelimit_period="5 MINUTES" ]
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:06 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:06 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:06 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:06 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:09:06 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:09:06 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:09:06 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:09:11 INFO RequestTracker: Detected high latency for [url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000003_4/part-00003-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet&uploadType=resumable&upload_id=AEM5jnGbzWQqaC0gu3hqmelF0U8L_iO80lQrSuT1bwXRNNcSvD645w8t0r75LIrSOuDru6cw9oB-uOyeOkxm3RwOnqMtLPCW_yqXqQ-Cw6agdD0; invocationId=gccl-invocation-id/c6f6ca5c]. durationMs=370; method=PUT; thread=gcs-async-channel-pool-1 [CONTEXT ratelimit_period="10 SECONDS" ]
+26/12/06 18:09:11 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000002_3/' directory.
+26/12/06 18:09:11 INFO GoogleCloudStorageImpl: Checking if gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000002_3 is HN enabled returned false
+26/12/06 18:09:11 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000003_4/' directory.
+26/12/06 18:09:11 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000001_2/' directory.
+26/12/06 18:09:11 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/' directory.
+26/12/06 18:09:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:11 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:09:11 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/' directory.
+26/12/06 18:09:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:12 INFO GhfsGlobalStorageStatistics: Detected potential high latency for operation action_http_put_request. latencyMs=1667; previousMaxLatencyMs=402; operationCount=7; context=[url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000000_1/part-00000-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet&uploadType=resumable&upload_id=AFy3sg12EdankC-L_aMfN4oDJwACE5n30-yu3OWx5GgA3IZ8svNSzoTYOP0nnLmupO0GYbFJQEoSGXKPkbff3pjlfq3czwFizNYKGUaz_2sbafc; invocationId=gccl-invocation-id/3697c427]; thread=gcs-async-channel-pool-2
+26/12/06 18:09:12 INFO GhfsGlobalStorageStatistics: Detected potential high latency for operation stream_write_close_operations. latencyMs=1674; previousMaxLatencyMs=412; operationCount=4; context=gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000000_1/part-00000-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet; thread=Executor task launch worker for task 0.0 in stage 1.0 (TID 1)
+26/12/06 18:09:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000000_1/' directory.
+26/12/06 18:09:13 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:13 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:13 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000004_5/' directory.
+26/12/06 18:09:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000005_6/' directory.
+26/12/06 18:09:13 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:13 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:13 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:14 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000007_8/' directory.
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:15 INFO GhfsGlobalStorageStatistics: Detected potential high latency for operation action_http_put_request. latencyMs=1901; previousMaxLatencyMs=1667; operationCount=11; context=[url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000006_7/part-00006-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet&uploadType=resumable&upload_id=AEM5jnGr8WolkWUGg1BGirl3udigxa_6TFEGkNI1VIC4tOapHo6G_rVACBLG3W3_6d00jelgEZNoxqhXpSOuhB-QrtZXJLCj5oO-IS2oopiTAeZL; invocationId=gccl-invocation-id/7db53a4f]; thread=gcs-async-channel-pool-4
+26/12/06 18:09:15 INFO GhfsGlobalStorageStatistics: Detected potential high latency for operation stream_write_close_operations. latencyMs=1907; previousMaxLatencyMs=1674; operationCount=9; context=gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000006_7/part-00006-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet; thread=Executor task launch worker for task 6.0 in stage 1.0 (TID 7)
+26/12/06 18:09:15 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000006_7/' directory.
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:15 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000009_10/' directory.
+26/12/06 18:09:15 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000008_9/' directory.
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:16 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000010_11/' directory.
+26/12/06 18:09:16 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:16 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:16 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000011_12/' directory.
+26/12/06 18:09:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000012_13/' directory.
+26/12/06 18:09:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000013_14/' directory.
+26/12/06 18:09:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:18 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000014_15/' directory.
+26/12/06 18:09:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:18 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000016_17/' directory.
+26/12/06 18:09:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000015_16/' directory.
+26/12/06 18:09:19 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:19 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:19 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:19 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:19 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:19 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000017_18/' directory.
+26/12/06 18:09:19 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:19 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:19 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:20 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000018_19/' directory.
+26/12/06 18:09:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000019_20/' directory.
+26/12/06 18:09:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000020_21/' directory.
+26/12/06 18:09:21 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:21 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:21 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:21 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:21 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:21 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000021_22/' directory.
+26/12/06 18:09:21 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:21 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:21 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:21 INFO RequestTracker: Detected high latency for [url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000022_23/part-00022-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet&uploadType=resumable&upload_id=AEM5jnHDiOblo_HQO4OpHX9aQscDIbeuQMk2f6aiRXiv6Y3hkTzYW_ykab7xNTEh7eNWBdQhwjzH_BH6TpUe4G7ThKz_2KsQfGOsyd8my4gCnY2A; invocationId=gccl-invocation-id/3697c427]. durationMs=302; method=PUT; thread=gcs-async-channel-pool-2 [CONTEXT ratelimit_period="10 SECONDS [skipped: 6]" ]
+26/12/06 18:09:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000022_23/' directory.
+26/12/06 18:09:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:22 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000023_24/' directory.
+26/12/06 18:09:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000024_25/' directory.
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000025_26/' directory.
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000026_27/' directory.
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:23 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000027_28/' directory.
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000028_29/' directory.
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000029_30/' directory.
+26/12/06 18:09:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000030_31/' directory.
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:25 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000031_32/' directory.
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000033_34/' directory.
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000034_35/' directory.
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000032_33/' directory.
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000035_36/' directory.
+26/12/06 18:09:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000036_37/' directory.
+26/12/06 18:09:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000037_38/' directory.
+26/12/06 18:09:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000038_39/' directory.
+26/12/06 18:09:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000039_40/' directory.
+26/12/06 18:09:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000042_43/' directory.
+26/12/06 18:09:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000041_42/' directory.
+26/12/06 18:09:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000040_41/' directory.
+26/12/06 18:09:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000043_44/' directory.
+26/12/06 18:09:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:32 INFO RequestTracker: Detected high latency for [url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000046_47/part-00046-10ebafb1-e18a-47d5-84a2-8c62c27da3b0-c000.snappy.parquet&uploadType=resumable&upload_id=AEM5jnExYOobOjARy2A6c0JuhpsflDUXGnDuiErGz75s9DGfJmilp1ESgs4aT0hRrLzS9JTpAM0lucdsQzT-jrFeGA9rGIhw9vWTq4NhplDHomw; invocationId=gccl-invocation-id/c6f6ca5c]. durationMs=321; method=PUT; thread=gcs-async-channel-pool-1 [CONTEXT ratelimit_period="10 SECONDS [skipped: 6]" ]
+26/12/06 18:09:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000046_47/' directory.
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000045_46/' directory.
+26/12/06 18:09:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000044_45/' directory.
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000047_48/' directory.
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000049_50/' directory.
+26/12/06 18:09:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000048_49/' directory.
+26/12/06 18:09:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000050_51/' directory.
+26/12/06 18:09:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000051_52/' directory.
+26/12/06 18:09:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000052_53/' directory.
+26/12/06 18:09:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000054_55/' directory.
+26/12/06 18:09:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000053_54/' directory.
+26/12/06 18:09:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000055_56/' directory.
+26/12/06 18:09:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000056_57/' directory.
+26/12/06 18:09:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000057_58/' directory.
+26/12/06 18:09:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000058_59/' directory.
+26/12/06 18:09:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000059_60/' directory.
+26/12/06 18:09:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:09:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:09:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000060_61/' directory.
+26/12/06 18:09:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000061_62/' directory.
+26/12/06 18:09:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000062_63/' directory.
+26/12/06 18:09:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/_temporary/0/_temporary/attempt_202612061805375901590265138565131_0001_m_000063_64/' directory.
+26/12/06 18:09:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges/' directory.
+26/12/06 18:09:40 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580331477.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 6]" ]
+2026-12-06 18:09:40,793 INFO prepare_data: gz -> staging Parquet in 245.2 s
+26/12/06 18:09:40 WARN DataSource: All paths were ignored:
+  gs://soy-tower-516711-f6-pagerank/parquet/2008/_staging_edges
+26/12/06 18:09:44 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:44 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:44 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:44 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:44 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:09:44 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:09:44 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:09:44 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:45 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+2026-12-06 18:09:52,001 INFO prepare_data: rows read=50270571, dropped (null/malformed id)=0
+26/12/06 18:09:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:55 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:55 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:55 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:55 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:55 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:55 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:56 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:56 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:56 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:56 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:57 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:57 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:57 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:09:57 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:00 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:00 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:00 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:00 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:01 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:01 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:01 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:01 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:02 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:03 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:03 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:03 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:03 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:03 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:03 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:04 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:04 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:04 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:04 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:05 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:05 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:05 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:08 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:08 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:08 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:09 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:10 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:10 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:11 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:11 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:10:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000000_98/' directory.
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000003_101/' directory.
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000002_100/' directory.
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/' directory.
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000001_99/' directory.
+26/12/06 18:10:17 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/' directory.
+26/12/06 18:10:17 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:10:17 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/' directory.
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:18 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000004_102/' directory.
+26/12/06 18:10:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000005_103/' directory.
+26/12/06 18:10:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000007_105/' directory.
+26/12/06 18:10:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000006_104/' directory.
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000008_106/' directory.
+26/12/06 18:10:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000009_107/' directory.
+26/12/06 18:10:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000010_108/' directory.
+26/12/06 18:10:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000011_109/' directory.
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:22 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000012_110/' directory.
+26/12/06 18:10:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000015_113/' directory.
+26/12/06 18:10:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000013_111/' directory.
+26/12/06 18:10:23 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000014_112/' directory.
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:24 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000016_114/' directory.
+26/12/06 18:10:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000017_115/' directory.
+26/12/06 18:10:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000019_117/' directory.
+26/12/06 18:10:25 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000018_116/' directory.
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000020_118/' directory.
+26/12/06 18:10:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000021_119/' directory.
+26/12/06 18:10:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000023_121/' directory.
+26/12/06 18:10:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000022_120/' directory.
+26/12/06 18:10:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:27 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000025_123/' directory.
+26/12/06 18:10:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000024_122/' directory.
+26/12/06 18:10:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000026_124/' directory.
+26/12/06 18:10:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000027_125/' directory.
+26/12/06 18:10:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000029_127/' directory.
+26/12/06 18:10:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000028_126/' directory.
+26/12/06 18:10:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000030_128/' directory.
+26/12/06 18:10:30 INFO RequestTracker: Detected high latency for [url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000031_129/part-00031-bf00bcf8-a636-423f-867c-87fafc2eff4f-c000.snappy.parquet&uploadType=resumable&upload_id=AEM5jnGiJbXN30fEfMcXaBYi-Hg5J379_psMT_p5K9BWHiz5u4NQf9MW1KIn6o0SpmlCnYiSamsvY2s0resLPZvnVw-eLmRS-1ZTql3hiXI0KCmc; invocationId=gccl-invocation-id/3697c427]. durationMs=341; method=PUT; thread=gcs-async-channel-pool-2 [CONTEXT ratelimit_period="10 SECONDS [skipped: 7]" ]
+26/12/06 18:10:31 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000031_129/' directory.
+26/12/06 18:10:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000033_131/' directory.
+26/12/06 18:10:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000032_130/' directory.
+26/12/06 18:10:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000034_132/' directory.
+26/12/06 18:10:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000035_133/' directory.
+26/12/06 18:10:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000036_134/' directory.
+26/12/06 18:10:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000038_136/' directory.
+26/12/06 18:10:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000037_135/' directory.
+26/12/06 18:10:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000039_137/' directory.
+26/12/06 18:10:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000040_138/' directory.
+26/12/06 18:10:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000041_139/' directory.
+26/12/06 18:10:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000042_140/' directory.
+26/12/06 18:10:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000043_141/' directory.
+26/12/06 18:10:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000044_142/' directory.
+26/12/06 18:10:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000045_143/' directory.
+26/12/06 18:10:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000046_144/' directory.
+26/12/06 18:10:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000047_145/' directory.
+26/12/06 18:10:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000048_146/' directory.
+26/12/06 18:10:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000049_147/' directory.
+26/12/06 18:10:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000050_148/' directory.
+26/12/06 18:10:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000051_149/' directory.
+26/12/06 18:10:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000052_150/' directory.
+26/12/06 18:10:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000053_151/' directory.
+26/12/06 18:10:42 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:42 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:42 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:42 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000054_152/' directory.
+26/12/06 18:10:42 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:42 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:42 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:42 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000055_153/' directory.
+26/12/06 18:10:43 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:43 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:43 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:43 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:43 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:43 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:43 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000056_154/' directory.
+26/12/06 18:10:43 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000057_155/' directory.
+26/12/06 18:10:43 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000059_157/' directory.
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:44 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000058_156/' directory.
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:10:44 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:10:45 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000060_158/' directory.
+26/12/06 18:10:45 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000061_159/' directory.
+26/12/06 18:10:45 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000062_160/' directory.
+26/12/06 18:10:45 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/_temporary/0/_temporary/attempt_20261206180952367579305913912719_0008_m_000063_161/' directory.
+26/12/06 18:10:45 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/links/' directory.
+26/12/06 18:10:45 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580331477.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+26/12/06 18:10:46 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/12/06 18:10:46 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:46 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:46 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:46 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:47 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:48 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:49 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:54 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:55 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:56 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:57 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:57 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:57 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:57 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:10:57 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:00 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:01 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:01 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:01 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:01 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:01 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:02 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:03 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:03 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:03 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:03 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:03 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(src_title, null))
+26/12/06 18:11:04 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:04 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:04 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:04 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:04 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:05 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:05 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:05 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:05 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:06 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:06 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:07 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:08 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:09 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:09 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:10 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:10 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:10 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:10 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:11 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:11 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:11 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:11 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:11 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:11 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:12 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:12 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:12 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:12 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:13 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:13 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:13 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:13 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:14 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:14 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:14 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:14 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:14 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:15 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:16 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:17 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:17 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:18 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:19 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:19 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:19 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:19 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:19 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:20 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:20 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:21 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:22 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:22 INFO FilterCompat: Filtering using predicate: and(and(noteq(src, null), noteq(dst, null)), noteq(dst_title, null))
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:26 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000003_185/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000000_182/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000001_183/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000002_184/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/' directory.
+26/12/06 18:11:27 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:11:27 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/' directory.
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000006_188/' directory.
+26/12/06 18:11:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000004_186/' directory.
+26/12/06 18:11:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000005_187/' directory.
+26/12/06 18:11:28 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000007_189/' directory.
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000010_192/' directory.
+26/12/06 18:11:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000009_191/' directory.
+26/12/06 18:11:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000011_193/' directory.
+26/12/06 18:11:29 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000008_190/' directory.
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:30 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000012_194/' directory.
+26/12/06 18:11:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000013_195/' directory.
+26/12/06 18:11:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000014_196/' directory.
+26/12/06 18:11:30 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000015_197/' directory.
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:31 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:31 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000018_200/' directory.
+26/12/06 18:11:31 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000017_199/' directory.
+26/12/06 18:11:31 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000016_198/' directory.
+26/12/06 18:11:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000019_201/' directory.
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:32 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000020_202/' directory.
+26/12/06 18:11:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000021_203/' directory.
+26/12/06 18:11:32 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000022_204/' directory.
+26/12/06 18:11:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000023_205/' directory.
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:33 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000025_207/' directory.
+26/12/06 18:11:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000024_206/' directory.
+26/12/06 18:11:33 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000026_208/' directory.
+26/12/06 18:11:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000027_209/' directory.
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:34 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000028_210/' directory.
+26/12/06 18:11:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000029_211/' directory.
+26/12/06 18:11:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000030_212/' directory.
+26/12/06 18:11:34 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000031_213/' directory.
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000032_214/' directory.
+26/12/06 18:11:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000033_215/' directory.
+26/12/06 18:11:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000034_216/' directory.
+26/12/06 18:11:35 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000035_217/' directory.
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:35 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000036_218/' directory.
+26/12/06 18:11:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000037_219/' directory.
+26/12/06 18:11:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000038_220/' directory.
+26/12/06 18:11:36 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000039_221/' directory.
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:36 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000040_222/' directory.
+26/12/06 18:11:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000041_223/' directory.
+26/12/06 18:11:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000043_225/' directory.
+26/12/06 18:11:37 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000042_224/' directory.
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:37 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000044_226/' directory.
+26/12/06 18:11:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000045_227/' directory.
+26/12/06 18:11:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000047_229/' directory.
+26/12/06 18:11:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000046_228/' directory.
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:38 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000048_230/' directory.
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:38 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000049_231/' directory.
+26/12/06 18:11:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000050_232/' directory.
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000051_233/' directory.
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:39 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000052_234/' directory.
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:39 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000053_235/' directory.
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000054_236/' directory.
+26/12/06 18:11:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000055_237/' directory.
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000056_238/' directory.
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:40 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000057_239/' directory.
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:40 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000058_240/' directory.
+26/12/06 18:11:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000059_241/' directory.
+26/12/06 18:11:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000060_242/' directory.
+26/12/06 18:11:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:41 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:11:41 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:11:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000061_243/' directory.
+26/12/06 18:11:41 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000062_244/' directory.
+26/12/06 18:11:42 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/_temporary/0/_temporary/attempt_202612061810469189605992807297816_0010_m_000063_245/' directory.
+26/12/06 18:11:42 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/titles/' directory.
+2026-12-06 18:11:43,957 WARNING prepare_data: 1 ids have several titles (kept the smallest); e.g. [(6567320, '?', '?')]
+26/12/06 18:11:47 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580331477.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 42]" ]
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:11:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:38 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:39 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:40 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:41 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:42 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:42 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:42 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:42 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:42 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:43 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:43 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:43 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:43 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:44 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:45 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:46 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:47 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:47 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:47 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:47 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:47 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:48 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:48 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:48 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:48 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:12:48 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:48 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580331477.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 51]" ]
+26/12/06 18:12:49 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:49 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:49 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:49 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:49 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:50 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:50 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:50 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:50 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:50 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:50 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:51 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:52 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:53 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:12:54 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/2008/' directory.
+===== convert stats (2008) =====
+{
+  "snapshot": "2008",
+  "input": "gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2008-03-01.csv.gz",
+  "output": "gs://soy-tower-516711-f6-pagerank/parquet/2008",
+  "partitions": 64,
+  "rows_read": 50270571,
+  "rows_dropped_malformed": 0,
+  "edges_before_dedup": 50270571,
+  "duplicates_removed": 0,
+  "titles": 3676126,
+  "ids_with_several_titles": 1,
+  "edges": 50270571,
+  "self_loops": 40876,
+  "N": 3676126,
+  "pages_with_out_links": 3471718,
+  "pages_with_in_links": 2450575,
+  "dangling_pages": 204408,
+  "pages_without_in_links": 1225551,
+  "nantes": {
+    "id": 67453,
+    "title": "Nantes",
+    "present": true,
+    "out_degree": 162,
+    "in_degree": 705
+  },
+  "schema_links": "struct<src:int,dst:int>",
+  "schema_titles": "struct<id:int,title:string>",
+  "parquet_bytes": {
+    "links": 407241406,
+    "titles": 79356109
+  },
+  "gz_read_and_stage_seconds": 245.2,
+  "total_seconds": 446.9
+}
+2026-12-06 18:12:57,033 INFO py4j.clientserver: Closing down clientserver connection
+26/12/06 18:12:57 INFO DataprocSparkPlugin: Shutting down executor plugin. metrics=[action_http_patch_request=0, files_created=197, gcs_api_server_timeout_count=0, op_get_list_status_result_size=518, op_open=1924, action_http_delete_request=217, gcs_api_time=388620, gcs_backoff_count=0, gcs_api_client_unauthorized_response_count=0, stream_read_close_operations=1924, stream_read_bytes_backwards_on_seek=4658106246, gs_filesystem_create=3, exception_count=6, gcs_exception_count=0, gcs_api_total_request_count=15482, op_create=197, stream_read_vectored_operations=0, gcs_metadata_request=7610, gcs_api_client_bad_request_count=0, action_http_put_request=216, op_create_non_recursive=0, gcs_api_client_gone_response_count=0, gs_filesystem_initialize=2, stream_read_vectored_incoming_ranges=0, stream_write_operations=283169, gcs_list_dir_request=394, stream_read_operations=734703, gcs_api_client_request_timeout_count=0, op_rename=192, op_get_file_status=2900, op_glob_status=0, op_exists=205, stream_write_bytes=1384660581, op_xattr_list=0, op_get_delegation_token=0, gcs_api_server_unavailable_count=0, directories_created=4, files_delete_rejected=0, stream_read_vectored_combined_ranges=0, op_xattr_get_named=0, gcs_list_file_request=3872, op_hsync=0, action_http_get_request=0, stream_read_operations_incomplete=2, op_delete=199, stream_read_bytes=3733944214, gcs_api_client_non_found_response_count=3188, op_list_located_status=0, gcs_api_client_requested_range_not_statisfiable_count=0, op_hflush=165, op_list_status=198, stream_read_vectored_read_bytes_discarded=0, op_xattr_get_named_map=0, gcs_api_client_side_error_count=3195, op_get_file_checksum=0, gcs_api_server_internal_error_count=0, stream_read_seek_bytes_skipped=13438275490, stream_write_close_operations=196, gcs_get_media_request=2436, gcs_connector_time=327490, files_deleted=199, action_http_post_request=651, op_mkdirs=4, gcs_api_client_rate_limit_error_count=0, op_copy_from_local_file=0, gcs_api_server_bad_gateway_count=0, stream_readVectored_range_duration=0, stream_read_seek_backward_operations=2499, gcs_api_server_side_error_count=0, stream_read_seek_operations=4998, gcs_get_other_request=20, stream_read_seek_forward_operations=2499, gcs_api_client_precondition_failed_response_count=7, op_xattr_get_map=0, delegation_tokens_issued=0, gcs_backoff_time=0, gcs_list_dir_request_min=10, gcs_metadata_request_min=7, op_delete_min=13, op_glob_status_min=0, op_create_non_recursive_min=0, op_hsync_min=0, op_xattr_get_named_min=0, op_xattr_get_named_map_min=0, op_hflush_min=0, op_xattr_list_min=0, action_http_put_request_min=53, op_open_min=8, gcs_list_file_request_min=9, stream_write_close_operations_min=69, op_create_min=32, action_http_delete_request_min=21, op_mkdirs_min=60, op_list_status_min=13, gcs_get_media_request_min=15, stream_readVectored_range_duration_min=0, stream_read_vectored_operations_min=0, stream_read_close_operations_min=0, stream_read_operations_min=0, stream_read_seek_operations_min=0, op_xattr_get_map_min=0, stream_write_operations_min=0, action_http_patch_request_min=0, op_get_file_status_min=8, op_rename_min=82, delegation_tokens_issued_min=0, action_http_post_request_min=22, stream_read_close_operations_max=0, stream_read_seek_operations_max=0, op_hflush_max=308, op_xattr_list_max=0, op_xattr_get_map_max=0, action_http_put_request_max=1901, action_http_patch_request_max=0, action_http_post_request_max=155, stream_write_close_operations_max=1907, action_http_delete_request_max=58, op_mkdirs_max=165, gcs_get_media_request_max=202, op_rename_max=188, stream_read_vectored_operations_max=0, stream_readVectored_range_duration_max=0, op_xattr_get_named_map_max=0, stream_write_operations_max=16, stream_read_operations_max=268, op_xattr_get_named_max=0, op_glob_status_max=0, op_create_non_recursive_max=0, op_get_file_status_max=424, op_open_max=228, delegation_tokens_issued_max=0, gcs_list_file_request_max=136, gcs_metadata_request_max=228, op_create_max=179, op_delete_max=203, op_list_status_max=46, op_hsync_max=0, gcs_list_dir_request_max=59, op_open_mean=15, op_xattr_list_mean=0, op_rename_mean=118, op_xattr_get_map_mean=0, gcs_list_dir_request_mean=19, op_glob_status_mean=0, stream_read_seek_operations_mean=0, gcs_list_file_request_mean=18, stream_write_operations_mean=0, op_hflush_mean=22, gcs_metadata_request_mean=16, op_list_status_mean=21, stream_read_close_operations_mean=0, op_xattr_get_named_map_mean=0, stream_read_vectored_operations_mean=0, op_mkdirs_mean=102, action_http_post_request_mean=41, stream_write_close_operations_mean=201, action_http_put_request_mean=185, action_http_patch_request_mean=0, op_hsync_mean=0, delegation_tokens_issued_mean=0, action_http_delete_request_mean=32, stream_read_operations_mean=0, op_create_mean=70, op_delete_mean=78, op_create_non_recursive_mean=0, stream_readVectored_range_duration_mean=0, op_xattr_get_named_mean=0, gcs_get_media_request_mean=44, op_get_file_status_mean=17, op_delete_duration=15555, op_get_file_status_duration=50369, action_http_put_request_duration=40082, stream_write_operations_duration=580, op_hsync_duration=0, gcs_metadata_request_duration=124765, gcs_get_media_request_duration=108878, gcs_list_file_request_duration=72742, op_list_status_duration=4251, op_mkdirs_duration=411, op_open_duration=29930, op_create_duration=13950, op_hflush_duration=3739, gcs_list_dir_request_duration=7646, op_glob_status_duration=0, stream_read_operations_duration=146479, action_http_delete_request_duration=7050, action_http_post_request_duration=27113, op_rename_duration=22705]
+26/12/06 18:12:57 INFO DataprocSparkPlugin: Shutting down driver plugin. metrics=[action_http_patch_request=0, files_created=197, gcs_api_server_timeout_count=0, op_get_list_status_result_size=518, op_open=1924, action_http_delete_request=217, gcs_api_time=388620, gcs_backoff_count=0, gcs_api_client_unauthorized_response_count=0, stream_read_close_operations=1924, stream_read_bytes_backwards_on_seek=4658106246, gs_filesystem_create=3, exception_count=6, gcs_exception_count=0, gcs_api_total_request_count=15482, op_create=197, stream_read_vectored_operations=0, gcs_metadata_request=7610, gcs_api_client_bad_request_count=0, action_http_put_request=216, op_create_non_recursive=0, gcs_api_client_gone_response_count=0, gs_filesystem_initialize=2, stream_read_vectored_incoming_ranges=0, stream_write_operations=283169, gcs_list_dir_request=394, stream_read_operations=734703, gcs_api_client_request_timeout_count=0, op_rename=192, op_get_file_status=2900, op_glob_status=0, op_exists=205, stream_write_bytes=1384660647, op_xattr_list=0, op_get_delegation_token=0, gcs_api_server_unavailable_count=0, directories_created=4, files_delete_rejected=0, stream_read_vectored_combined_ranges=0, op_xattr_get_named=0, gcs_list_file_request=3872, op_hsync=0, action_http_get_request=0, stream_read_operations_incomplete=2, op_delete=199, stream_read_bytes=3733944214, gcs_api_client_non_found_response_count=3188, op_list_located_status=0, gcs_api_client_requested_range_not_statisfiable_count=0, op_hflush=166, op_list_status=198, stream_read_vectored_read_bytes_discarded=0, op_xattr_get_named_map=0, gcs_api_client_side_error_count=3195, op_get_file_checksum=0, gcs_api_server_internal_error_count=0, stream_read_seek_bytes_skipped=13438275490, stream_write_close_operations=196, gcs_get_media_request=2436, gcs_connector_time=327490, files_deleted=199, action_http_post_request=651, op_mkdirs=4, gcs_api_client_rate_limit_error_count=0, op_copy_from_local_file=0, gcs_api_server_bad_gateway_count=0, stream_readVectored_range_duration=0, stream_read_seek_backward_operations=2499, gcs_api_server_side_error_count=0, stream_read_seek_operations=4998, gcs_get_other_request=20, stream_read_seek_forward_operations=2499, gcs_api_client_precondition_failed_response_count=7, op_xattr_get_map=0, delegation_tokens_issued=0, gcs_backoff_time=0, gcs_list_dir_request_min=10, gcs_metadata_request_min=7, op_delete_min=13, op_glob_status_min=0, op_create_non_recursive_min=0, op_hsync_min=0, op_xattr_get_named_min=0, op_xattr_get_named_map_min=0, op_hflush_min=0, op_xattr_list_min=0, action_http_put_request_min=53, op_open_min=8, gcs_list_file_request_min=9, stream_write_close_operations_min=69, op_create_min=32, action_http_delete_request_min=21, op_mkdirs_min=60, op_list_status_min=13, gcs_get_media_request_min=15, stream_readVectored_range_duration_min=0, stream_read_vectored_operations_min=0, stream_read_close_operations_min=0, stream_read_operations_min=0, stream_read_seek_operations_min=0, op_xattr_get_map_min=0, stream_write_operations_min=0, action_http_patch_request_min=0, op_get_file_status_min=8, op_rename_min=82, delegation_tokens_issued_min=0, action_http_post_request_min=22, stream_read_close_operations_max=0, stream_read_seek_operations_max=0, op_hflush_max=308, op_xattr_list_max=0, op_xattr_get_map_max=0, action_http_put_request_max=1901, action_http_patch_request_max=0, action_http_post_request_max=155, stream_write_close_operations_max=1907, action_http_delete_request_max=58, op_mkdirs_max=165, gcs_get_media_request_max=202, op_rename_max=188, stream_read_vectored_operations_max=0, stream_readVectored_range_duration_max=0, op_xattr_get_named_map_max=0, stream_write_operations_max=16, stream_read_operations_max=268, op_xattr_get_named_max=0, op_glob_status_max=0, op_create_non_recursive_max=0, op_get_file_status_max=424, op_open_max=228, delegation_tokens_issued_max=0, gcs_list_file_request_max=136, gcs_metadata_request_max=228, op_create_max=179, op_delete_max=203, op_list_status_max=46, op_hsync_max=0, gcs_list_dir_request_max=59, op_open_mean=15, op_xattr_list_mean=0, op_rename_mean=118, op_xattr_get_map_mean=0, gcs_list_dir_request_mean=19, op_glob_status_mean=0, stream_read_seek_operations_mean=0, gcs_list_file_request_mean=18, stream_write_operations_mean=0, op_hflush_mean=22, gcs_metadata_request_mean=16, op_list_status_mean=21, stream_read_close_operations_mean=0, op_xattr_get_named_map_mean=0, stream_read_vectored_operations_mean=0, op_mkdirs_mean=102, action_http_post_request_mean=41, stream_write_close_operations_mean=201, action_http_put_request_mean=185, action_http_patch_request_mean=0, op_hsync_mean=0, delegation_tokens_issued_mean=0, action_http_delete_request_mean=32, stream_read_operations_mean=0, op_create_mean=70, op_delete_mean=78, op_create_non_recursive_mean=0, stream_readVectored_range_duration_mean=0, op_xattr_get_named_mean=0, gcs_get_media_request_mean=44, op_get_file_status_mean=17, op_delete_duration=15555, op_get_file_status_duration=50369, action_http_put_request_duration=40082, stream_write_operations_duration=580, op_hsync_duration=0, gcs_metadata_request_duration=124765, gcs_get_media_request_duration=108878, gcs_list_file_request_duration=72742, op_list_status_duration=4251, op_mkdirs_duration=411, op_open_duration=29930, op_create_duration=13950, op_hflush_duration=3739, gcs_list_dir_request_duration=7646, op_glob_status_duration=0, stream_read_operations_duration=146479, action_http_delete_request_duration=7050, action_http_post_request_duration=27113, op_rename_duration=22705]
+Job [4ad460ab2c1c48688326652b292b43e4] finished successfully.
+done: true
+driverControlFilesUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/4ad460ab2c1c48688326652b292b43e4/
+driverOutputResourceUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/4ad460ab2c1c48688326652b292b43e4/driveroutput
+jobUuid: 5dd1cb63-adee-3e82-8f8c-f03ea102c70b
+labels:
+  app: pagerank
+  workers: '2'
+placement:
+  clusterName: pagerank-prep
+  clusterUuid: 0756447c-fe66-4b9b-95bf-51c42037bc37
+pysparkJob:
+  args:
+  - convert
+  - --snapshot
+  - '2008'
+  - --input
+  - gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2008-03-01.csv.gz
+  - --out
+  - gs://soy-tower-516711-f6-pagerank/parquet/2008
+  - --partitions
+  - '64'
+  mainPythonFileUri: gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/prepare_data.py
+  properties:
+    spark.driver.memory: 8g
+    spark.dynamicAllocation.enabled: 'false'
+    spark.executor.cores: '4'
+    spark.executor.instances: '2'
+    spark.executor.memory: 8g
+    spark.executor.memoryOverhead: 2g
+    spark.scheduler.maxRegisteredResourcesWaitingTime: 300s
+    spark.scheduler.minRegisteredResourcesRatio: '1.0'
+    spark.sql.adaptive.enabled: 'false'
+    spark.sql.autoBroadcastJoinThreshold: '-1'
+    spark.sql.shuffle.partitions: '64'
+  pythonFileUris:
+  - gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/src.zip
+reference:
+  jobId: 4ad460ab2c1c48688326652b292b43e4
+  projectId: soy-tower-516711-f6
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T18:12:57.708946Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T18:05:25.507835Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T18:05:25.587580Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T18:05:25.866141Z'

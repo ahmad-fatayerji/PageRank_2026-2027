@@ -1,0 +1,115 @@
+Job [65585300fb6041a8a7fe98abe0133684] submitted.
+Waiting for job output...
+26/12/06 19:45:28 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 19:45:28 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 19:45:28 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 19:45:28 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 19:45:29 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 19:45:29 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 19:45:29 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 19:45:29 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 19:45:29 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pagerank-4w-m.europe-west1-b.c.soy-tower-516711-f6.internal./10.132.0.21:8032
+26/12/06 19:45:30 INFO AHSProxy: Connecting to Application History server at pagerank-4w-m.europe-west1-b.c.soy-tower-516711-f6.internal./10.132.0.21:10200
+26/12/06 19:45:30 INFO Configuration: resource-types.xml not found
+26/12/06 19:45:30 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 19:45:31 INFO YarnClientImpl: Submitted application application_1796585580812_0003
+26/12/06 19:45:32 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pagerank-4w-m.europe-west1-b.c.soy-tower-516711-f6.internal./10.132.0.21:8030
+26/12/06 19:45:33 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 19:45:34 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/application_1796585580812_0003.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+2026-12-06 19:46:43,837 pagerank INFO prepared graph: N=13685337 pages, 163380007 links, n=48 partitions in 62.852s
+2026-12-06 19:46:43,849 main INFO prep: N=13685337, links=163380007, n=48, 66.067s (executors=4, cores=16)
+2026-12-06 19:46:46,155 pagerank INFO [ppr] iter 0 (r = v): sum_r=1.000000000000000 D=0.000000e+00
+2026-12-06 19:47:08,698 pagerank INFO [ppr] iter 1: sum_r=1.000000000000000 |1-sum_r|=1.11e-16 D=0.000000e+00 22.542s
+2026-12-06 19:47:31,953 pagerank INFO [ppr] iter 2: sum_r=1.000000000000002 |1-sum_r|=2.22e-15 D=0.000000e+00 23.255s
+2026-12-06 19:47:50,816 pagerank INFO [ppr] iter 3: sum_r=1.000000000000004 |1-sum_r|=3.55e-15 D=6.586429e-04 18.846s
+2026-12-06 19:48:10,628 pagerank INFO [ppr] iter 4: sum_r=1.000000000000006 |1-sum_r|=6.22e-15 D=6.205234e-04 19.811s
+2026-12-06 19:48:30,767 pagerank INFO [ppr] iter 5: sum_r=1.000000000000010 |1-sum_r|=1.02e-14 D=4.294950e-04 20.139s
+2026-12-06 19:48:50,171 pagerank INFO [ppr] iter 6: sum_r=0.999999999999996 |1-sum_r|=4.44e-15 D=4.468625e-04 19.404s
+2026-12-06 19:49:09,443 pagerank INFO [ppr] iter 7: sum_r=1.000000000000003 |1-sum_r|=3.11e-15 D=4.481080e-04 19.272s
+2026-12-06 19:49:28,030 pagerank INFO [ppr] iter 8: sum_r=0.999999999999999 |1-sum_r|=6.66e-16 D=4.500269e-04 18.587s
+2026-12-06 19:49:47,379 pagerank INFO [ppr] iter 9: sum_r=1.000000000000005 |1-sum_r|=5.11e-15 D=4.513820e-04 19.348s
+2026-12-06 19:50:07,654 pagerank INFO [ppr] iter 10: sum_r=0.999999999999994 |1-sum_r|=5.55e-15 D=4.524841e-04 20.275s
+2026-12-06 19:50:28,510 pagerank INFO [ppr] iter 11: sum_r=1.000000000000005 |1-sum_r|=4.66e-15 D=4.532323e-04 20.856s
+2026-12-06 19:50:47,918 pagerank INFO [ppr] iter 12: sum_r=0.999999999999999 |1-sum_r|=9.99e-16 D=4.537650e-04 19.408s
+2026-12-06 19:51:05,733 pagerank INFO [ppr] iter 13: sum_r=1.000000000000002 |1-sum_r|=2.00e-15 D=4.541351e-04 17.815s
+2026-12-06 19:51:26,228 pagerank INFO [ppr] iter 14: sum_r=1.000000000000007 |1-sum_r|=6.88e-15 D=4.543963e-04 20.495s
+2026-12-06 19:51:46,379 pagerank INFO [ppr] iter 15: sum_r=0.999999999999994 |1-sum_r|=5.88e-15 D=4.545804e-04 20.151s
+2026-12-06 19:52:05,897 pagerank INFO [ppr] iter 16: sum_r=0.999999999999992 |1-sum_r|=7.55e-15 D=4.547101e-04 19.518s
+2026-12-06 19:52:25,719 pagerank INFO [ppr] iter 17: sum_r=0.999999999999997 |1-sum_r|=2.78e-15 D=4.548018e-04 19.822s
+2026-12-06 19:52:44,258 pagerank INFO [ppr] iter 18: sum_r=1.000000000000007 |1-sum_r|=7.11e-15 D=4.548665e-04 18.538s
+2026-12-06 19:53:02,895 pagerank INFO [ppr] iter 19: sum_r=0.999999999999994 |1-sum_r|=6.33e-15 D=4.549124e-04 18.637s
+2026-12-06 19:53:23,060 pagerank INFO [ppr] iter 20: sum_r=1.000000000000003 |1-sum_r|=2.66e-15 D=4.549448e-04 20.164s
+2026-12-06 19:53:23,072 main INFO [ppr] explain: exactly 1 Exchange (hashpartitioning(dst#1, 48), ENSURE_REQUIREMENTS, [plan_id=474]) -> /tmp/pagerank-out-r6gujkrx/4w_full_ppr_r1/plan_iteration_ppr.txt
+run 20261206-194537-addbfa (4w_full_ppr_r1): N=13,685,337 links=163,380,007 n=48 prep=66.067s
+  ppr: init=2.306s iterations=396.884s max|1-sum r|=1.02e-14
+  top PPR: Nantes; Departments of France; Communes of France; Paris; World War II; Loire-Atlantique; Loire; United States; Brittany; Pays de la Loire
+2026-12-06 19:53:27,369 remote_io INFO uploaded 5 files from /tmp/pagerank-out-r6gujkrx/4w_full_ppr_r1 to gs://soy-tower-516711-f6-pagerank/results/4w/4w_full_ppr_r1
+2026-12-06 19:53:28,405 py4j.clientserver INFO Closing down clientserver connection
+Job [65585300fb6041a8a7fe98abe0133684] finished successfully.
+done: true
+driverControlFilesUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/aec7efb8-7672-41f3-99c0-641042c885e2/jobs/65585300fb6041a8a7fe98abe0133684/
+driverOutputResourceUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/aec7efb8-7672-41f3-99c0-641042c885e2/jobs/65585300fb6041a8a7fe98abe0133684/driveroutput
+jobUuid: f6e7dffb-d0ee-3454-b036-e7b65d4a0878
+labels:
+  app: pagerank
+  workers: '4'
+placement:
+  clusterName: pagerank-4w
+  clusterUuid: aec7efb8-7672-41f3-99c0-641042c885e2
+pysparkJob:
+  args:
+  - --master
+  - yarn
+  - --input
+  - gs://soy-tower-516711-f6-pagerank/parquet/links
+  - --titles
+  - gs://soy-tower-516711-f6-pagerank/parquet/titles
+  - --mode
+  - ppr
+  - --iters
+  - '20'
+  - --partitions
+  - '48'
+  - --run-label
+  - 4w_full_ppr_r1
+  - --nodes
+  - '4'
+  - --out
+  - gs://soy-tower-516711-f6-pagerank/results/4w
+  - --explain
+  mainPythonFileUri: gs://soy-tower-516711-f6-pagerank/code/c8a7a82b6647/main.py
+  properties:
+    spark.driver.memory: 8g
+    spark.dynamicAllocation.enabled: 'false'
+    spark.executor.cores: '4'
+    spark.executor.instances: '4'
+    spark.executor.memory: 8g
+    spark.executor.memoryOverhead: 2g
+    spark.scheduler.maxRegisteredResourcesWaitingTime: 300s
+    spark.scheduler.minRegisteredResourcesRatio: '1.0'
+    spark.sql.adaptive.enabled: 'false'
+    spark.sql.autoBroadcastJoinThreshold: '-1'
+    spark.sql.shuffle.partitions: '48'
+  pythonFileUris:
+  - gs://soy-tower-516711-f6-pagerank/code/c8a7a82b6647/src.zip
+reference:
+  jobId: 65585300fb6041a8a7fe98abe0133684
+  projectId: soy-tower-516711-f6
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T19:53:29.733019Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T19:45:23.563781Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T19:45:23.635109Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T19:45:23.915851Z'
+yarnApplications:
+- memoryMbSeconds: '19460156'
+  name: pagerank-ppr
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pagerank-4w-m.europe-west1-b.c.soy-tower-516711-f6.internal.:8088/proxy/application_1796585580812_0003/
+  vcoreSeconds: '1899'

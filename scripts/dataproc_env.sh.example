@@ -17,11 +17,12 @@ MASTER_MACHINE_TYPE="n2-standard-4"      # 4 vCPU, 16 GB
 WORKER_MACHINE_TYPE="n2-standard-4"      # 4 vCPU, 16 GB
 MASTER_VCPUS=4                           # must match the machine types (used for checks only)
 WORKER_VCPUS=4
+MIN_CPU_PLATFORM="Intel Ice Lake"         # same CPU generation on every VM of every cluster (rule 11)
 MAX_VCPUS=32                             # assignment cap, master included
 MASTER_BOOT_DISK_TYPE="pd-balanced"
-MASTER_BOOT_DISK_GB=100
+MASTER_BOOT_DISK_GB=64                  # 7 x 64 = 448 GB <= 500 GB SSD_TOTAL_GB quota
 WORKER_BOOT_DISK_TYPE="pd-balanced"
-WORKER_BOOT_DISK_GB=100
+WORKER_BOOT_DISK_GB=64                  # 7 x 64 = 448 GB <= 500 GB SSD_TOTAL_GB quota
 CLUSTER_PREFIX="pagerank"                # clusters: pagerank-prep, pagerank-2w, -4w, -6w
 MAX_IDLE="30m"                           # safety net: Dataproc deletes an idle cluster
 MAX_AGE="4h"                             # safety net: Dataproc deletes the cluster after this

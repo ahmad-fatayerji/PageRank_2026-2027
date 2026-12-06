@@ -54,7 +54,9 @@ cleanup() {
 # main_job LABEL EXPLAIN INPUT MODE [extra main.py args...]
 main_job() {
   local label="$1" explain="$2" input="$3" mode="$4"; shift 4
-  local args=(--input "$input" --titles "$TITLES" --mode "$mode" --iters 20
+  # --master yarn: get_spark cannot see spark-submit's master before the JVM starts and would
+  # fall back to local[*] on the master VM (first 2w attempt: executors=1, master=local[*]).
+  local args=(--master yarn --input "$input" --titles "$TITLES" --mode "$mode" --iters 20
               --partitions "$N_PART" --run-label "$label" --nodes "$W" --out "$OUT")
   [[ "$explain" == 1 ]] && args+=(--explain)
   log "== job $label (mode=$mode, n=$N_PART, explain=$explain)"
@@ -69,7 +71,7 @@ package_code
 assert_no_cluster
 trap cleanup EXIT INT TERM
 create_cluster "$CLUSTER" "$W"
-record_platform "$CLUSTER" "$LOCAL_RESULTS/${W}w/cpu_platform_$STAMP.csv"
+record_specs "$CLUSTER" "$LOCAL_RESULTS/${W}w" "$STAMP"   # dies (cluster deleted) if VMs differ
 
 # 10 % first (rule 9): correctness + plan proof on this Spark version before the full data.
 if [[ "${SKIP_10PCT:-0}" != 1 ]]; then
@@ -88,7 +90,7 @@ if [[ "${SKIP_FULL:-0}" != 1 ]]; then
   if (( analysis == 1 )); then
     log "== job ${W}w_full_ratio (PPR/PR ranking from the saved ranks)"
     submit_pyspark "$CLUSTER" "$W" "$N_PART" "$LOGS/${W}w_full_ratio_$STAMP.log" \
-      "$CODE/analysis.py" -- --ranks "$RANKS_URI/${W}w" --titles "$TITLES" \
+      "$CODE/analysis.py" -- --master yarn --ranks "$RANKS_URI/${W}w" --titles "$TITLES" \
       --partitions "$N_PART" --source 67453 --out "$OUT/${W}w_full_ratio"
   fi
 fi

@@ -3,7 +3,7 @@ import re
 
 from pyspark.sql import functions as F
 
-from src.config import get_spark, required_confs
+from src.config import get_spark, required_confs, resolve_master
 from tests.conftest import TEST_PARTITIONS
 
 
@@ -44,3 +44,23 @@ def test_required_confs_rejects_bad_partitions():
     import pytest
     with pytest.raises(ValueError):
         required_confs(0)
+
+
+# resolve_master: which master get_spark forces (pure function, no JVM needed).
+def test_resolve_master_explicit_wins():
+    env = {"SPARK_MASTER": "spark://x:7077", "PYSPARK_GATEWAY_PORT": "1234"}
+    assert resolve_master("local[2]", env) == "local[2]"
+
+
+def test_resolve_master_env_spark_master():
+    assert resolve_master(None, {"SPARK_MASTER": "spark://x:7077"}) == "spark://x:7077"
+
+
+def test_resolve_master_keeps_spark_submit_master():
+    # Dataproc: spark-submit started the driver (gateway port set) and chose yarn; forcing
+    # local[*] here ran the whole first 2-worker attempt on the master VM.
+    assert resolve_master(None, {"PYSPARK_GATEWAY_PORT": "40123"}) is None
+
+
+def test_resolve_master_plain_python_defaults_to_local():
+    assert resolve_master(None, {}) == "local[*]"
