@@ -22,6 +22,8 @@ r(p) ← (1 − d)·v(p) + d·( Σ_{u→p} r(u)/deg(u) + v(p)·D )
 
 ## Phase −1: Repo bootstrap, AGENTS.md and the Gitflow + worktree workflow
 
+> **Superseded (2026-12-06):** the project now works directly on `main`; `develop`, the feature/release branches and the release tags were removed. See AGENTS.md §3. The plan below is kept as history.
+
 ### Git bootstrap
 The repo has no commits yet.
 1. On `main`, create the initial commit with `README.md` (stub with group names), `PLAN.md` (this plan), `AGENTS.md` and `.gitignore`.
