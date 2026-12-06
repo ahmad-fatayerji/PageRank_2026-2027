@@ -61,44 +61,15 @@ spark.conf.set("spark.sql.shuffle.partitions", str(n))  # n == repartition count
 
 ---
 
-## 3. Git workflow: Gitflow with worktrees
+## 3. Git workflow: main only
 
-| Branch | From | Merges into | Purpose |
-|---|---|---|---|
-| `main` | — | — | Tagged, deliverable states only (`v0.1-local`, `v1.0-cloud`, `v1.1-bonus2008`) |
-| `develop` | `main` | — | Integration branch |
-| `feature/<name>` | `develop` | `develop` (`--no-ff`) | One per plan phase or task |
-| `release/<x.y>` | `develop` | `main` + `develop` | Final README, results and polish |
-| `hotfix/<name>` | `main` | `main` + `develop` | Urgent fix on a delivered state |
-
-**Rules**
-- **Never commit directly to `main` or `develop`.** Make all changes on a feature, release or hotfix branch.
-- **One worktree per active branch**, kept outside the main checkout:
-  ```bash
-  git worktree add ../PageRank_wt/<name> -b feature/<name> develop   # start
-  # work + commit + test inside ../PageRank_wt/<name>
-  git -C ../PageRank_2026-2027 merge --no-ff feature/<name>           # main checkout is on develop
-  git worktree remove ../PageRank_wt/<name> && git branch -d feature/<name>
-  ```
-- The main checkout `D:\Codebase\PageRank_2026-2027` stays on `develop`.
+- **All work is committed directly on `main`.** There is no `develop` branch, no release or feature branches, and no release tags (removed on 2026-12-06 at the user's request).
+- The checkout `D:\Codebase\PageRank_2026-2027` stays on `main`.
 - Commit messages follow Conventional Commits: `feat:`, `fix:`, `test:`, `docs:`, `chore:`, `perf:`, `refactor:`.
-- **Merge only when the tests pass** in the container (`make test`).
-- **Never commit** data (`data/`, `*.parquet`, `*.gz`), checkpoints, credentials or GCP keys.
-- Data is shared across worktrees at `D:\Codebase\PageRank_data`, mounted through `DATA_DIR`.
-
-Planned feature branches:
-1. `docker-env`
-2. `data-prep`
-3. `pagerank-core`
-4. `tests`
-5. `explain-proof`
-6. `analysis`
-7. `timing-harness`
-8. `readme-results`
-
-Then, for the cloud phase:
-- `dataproc-scripts`
-- `bonus-2008`
+- **Commit only when the tests pass** in the container (`make test`) if `src/` or `tests/` changed.
+- Ask the user before pushing.
+- **Never commit** data (`data/`, `*.parquet`, `*.gz`), checkpoints, credentials, GCP keys or `scripts/dataproc_env.sh`.
+- Data lives outside the repo at `D:\Codebase\PageRank_data`, mounted through `DATA_DIR`.
 
 ---
 
@@ -130,4 +101,4 @@ make down
 - [ ] `make test` passes: Σr = 1, numpy exact match, networkx match, and a single Exchange.
 - [ ] Results and plan outputs are regenerated in `results/` if the algorithm changed.
 - [ ] The README and PLAN.md are updated if behavior or decisions changed.
-- [ ] The branch is merged into `develop` with `--no-ff`, and the worktree is removed.
+- [ ] The change is committed on `main` (and pushed when the user asks).
