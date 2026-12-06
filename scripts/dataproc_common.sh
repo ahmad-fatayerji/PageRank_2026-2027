@@ -54,15 +54,25 @@ to_mb() {
 
 load_env() {
   local env_file="${DATAPROC_ENV:-$ROOT/scripts/dataproc_env.sh}"
+  # These settings given on the command line win over the env file, so a fresh clone can run
+  # with no file at all:  PROJECT_ID=my-project BONUS_2008=1 bash scripts/dataproc_all.sh
+  local cli_vars=(PROJECT_ID BUCKET REGION ZONE BONUS_2008 DATA_SOURCE) v
+  local -A cli=()
+  for v in "${cli_vars[@]}"; do [[ -n "${!v+x}" ]] && cli[$v]="${!v}"; done
   if [[ -f "$env_file" ]]; then
     # shellcheck source=/dev/null
     source "$env_file"
-  elif is_dry; then
-    warn "$env_file not found; DRY_RUN uses scripts/dataproc_env.sh.example"
+  elif [[ -n "${cli[PROJECT_ID]:-}" ]] || is_dry; then
+    log "$env_file not found: using the scripts/dataproc_env.sh.example defaults"
     # shellcheck source=scripts/dataproc_env.sh.example
     source "$ROOT/scripts/dataproc_env.sh.example"
+    [[ -n "${cli[PROJECT_ID]:-}" && -z "${cli[BUCKET]:-}" ]] && cli[BUCKET]="${cli[PROJECT_ID]}-pagerank"
   else
-    die "$env_file not found: cp scripts/dataproc_env.sh.example scripts/dataproc_env.sh and edit it"
+    die "no settings: run with PROJECT_ID=<your-project> (bucket <project>-pagerank), or cp scripts/dataproc_env.sh.example scripts/dataproc_env.sh and edit it"
+  fi
+  for v in "${!cli[@]}"; do printf -v "$v" '%s' "${cli[$v]}"; done
+  if [[ "$PROJECT_ID" == my-gcp-project-id ]] && ! is_dry; then
+    die "PROJECT_ID is still the example value: run with PROJECT_ID=<your-project> or edit $env_file"
   fi
 
   : "${PROJECT_ID:?set PROJECT_ID in the env file}" "${BUCKET:?set BUCKET in the env file}"
@@ -197,6 +207,17 @@ cluster_properties() {
   echo "${props[*]}"
 }
 
+# Pre-flight: the pinned CPU platform must exist in the zone, otherwise cluster creation fails
+# after a few minutes (or, without a zone, Dataproc could pick one that lacks it).
+check_cpu_platform() {
+  [[ -n "$MIN_CPU_PLATFORM" ]] || return 0
+  is_dry && return 0
+  [[ -n "$ZONE" ]] || die "MIN_CPU_PLATFORM='$MIN_CPU_PLATFORM' needs an explicit ZONE (same zone for every config)"
+  local platforms
+  platforms="$("${GC[@]}" compute zones describe "$ZONE" --format='value(availableCpuPlatforms)')"
+  [[ ";$platforms;" == *";$MIN_CPU_PLATFORM;"* ]]     || die "zone $ZONE does not offer '$MIN_CPU_PLATFORM' (available: ${platforms//;/, }); pick another ZONE"
+}
+
 # create_cluster NAME WORKERS [EXTRA gcloud ARGS...]
 create_cluster() {
   local name="$1" w="$2" zone_args=() cpu_args=()
@@ -204,6 +225,7 @@ create_cluster() {
   [[ -n "$ZONE" ]] && zone_args=(--zone="$ZONE")
   # Same CPU generation on every VM of every config: N2 may otherwise mix Cascade Lake and
   # Ice Lake. Ice Lake is the newest N2 platform, so "min" pins it exactly.
+  check_cpu_platform
   [[ -n "$MIN_CPU_PLATFORM" ]] && cpu_args=(--master-min-cpu-platform="$MIN_CPU_PLATFORM"
                                             --worker-min-cpu-platform="$MIN_CPU_PLATFORM")
   run "${GC[@]}" dataproc clusters create "$name" \
