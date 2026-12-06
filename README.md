@@ -22,7 +22,7 @@ We compute PageRank (PR) and Personalized PageRank (PPR) from **Nantes** (page i
 | 10 | [Repository layout](#10-repository-layout) | |
 | 11 | [References](#11-references) | |
 
-**Status.** All results below come from runs on a local Docker Spark cluster: the full 2018 graph, the 10 % sample and the 2008 snapshot. The 2/4/6-node Dataproc runs are scripted and documented, but they **have not been run yet**, so their timing cells read *pending*. See [section 5](#5-execution-times).
+**Status.** The 2/4/6-node timings come from GCP Dataproc runs on identical Ice Lake VMs ([section 5.1](#51-the-2--4--6-node-comparison-gcp-dataproc)). The same runs reproduced every top 20 below exactly. The top 20 tables, the plan and the bonus were first produced on a local Docker Spark cluster.
 
 ---
 
@@ -248,27 +248,51 @@ The assignment asks for **data preparation** (read Parquet, split, partition and
 - `init_s` is v, r = v and the first Σr check.
 - `iter_1 … iter_20` are the wall times of the iterations. Each one includes the step, its eager checkpoint, and the Σr/D job.
 
-### 5.1 The 2 / 4 / 6-node comparison (GCP Dataproc), pending
+### 5.1 The 2 / 4 / 6-node comparison (GCP Dataproc)
 
-The cloud runs are **prepared but not executed yet**: scripts in `scripts/dataproc_*.sh`, runbook in [`docs/cloud.md`](docs/cloud.md). The design:
+Run on 2026-12-06 on GCP Dataproc (image `2.2.90-debian12`, Spark 3.5.3, `europe-west1-b`), all from commit `c8a7a82`. Scripts: `scripts/dataproc_*.sh`. Runbook: [`docs/cloud.md`](docs/cloud.md). Run log, with the hardware of every VM: [`docs/cloud_runs.md`](docs/cloud_runs.md). To rerun it on another project, see [`docs/reproduce_gcp.md`](docs/reproduce_gcp.md).
 
-- **Machines:** an `n2-standard-4` master (4 vCPU, 16 GB) plus 2, 4 or 6 **identical** `n2-standard-4` workers, with a 100 GB pd-balanced disk each. The largest cluster uses 28 vCPU, master included, which is within the 32-vCPU cap.
-- **Executors are pinned:** 1 executor per worker with 4 cores, 8g heap and 2g overhead; dynamic allocation is off. The script checks the executor count after each job.
-- **n = 3 × executor cores** (24 / 48 / 72), with `spark.sql.shuffle.partitions = n`. AQE and auto-broadcast are off.
-- **Preparation is timed per mode.** PR and PPR run as **separate jobs** on the full 2018 graph (`prep_shared=False`), so each mode has its own preparation time.
-- Before the timed jobs, each cluster runs a 10 % `--explain` job that re-checks the single Exchange on Dataproc's Spark version.
-- Primary workers only, no preemptible VMs (see [section 6](#6-execution-plan-and-lineage) for why).
+- **Identical hardware on every node of every config:** `n2-standard-4` (4 vCPU, 16 GB), 64 GB pd-balanced disk, CPU platform pinned to **Intel Ice Lake** (`--master/worker-min-cpu-platform`). After creating each cluster, the script recorded every VM and would have aborted before any job if two VMs differed. All 15 VMs of the three timed clusters are identical: `results/cloud/<N>w/specs_*.md`. The largest cluster uses 28 vCPU, master included, within the 32-vCPU cap.
+- **Executors are pinned:** 1 executor per worker with 4 cores, 8g heap and 2g overhead; dynamic allocation is off. Every job's `run_info.json` confirms `master = yarn`, `executors = N` and `cores_total = 4N`.
+- **n = 3 × executor cores** (24 / 48 / 72), with `spark.sql.shuffle.partitions = n`. AQE and auto-broadcast are off. Every job's plan check found exactly **one Exchange** per iteration, and the largest per-iteration |1 − Σr| was 1.1e-11.
+- **Preparation is timed per mode.** PR and PPR run as **separate jobs** on the full 2018 graph (`prep_shared=False`). Preparation = read the Parquet, split, `repartition(n, key)`, and materialize links and pages. It is reported apart from the 20 iterations.
+- Before the timed jobs, each cluster ran a 10 % `--explain` job. The top 20s of every cloud run (PR, PPR, ratio, 2008, 10 %) are **identical, in the same order,** to the local ones.
 
-| Workers | vCPU (incl. master) | Executor cores | n | Mode | Preparation (s) | Mean iteration (s) | 20 iterations (s) |
-|---:|---:|---:|---:|---|---:|---:|---:|
-| 2 | 12 | 8 | 24 | PR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
-| 2 | 12 | 8 | 24 | PPR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
-| 4 | 20 | 16 | 48 | PR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
-| 4 | 20 | 16 | 48 | PPR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
-| 6 | 28 | 24 | 72 | PR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
-| 6 | 28 | 24 | 72 | PPR | pending (Dataproc run) | pending (Dataproc run) | pending (Dataproc run) |
+| Workers | vCPU (incl. master) | Executor cores | n | Mode | Preparation (s) | Mean iteration (s) | Min / max iteration (s) | 20 iterations (s) | Job total (s) |
+|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 2 | 12 | 8 | 24 | PR | 184.5 | 57.5 | 50.4 / 63.0 | 1150.1 | 1342.4 |
+| 2 | 12 | 8 | 24 | PPR | 174.3 | 55.6 | 48.8 / 64.1 | 1112.3 | 1297.3 |
+| 4 | 20 | 16 | 48 | PR | 62.5 | 18.8 | 17.4 / 21.6 | 376.5 | 440.6 |
+| 4 | 20 | 16 | 48 | PPR | 66.1 | 19.8 | 17.8 / 23.3 | 396.9 | 465.3 |
+| 6 | 28 | 24 | 72 | PR | 66.7 | 16.8 | 15.5 / 22.4 | 336.0 | 404.0 |
+| 6 | 28 | 24 | 72 | PPR | 75.2 | 18.1 | 15.5 / 23.0 | 361.6 | 438.7 |
 
-The results will be collected into `results/cloud/` (`bash scripts/dataproc_all.sh`, then `dataproc_collect.sh`). Spark UI screenshots (SQL tab of one iteration, Executors tab) will be taken during those runs.
+Job total = preparation + init (v, r = v, first Σr check: 1–11 s) + 20 iterations. Source: [`results/cloud/timings.csv`](results/cloud/timings.csv), `_full_` rows only. The `_10pct` and `_2008` rows share one preparation between PR and PPR.
+
+**Speedup over 2 workers:**
+
+| | 2 → 4 workers (2× cores) | 2 → 6 workers (3× cores) | 4 → 6 workers (1.5× cores) |
+|---|---:|---:|---:|
+| Mean iteration, PR | 3.05× | 3.42× | 1.12× |
+| Mean iteration, PPR | 2.80× | 3.08× | 1.10× |
+| Preparation, PR | 2.95× | 2.77× | 0.94× (slower) |
+| Preparation, PPR | 2.64× | 2.32× | 0.88× (slower) |
+
+**Commentary.**
+
+- **2 → 4 workers is superlinear.** With twice the cores, iterations are about 3× faster. One measured cause is garbage collection. On 2 workers the executors spent **17–18 % of task time in JVM GC**, against **3.5–4 %** on 4 and 6 workers (Spark event logs, `JVM GC Time / Executor Run Time`). Each executor has about 5 GB of storage memory, so 2 executors hold the checkpointed graph and ranks (163 M links, 13.7 M pages) in about 10 GB in total, versus 20 GB with 4. GC alone accounts for only about 1.17× (0.96 / 0.82), so 2× cores × 1.17 ≈ 2.3×, short of the 3.05× observed. The rest is **not explained** by the metrics we have. Shuffle and sort spill were **0 bytes** on every config. That rules out spill, but not checkpoint blocks that fell back to disk, which Spark does not log by default.
+- **4 → 6 workers adds little.** Iterations gain only 10–12 % for 50 % more cores, and preparation gets *slower* (+7 % PR, +14 % PPR). Two factors grow with the cluster:
+  - n grows with the core count (48 → 72). Each iteration then has more, smaller tasks, and the fixed per-task and per-stage overheads weigh more.
+  - Shuffle read grows for the same graph: **16.3 → 20.4 → 22.9 GB** per PR job on 2 → 4 → 6 workers. This is consistent with less map-side combining of the `groupBy(dst)` partial sums when the data is split into more partitions. That explanation is a hypothesis; we did not isolate it.
+
+  Once the working set fits in memory (4 workers), the per-iteration cost is dominated by the shuffle, which more nodes do not shrink.
+- **PR and PPR cost the same per iteration** (within 5–10 %). They run the same join and the same `groupBy`; only the teleport vector differs.
+- **Limits of this comparison:**
+  - Each figure comes from **a single run** (`REPEATS=1`). Iterations vary by ±15 % within a run (min/max column), so differences under about 10 % are not significant.
+  - n changes with the cluster size, by design (3 tasks per core), so the 4 → 6 result mixes "more nodes" with "more partitions".
+  - The 2-worker preparation (about 3 min) includes the same memory-pressure effect as its iterations.
+
+The Spark event logs of every timed job are kept in `gs://BUCKET/spark-events` and can be opened in a local history server (`docs/cloud.md`, "Spark UI evidence"). The plan-level proof for each config is `results/cloud/<N>w/*/plan_iteration_<mode>.txt`.
 
 ### 5.2 Local development runs (NOT part of the comparison)
 
@@ -518,7 +542,7 @@ make submit SUBMIT_OPTS="--driver-memory 3g --executor-memory 5g --conf spark.cl
 - **Executor memory.** `--executor-memory` must not exceed `SPARK_WORKER_MEMORY`. Otherwise the standalone master never starts an executor and the job waits forever.
 - **`SUBMIT_OPTS`** is split on spaces, so its values cannot contain spaces.
 
-**Dataproc:** `bash scripts/dataproc_setup.sh`, then `bash scripts/dataproc_all.sh` (with `DRY_RUN=1` to only print the commands). See [`docs/cloud.md`](docs/cloud.md).
+**Dataproc:** `bash scripts/dataproc_setup.sh`, then `bash scripts/dataproc_all.sh` (with `DRY_RUN=1` to only print the commands). See [`docs/cloud.md`](docs/cloud.md). For a step-by-step reproduction on another GCP project (Cloud Shell, about 2.5 h, about $4), see [`docs/reproduce_gcp.md`](docs/reproduce_gcp.md).
 
 ---
 
@@ -532,7 +556,7 @@ tests/      test_pagerank.py, test_analysis.py, test_main.py, test_remote_io.py,
 scripts/    dev.sh (local Docker), download_data.sh, make_test_graphs.py, dataproc_*.sh
 docker/     Dockerfile, spark-defaults.conf      (+ docker-compose.yml, Makefile at the root)
 results/    local_full/ (README results), local_10pct/, bonus_2008/, plan_iteration.txt, timings.csv
-docs/       data.md, results_commentary.md, bonus_2008.md, cloud.md
+docs/       data.md, results_commentary.md, bonus_2008.md, cloud.md, cloud_runs.md, reproduce_gcp.md
 PLAN.md     roadmap and design decisions      AGENTS.md   project rules
 ```
 

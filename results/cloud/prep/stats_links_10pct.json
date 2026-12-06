@@ -1,0 +1,31 @@
+{
+  "input": "gs://soy-tower-516711-f6-pagerank/parquet/links",
+  "output": "gs://soy-tower-516711-f6-pagerank/parquet/links_10pct",
+  "fraction": 0.1,
+  "seed_requested": 42,
+  "seed_used": 42,
+  "attempts": [
+    {
+      "seed": 42,
+      "nantes_out_degree": 53
+    }
+  ],
+  "partitions": 16,
+  "edges": 16338379,
+  "self_loops": 1737,
+  "N": 6172735,
+  "pages_with_out_links": 4886213,
+  "pages_with_in_links": 3619527,
+  "dangling_pages": 1286522,
+  "pages_without_in_links": 2553208,
+  "nantes": {
+    "id": 67453,
+    "title": "Nantes",
+    "present": true,
+    "out_degree": 53,
+    "in_degree": 293
+  },
+  "schema_links": "struct<src:int,dst:int>",
+  "parquet_bytes": 136036825,
+  "total_seconds": 87.0
+}

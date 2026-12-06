@@ -1,0 +1,46 @@
+{
+  "run_id": "20261206-193746-3e1c26",
+  "timestamp": "2026-12-06T19:37:46Z",
+  "label": "4w_full_pr_r1",
+  "input": "gs://soy-tower-516711-f6-pagerank/parquet/links",
+  "titles": "gs://soy-tower-516711-f6-pagerank/parquet/titles",
+  "mode": "pr",
+  "iters": 20,
+  "partitions": 48,
+  "source": 67453,
+  "master": "yarn",
+  "spark_version": "3.5.3",
+  "nodes": 4,
+  "executors": 4,
+  "cores_total": 16,
+  "N": 13685337,
+  "links": 163380007,
+  "prep_s": 62.459,
+  "analysis_s": 2.991,
+  "modes": {
+    "pr": {
+      "init_s": 1.581,
+      "iter_total_s": 376.545,
+      "max_abs_sum_err": 5.21160892219541e-12
+    }
+  },
+  "tau": null,
+  "plans": {
+    "pr": {
+      "exchanges": 1,
+      "exchange": "hashpartitioning(dst#1, 48), ENSURE_REQUIREMENTS, [plan_id=426]",
+      "file": "plan_iteration_pr.txt"
+    }
+  },
+  "files": [
+    "top20_pr.csv",
+    "top20_pr.md"
+  ],
+  "timings": "gs://soy-tower-516711-f6-pagerank/results/4w/4w_full_pr_r1/timings.csv",
+  "out": "gs://soy-tower-516711-f6-pagerank/results/4w/4w_full_pr_r1",
+  "spark_conf": {
+    "spark.sql.adaptive.enabled": "false",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.shuffle.partitions": "48"
+  }
+}

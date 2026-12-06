@@ -14,9 +14,10 @@ which prints the `gcloud` commands without running them, so you can review a who
 |---|---|---|
 | Cluster sizes | 1 master + 2, 4 or 6 workers | Rule 11: at most 32 vCPU **including the master**. The largest cluster is 7 × 4 = 28 vCPU. |
 | Machine type | `n2-standard-4` (4 vCPU, 16 GB) for the master and every worker | All three configs use identical hardware per node. N2 gives more consistent performance than E2, though it can still land on different Intel generations, so `dataproc_run.sh` records the CPU platform of every VM in `results/cloud/<N>w/cpu_platform_*.csv`. E2 is cheaper, but its VMs can land on different CPU platforms from run to run. You can switch with `WORKER_MACHINE_TYPE`. |
+| CPU platform | `Intel Ice Lake` on every VM of every cluster (prep, 2w, 4w, 6w): `--master/worker-min-cpu-platform` | N2 VMs can land on Cascade Lake or Ice Lake (the first prep attempt got Cascade Lake). Ice Lake is the newest N2 platform, so the minimum pins it exactly. After creating a cluster, `record_specs` writes `results/cloud/<N>w/specs_*.{csv,md}` (machine type, vCPU, RAM, CPU platform, disk type and size, zone, image) and `cluster_config_*.yaml`, and **aborts before any job** if two VMs differ or the platform is not Ice Lake. |
 | Workers | Primary, non-preemptible only (`--num-secondary-workers=0`) | `localCheckpoint` keeps the blocks on the executors. If an executor is lost, the lineage is gone and the job aborts. |
 | Image | `2.2-debian12`: Spark 3.5.x, Java 11, Python 3.11 **(verify)** | Same Spark minor version as the local Spark 3.5.10. Each run records the exact `spark.version` in `run_info.json` and in the plan header. |
-| Disks | 100 GB `pd-balanced` on every node | Identical across configs. `pd-standard` throughput scales with size and would make shuffles slow. |
+| Disks | 64 GB `pd-balanced` on every node | Identical across configs. 64 GB because the project's `SSD_TOTAL_GB` quota is 500 GB (7 × 64 = 448). The disk is identical on every node of every config, which is what comparability needs. No run spilled to disk (Spark event logs). We chose `pd-balanced` over `pd-standard` because it is SSD-backed. |
 | Executors | Pinned. Dynamic allocation off; 1 executor per worker with 4 cores, 8g heap and 2g overhead; `spark.executor.instances = workers` | A fixed layout makes the 2/4/6 timings comparable. YARN gets 12 GB per worker (`yarn.nodemanager.resource.memory-mb`). 8g + 2g + 1g for the YARN application master fits. The job waits for every executor before it starts (`minRegisteredResourcesRatio=1.0`). After each job, the script checks `executors` and `cores_total` in `run_info.json` and aborts if YARN started fewer executors. |
 | Partitions | `n = 3 × executor cores` = 24, 48 or 72 | Two to three tasks per core. `spark.sql.shuffle.partitions = n`, the same value as the repartition count. |
 | Spark settings | AQE off, auto-broadcast `-1`, `shuffle.partitions = n` | `get_spark` enforces these. They are also passed as job properties and cluster defaults, so they are visible in the Dataproc console. |
@@ -62,6 +63,13 @@ cheap check that the cloud conversion is identical to the local one.
    gcloud --version
    type gcloud      # should be .../google-cloud-sdk/bin/gcloud (the sh wrapper), not gcloud.cmd
    ```
+   In Git Bash, the `gcloud` sh wrapper may pick MSYS2's `python3` and crash with
+   `LayoutException: ... lib/surface does not exist`. The scripts avoid this: when they find
+   the SDK under `%LOCALAPPDATA%` or Program Files, they call its bundled Python directly
+   (`setup_gcloud_windows` in `scripts/dataproc_common.sh`). For interactive use, export
+   `CLOUDSDK_PYTHON=".../google-cloud-sdk/platform/bundledpython/python.exe"` or use PowerShell.
+   Record every real run in [`cloud_runs.md`](cloud_runs.md).
+
    The scripts run in Git Bash. They set `MSYS_NO_PATHCONV=1` and convert local paths to the
    `D:/...` form for gcloud. If `type gcloud` only finds `gcloud.cmd`, cmd.exe may mangle
    arguments that contain `( ) , ^ *`. In that case, run the scripts from Cloud Shell or WSL
@@ -100,8 +108,7 @@ cheap check that the cloud conversion is identical to the local one.
      Newer organisations no longer give that account Editor automatically. If your account is
      not allowed to change IAM, ask the project owner to run this step.
    - Clusters use the `default` VPC network. It must exist and must keep its
-     `default-allow-internal` firewall rule. The nodes get external IPs, which the Zenodo fetch
-     needs.
+     `default-allow-internal` firewall rule. Image 2.2 gives VMs internal IPs only, so only the prep cluster is created with `--public-ip-address` (the Zenodo fetch needs the internet; the first attempt failed with "Network is unreachable").
 
 ### Quotas
 
@@ -114,7 +121,7 @@ cheap check that the cloud conversion is identical to the local one.
 | `N2_CPUS` (N2 machine family) | region | 28 |
 | `CPUS_ALL_REGIONS` | global | 28 |
 | `INSTANCES`, `IN_USE_ADDRESSES` | region | 7 |
-| `SSD_TOTAL_GB` (pd-balanced counts as SSD) | region | 700 |
+| `SSD_TOTAL_GB` (pd-balanced counts as SSD) | region | 448 |
 
 New projects often start below these values **(verify)**. To raise a quota, go to Console →
 IAM & Admin → Quotas & system limits, filter on the metric and the region, and use "Edit

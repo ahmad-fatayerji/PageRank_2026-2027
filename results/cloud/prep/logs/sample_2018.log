@@ -1,0 +1,352 @@
+Job [6ee849d9988e4f5f8cbeed2964f0f103] submitted.
+Waiting for job output...
+26/12/06 18:02:38 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 18:02:38 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 18:02:38 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 18:02:38 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 18:02:38 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 18:02:38 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 18:02:38 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 18:02:38 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 18:02:39 INFO DataprocSparkPlugin: Registered 188 executor metrics
+26/12/06 18:02:39 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:02:40 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580158915.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 18:02:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:46 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:02:47 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:02:47 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:02:47 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:47 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:48 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:49 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:50 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:51 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:02:52 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+2026-12-06 18:02:53,306 INFO prepare_data: sample seed=42: Nantes out-degree=53
+26/12/06 18:03:07 INFO GhfsGlobalStorageStatistics: periodic connector metrics: {action_http_delete_request=2, action_http_delete_request_duration=66, action_http_delete_request_max=34, action_http_delete_request_mean=33, action_http_delete_request_min=32, action_http_post_request=8, action_http_post_request_duration=387, action_http_post_request_max=79, action_http_post_request_mean=48, action_http_post_request_min=32, action_http_put_request=3, action_http_put_request_duration=294, action_http_put_request_max=156, action_http_put_request_mean=98, action_http_put_request_min=65, directories_created=2, files_created=1, gcs_api_client_non_found_response_count=19, gcs_api_client_precondition_failed_response_count=1, gcs_api_client_side_error_count=20, gcs_api_time=34512, gcs_api_total_request_count=1189, gcs_connector_time=42871, gcs_get_media_request=383, gcs_get_media_request_duration=16240, gcs_get_media_request_max=144, gcs_get_media_request_mean=42, gcs_get_media_request_min=21, gcs_get_other_request=2, gcs_list_dir_request=1, gcs_list_dir_request_duration=23, gcs_list_dir_request_max=23, gcs_list_dir_request_mean=23, gcs_list_dir_request_min=23, gcs_list_file_request=260, gcs_list_file_request_duration=6673, gcs_list_file_request_max=138, gcs_list_file_request_mean=25, gcs_list_file_request_min=11, gcs_metadata_request=530, gcs_metadata_request_duration=10800, gcs_metadata_request_max=144, gcs_metadata_request_mean=20, gcs_metadata_request_min=9, gs_filesystem_create=3, gs_filesystem_initialize=2, op_create=1, op_create_duration=91, op_create_max=91, op_create_mean=91, op_create_min=91, op_exists=3, op_get_file_status=259, op_get_file_status_duration=6358, op_get_file_status_max=415, op_get_file_status_mean=24, op_get_file_status_min=10, op_get_list_status_result_size=65, op_hflush=20, op_hflush_duration=650, op_hflush_max=331, op_hflush_mean=32, op_list_status=1, op_list_status_duration=42, op_list_status_max=42, op_list_status_mean=42, op_list_status_min=42, op_mkdirs=2, op_mkdirs_duration=235, op_mkdirs_max=158, op_mkdirs_mean=117, op_mkdirs_min=77, op_open=255, op_open_duration=5211, op_open_max=141, op_open_mean=20, op_open_min=10, stream_read_bytes=1242449711, stream_read_bytes_backwards_on_seek=1207942781, stream_read_close_operations=254, stream_read_close_operations_max=32, stream_read_operations=290746, stream_read_operations_duration=30230, stream_read_operations_max=512, stream_read_seek_backward_operations=320, stream_read_seek_bytes_skipped=4126937633, stream_read_seek_forward_operations=383, stream_read_seek_operations=702, stream_read_seek_operations_max=1, stream_write_bytes=317999, uptimeSeconds=31}
+[CONTEXT ratelimit_period="5 MINUTES" ]
+26/12/06 18:03:09 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:09 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:09 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:09 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:03:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:11 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:03:11 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:03:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:11 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:11 INFO CodecPool: Got brand-new compressor [.snappy]
+26/12/06 18:03:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000000_26/' directory.
+26/12/06 18:03:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000002_28/' directory.
+26/12/06 18:03:13 INFO GoogleCloudStorageImpl: Checking if gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000000_26 is HN enabled returned false
+26/12/06 18:03:13 INFO GoogleCloudStorageImpl: Checking if gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000002_28 is HN enabled returned false
+26/12/06 18:03:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/' directory.
+26/12/06 18:03:13 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 18:03:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/' directory.
+26/12/06 18:03:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000001_27/' directory.
+26/12/06 18:03:13 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000003_29/' directory.
+26/12/06 18:03:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:14 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:14 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:15 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:16 INFO RequestTracker: Detected high latency for [url=https://storage.googleapis.com/upload/storage/v1/b/soy-tower-516711-f6-pagerank/o?ifGenerationMatch=0&name=parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000004_30/part-00004-74684bbe-bdba-4fb9-a655-c7fbc1b64cf3-c000.snappy.parquet&uploadType=resumable&upload_id=AEM5jnGCIte3ZNdd6H1H-2v05_N-0LKBqpRe-86v-kgQ4X_TVGyz-aRzqU6iINB3RMbWX2i7VVccASVQlvYomc7CujYB-s8IF2L-0Bf2Znibqyw; invocationId=gccl-invocation-id/fbbe7d06]. durationMs=419; method=PUT; thread=gcs-async-channel-pool-4 [CONTEXT ratelimit_period="10 SECONDS" ]
+26/12/06 18:03:16 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000005_31/' directory.
+26/12/06 18:03:16 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000006_32/' directory.
+26/12/06 18:03:16 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000007_33/' directory.
+26/12/06 18:03:16 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000004_30/' directory.
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:17 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000011_37/' directory.
+26/12/06 18:03:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000008_34/' directory.
+26/12/06 18:03:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000010_36/' directory.
+26/12/06 18:03:19 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000009_35/' directory.
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO CodecConfig: Compression: SNAPPY
+26/12/06 18:03:20 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/12/06 18:03:21 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000012_38/' directory.
+26/12/06 18:03:22 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000013_39/' directory.
+26/12/06 18:03:22 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000015_41/' directory.
+26/12/06 18:03:22 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/_temporary/0/_temporary/attempt_202612061802533553596002429602287_0004_m_000014_40/' directory.
+26/12/06 18:03:22 INFO GoogleCloudStorageFileSystemImpl: Successfully repaired 'gs://soy-tower-516711-f6-pagerank/parquet/links_10pct/' directory.
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:24 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:25 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), noteq(dst, null))
+26/12/06 18:03:45 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://soy-tower-516711-f6-pagerank/spark-events/local-1796580158915.inprogress [CONTEXT ratelimit_period="1 MINUTES [skipped: 67]" ]
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:53 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(src, null), eq(src, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:54 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:55 INFO FilterCompat: Filtering using predicate: and(noteq(dst, null), eq(dst, 67453))
+26/12/06 18:03:56 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:56 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:56 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:56 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:57 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:57 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:57 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:57 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:58 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:58 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:58 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:59 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:59 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:59 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:03:59 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:00 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:01 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:02 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+26/12/06 18:04:03 INFO FilterCompat: Filtering using predicate: and(noteq(id, null), eq(id, 67453))
+===== sample stats (links_10pct) =====
+{
+  "input": "gs://soy-tower-516711-f6-pagerank/parquet/links",
+  "output": "gs://soy-tower-516711-f6-pagerank/parquet/links_10pct",
+  "fraction": 0.1,
+  "seed_requested": 42,
+  "seed_used": 42,
+  "attempts": [
+    {
+      "seed": 42,
+      "nantes_out_degree": 53
+    }
+  ],
+  "partitions": 16,
+  "edges": 16338379,
+  "self_loops": 1737,
+  "N": 6172735,
+  "pages_with_out_links": 4886213,
+  "pages_with_in_links": 3619527,
+  "dangling_pages": 1286522,
+  "pages_without_in_links": 2553208,
+  "nantes": {
+    "id": 67453,
+    "title": "Nantes",
+    "present": true,
+    "out_degree": 53,
+    "in_degree": 293
+  },
+  "schema_links": "struct<src:int,dst:int>",
+  "parquet_bytes": 136036825,
+  "total_seconds": 87.0
+}
+2026-12-06 18:04:04,300 INFO py4j.clientserver: Closing down clientserver connection
+26/12/06 18:04:04 INFO DataprocSparkPlugin: Shutting down executor plugin. metrics=[action_http_patch_request=0, files_created=19, gcs_api_server_timeout_count=0, op_get_list_status_result_size=180, op_open=631, action_http_delete_request=28, gcs_api_time=94078, gcs_backoff_count=0, gcs_api_client_unauthorized_response_count=0, stream_read_close_operations=631, stream_read_bytes_backwards_on_seek=1824782674, gs_filesystem_create=3, exception_count=2, gcs_exception_count=0, gcs_api_total_request_count=3442, op_create=19, stream_read_vectored_operations=0, gcs_metadata_request=1604, gcs_api_client_bad_request_count=0, action_http_put_request=29, op_create_non_recursive=0, gcs_api_client_gone_response_count=0, gs_filesystem_initialize=2, stream_read_vectored_incoming_ranges=0, stream_write_operations=27553, gcs_list_dir_request=37, stream_read_operations=381332, gcs_api_client_request_timeout_count=0, op_rename=16, op_get_file_status=721, op_glob_status=0, op_exists=24, stream_write_bytes=138081474, op_xattr_list=0, op_get_delegation_token=0, gcs_api_server_unavailable_count=0, directories_created=2, files_delete_rejected=0, stream_read_vectored_combined_ranges=0, op_xattr_get_named=0, gcs_list_file_request=806, op_hsync=0, action_http_get_request=0, stream_read_operations_incomplete=0, op_delete=18, stream_read_bytes=1794395997, gcs_api_client_non_found_response_count=296, op_list_located_status=0, gcs_api_client_requested_range_not_statisfiable_count=0, op_hflush=107, op_list_status=20, stream_read_vectored_read_bytes_discarded=0, op_xattr_get_named_map=0, gcs_api_client_side_error_count=298, op_get_file_checksum=0, gcs_api_server_internal_error_count=0, stream_read_seek_bytes_skipped=6401171089, stream_write_close_operations=18, gcs_get_media_request=849, gcs_connector_time=97859, files_deleted=18, action_http_post_request=77, op_mkdirs=2, gcs_api_client_rate_limit_error_count=0, op_copy_from_local_file=0, gcs_api_server_bad_gateway_count=0, stream_readVectored_range_duration=0, stream_read_seek_backward_operations=811, gcs_api_server_side_error_count=0, stream_read_seek_operations=1628, gcs_get_other_request=12, stream_read_seek_forward_operations=817, gcs_api_client_precondition_failed_response_count=2, op_xattr_get_map=0, delegation_tokens_issued=0, gcs_backoff_time=0, gcs_list_dir_request_min=12, gcs_metadata_request_min=8, op_delete_min=21, op_glob_status_min=0, op_create_non_recursive_min=0, op_hsync_min=0, op_xattr_get_named_min=0, op_xattr_get_named_map_min=0, op_hflush_min=0, op_xattr_list_min=0, action_http_put_request_min=57, op_open_min=9, gcs_list_file_request_min=8, stream_write_close_operations_min=89, op_create_min=35, action_http_delete_request_min=25, op_mkdirs_min=77, op_list_status_min=13, gcs_get_media_request_min=18, stream_readVectored_range_duration_min=0, stream_read_vectored_operations_min=0, stream_read_close_operations_min=0, stream_read_operations_min=0, stream_read_seek_operations_min=0, op_xattr_get_map_min=0, stream_write_operations_min=0, action_http_patch_request_min=0, op_get_file_status_min=8, op_rename_min=106, delegation_tokens_issued_min=0, action_http_post_request_min=25, stream_read_close_operations_max=32, stream_read_seek_operations_max=1, op_hflush_max=331, op_xattr_list_max=0, op_xattr_get_map_max=0, action_http_put_request_max=419, action_http_patch_request_max=0, action_http_post_request_max=79, stream_write_close_operations_max=421, action_http_delete_request_max=49, op_mkdirs_max=158, gcs_get_media_request_max=144, op_rename_max=182, stream_read_vectored_operations_max=0, stream_readVectored_range_duration_max=0, op_xattr_get_named_map_max=0, stream_write_operations_max=8, stream_read_operations_max=512, op_xattr_get_named_max=0, op_glob_status_max=0, op_create_non_recursive_max=0, op_get_file_status_max=415, op_open_max=141, delegation_tokens_issued_max=0, gcs_list_file_request_max=138, gcs_metadata_request_max=144, op_create_max=114, op_delete_max=210, op_list_status_max=42, op_hsync_max=0, gcs_list_dir_request_max=37, op_open_mean=18, op_xattr_list_mean=0, op_rename_mean=125, op_xattr_get_map_mean=0, gcs_list_dir_request_mean=19, op_glob_status_mean=0, stream_read_seek_operations_mean=0, gcs_list_file_request_mean=22, stream_write_operations_mean=0, op_hflush_mean=19, gcs_metadata_request_mean=18, op_list_status_mean=20, stream_read_close_operations_mean=0, op_xattr_get_named_map_mean=0, stream_read_vectored_operations_mean=0, op_mkdirs_mean=117, action_http_post_request_mean=43, stream_write_close_operations_mean=209, action_http_put_request_mean=157, action_http_patch_request_mean=0, op_hsync_mean=0, delegation_tokens_issued_mean=0, action_http_delete_request_mean=34, stream_read_operations_mean=0, op_create_mean=80, op_delete_mean=96, op_create_non_recursive_mean=0, stream_readVectored_range_duration_mean=0, op_xattr_get_named_mean=0, gcs_get_media_request_mean=43, op_get_file_status_mean=21, op_delete_duration=1732, op_get_file_status_duration=15291, action_http_put_request_duration=4570, stream_write_operations_duration=98, op_hsync_duration=0, gcs_metadata_request_duration=29157, gcs_get_media_request_duration=36982, gcs_list_file_request_duration=18075, op_list_status_duration=412, op_mkdirs_duration=235, op_open_duration=11565, op_create_duration=1538, op_hflush_duration=2040, gcs_list_dir_request_duration=737, op_glob_status_duration=0, stream_read_operations_duration=59093, action_http_delete_request_duration=971, action_http_post_request_duration=3377, op_rename_duration=2002]
+26/12/06 18:04:04 INFO DataprocSparkPlugin: Shutting down driver plugin. metrics=[action_http_patch_request=0, files_created=19, gcs_api_server_timeout_count=0, op_get_list_status_result_size=180, op_open=631, action_http_delete_request=28, gcs_api_time=94078, gcs_backoff_count=0, gcs_api_client_unauthorized_response_count=0, stream_read_close_operations=631, stream_read_bytes_backwards_on_seek=1824782674, gs_filesystem_create=3, exception_count=2, gcs_exception_count=0, gcs_api_total_request_count=3442, op_create=19, stream_read_vectored_operations=0, gcs_metadata_request=1604, gcs_api_client_bad_request_count=0, action_http_put_request=29, op_create_non_recursive=0, gcs_api_client_gone_response_count=0, gs_filesystem_initialize=2, stream_read_vectored_incoming_ranges=0, stream_write_operations=27553, gcs_list_dir_request=37, stream_read_operations=381332, gcs_api_client_request_timeout_count=0, op_rename=16, op_get_file_status=721, op_glob_status=0, op_exists=24, stream_write_bytes=138081540, op_xattr_list=0, op_get_delegation_token=0, gcs_api_server_unavailable_count=0, directories_created=2, files_delete_rejected=0, stream_read_vectored_combined_ranges=0, op_xattr_get_named=0, gcs_list_file_request=806, op_hsync=0, action_http_get_request=0, stream_read_operations_incomplete=0, op_delete=18, stream_read_bytes=1794395997, gcs_api_client_non_found_response_count=296, op_list_located_status=0, gcs_api_client_requested_range_not_statisfiable_count=0, op_hflush=108, op_list_status=20, stream_read_vectored_read_bytes_discarded=0, op_xattr_get_named_map=0, gcs_api_client_side_error_count=298, op_get_file_checksum=0, gcs_api_server_internal_error_count=0, stream_read_seek_bytes_skipped=6401171089, stream_write_close_operations=18, gcs_get_media_request=849, gcs_connector_time=97859, files_deleted=18, action_http_post_request=77, op_mkdirs=2, gcs_api_client_rate_limit_error_count=0, op_copy_from_local_file=0, gcs_api_server_bad_gateway_count=0, stream_readVectored_range_duration=0, stream_read_seek_backward_operations=811, gcs_api_server_side_error_count=0, stream_read_seek_operations=1628, gcs_get_other_request=12, stream_read_seek_forward_operations=817, gcs_api_client_precondition_failed_response_count=2, op_xattr_get_map=0, delegation_tokens_issued=0, gcs_backoff_time=0, gcs_list_dir_request_min=12, gcs_metadata_request_min=8, op_delete_min=21, op_glob_status_min=0, op_create_non_recursive_min=0, op_hsync_min=0, op_xattr_get_named_min=0, op_xattr_get_named_map_min=0, op_hflush_min=0, op_xattr_list_min=0, action_http_put_request_min=57, op_open_min=9, gcs_list_file_request_min=8, stream_write_close_operations_min=89, op_create_min=35, action_http_delete_request_min=25, op_mkdirs_min=77, op_list_status_min=13, gcs_get_media_request_min=18, stream_readVectored_range_duration_min=0, stream_read_vectored_operations_min=0, stream_read_close_operations_min=0, stream_read_operations_min=0, stream_read_seek_operations_min=0, op_xattr_get_map_min=0, stream_write_operations_min=0, action_http_patch_request_min=0, op_get_file_status_min=8, op_rename_min=106, delegation_tokens_issued_min=0, action_http_post_request_min=25, stream_read_close_operations_max=32, stream_read_seek_operations_max=1, op_hflush_max=331, op_xattr_list_max=0, op_xattr_get_map_max=0, action_http_put_request_max=419, action_http_patch_request_max=0, action_http_post_request_max=79, stream_write_close_operations_max=421, action_http_delete_request_max=49, op_mkdirs_max=158, gcs_get_media_request_max=144, op_rename_max=182, stream_read_vectored_operations_max=0, stream_readVectored_range_duration_max=0, op_xattr_get_named_map_max=0, stream_write_operations_max=8, stream_read_operations_max=512, op_xattr_get_named_max=0, op_glob_status_max=0, op_create_non_recursive_max=0, op_get_file_status_max=415, op_open_max=141, delegation_tokens_issued_max=0, gcs_list_file_request_max=138, gcs_metadata_request_max=144, op_create_max=114, op_delete_max=210, op_list_status_max=42, op_hsync_max=0, gcs_list_dir_request_max=37, op_open_mean=18, op_xattr_list_mean=0, op_rename_mean=125, op_xattr_get_map_mean=0, gcs_list_dir_request_mean=19, op_glob_status_mean=0, stream_read_seek_operations_mean=0, gcs_list_file_request_mean=22, stream_write_operations_mean=0, op_hflush_mean=18, gcs_metadata_request_mean=18, op_list_status_mean=20, stream_read_close_operations_mean=0, op_xattr_get_named_map_mean=0, stream_read_vectored_operations_mean=0, op_mkdirs_mean=117, action_http_post_request_mean=43, stream_write_close_operations_mean=209, action_http_put_request_mean=157, action_http_patch_request_mean=0, op_hsync_mean=0, delegation_tokens_issued_mean=0, action_http_delete_request_mean=34, stream_read_operations_mean=0, op_create_mean=80, op_delete_mean=96, op_create_non_recursive_mean=0, stream_readVectored_range_duration_mean=0, op_xattr_get_named_mean=0, gcs_get_media_request_mean=43, op_get_file_status_mean=21, op_delete_duration=1732, op_get_file_status_duration=15291, action_http_put_request_duration=4570, stream_write_operations_duration=98, op_hsync_duration=0, gcs_metadata_request_duration=29157, gcs_get_media_request_duration=36982, gcs_list_file_request_duration=18075, op_list_status_duration=412, op_mkdirs_duration=235, op_open_duration=11565, op_create_duration=1538, op_hflush_duration=2040, gcs_list_dir_request_duration=737, op_glob_status_duration=0, stream_read_operations_duration=59093, action_http_delete_request_duration=971, action_http_post_request_duration=3377, op_rename_duration=2002]
+Job [6ee849d9988e4f5f8cbeed2964f0f103] finished successfully.
+done: true
+driverControlFilesUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/6ee849d9988e4f5f8cbeed2964f0f103/
+driverOutputResourceUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/6ee849d9988e4f5f8cbeed2964f0f103/driveroutput
+jobUuid: c7e25418-4dc0-3f4c-8306-3dc377ff4734
+labels:
+  app: pagerank
+  workers: '2'
+placement:
+  clusterName: pagerank-prep
+  clusterUuid: 0756447c-fe66-4b9b-95bf-51c42037bc37
+pysparkJob:
+  args:
+  - sample
+  - --base
+  - gs://soy-tower-516711-f6-pagerank/parquet
+  - --fraction
+  - '0.1'
+  - --seed
+  - '42'
+  - --partitions
+  - '16'
+  mainPythonFileUri: gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/prepare_data.py
+  properties:
+    spark.driver.memory: 8g
+    spark.dynamicAllocation.enabled: 'false'
+    spark.executor.cores: '4'
+    spark.executor.instances: '2'
+    spark.executor.memory: 8g
+    spark.executor.memoryOverhead: 2g
+    spark.scheduler.maxRegisteredResourcesWaitingTime: 300s
+    spark.scheduler.minRegisteredResourcesRatio: '1.0'
+    spark.sql.adaptive.enabled: 'false'
+    spark.sql.autoBroadcastJoinThreshold: '-1'
+    spark.sql.shuffle.partitions: '16'
+  pythonFileUris:
+  - gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/src.zip
+reference:
+  jobId: 6ee849d9988e4f5f8cbeed2964f0f103
+  projectId: soy-tower-516711-f6
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T18:04:05.046435Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T18:02:32.730246Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T18:02:32.805593Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T18:02:33.077297Z'

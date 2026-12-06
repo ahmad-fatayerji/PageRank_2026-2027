@@ -54,23 +54,34 @@ to_mb() {
 
 load_env() {
   local env_file="${DATAPROC_ENV:-$ROOT/scripts/dataproc_env.sh}"
+  # These settings given on the command line win over the env file, so a fresh clone can run
+  # with no file at all:  PROJECT_ID=my-project BONUS_2008=1 bash scripts/dataproc_all.sh
+  local cli_vars=(PROJECT_ID BUCKET REGION ZONE BONUS_2008 DATA_SOURCE) v
+  local -A cli=()
+  for v in "${cli_vars[@]}"; do [[ -n "${!v+x}" ]] && cli[$v]="${!v}"; done
   if [[ -f "$env_file" ]]; then
     # shellcheck source=/dev/null
     source "$env_file"
-  elif is_dry; then
-    warn "$env_file not found; DRY_RUN uses scripts/dataproc_env.sh.example"
+  elif [[ -n "${cli[PROJECT_ID]:-}" ]] || is_dry; then
+    log "$env_file not found: using the scripts/dataproc_env.sh.example defaults"
     # shellcheck source=scripts/dataproc_env.sh.example
     source "$ROOT/scripts/dataproc_env.sh.example"
+    [[ -n "${cli[PROJECT_ID]:-}" && -z "${cli[BUCKET]:-}" ]] && cli[BUCKET]="${cli[PROJECT_ID]}-pagerank"
   else
-    die "$env_file not found: cp scripts/dataproc_env.sh.example scripts/dataproc_env.sh and edit it"
+    die "no settings: run with PROJECT_ID=<your-project> (bucket <project>-pagerank), or cp scripts/dataproc_env.sh.example scripts/dataproc_env.sh and edit it"
+  fi
+  for v in "${!cli[@]}"; do printf -v "$v" '%s' "${cli[$v]}"; done
+  if [[ "$PROJECT_ID" == my-gcp-project-id ]] && ! is_dry; then
+    die "PROJECT_ID is still the example value: run with PROJECT_ID=<your-project> or edit $env_file"
   fi
 
   : "${PROJECT_ID:?set PROJECT_ID in the env file}" "${BUCKET:?set BUCKET in the env file}"
   : "${REGION:=europe-west1}" "${ZONE:=}" "${IMAGE_VERSION:=2.2-debian12}"
   : "${MASTER_MACHINE_TYPE:=n2-standard-4}" "${WORKER_MACHINE_TYPE:=n2-standard-4}"
   : "${MASTER_VCPUS:=4}" "${WORKER_VCPUS:=4}" "${MAX_VCPUS:=32}"
-  : "${MASTER_BOOT_DISK_TYPE:=pd-balanced}" "${MASTER_BOOT_DISK_GB:=100}"
-  : "${WORKER_BOOT_DISK_TYPE:=pd-balanced}" "${WORKER_BOOT_DISK_GB:=100}"
+  : "${MASTER_BOOT_DISK_TYPE:=pd-balanced}" "${MASTER_BOOT_DISK_GB:=64}"
+  : "${WORKER_BOOT_DISK_TYPE:=pd-balanced}" "${WORKER_BOOT_DISK_GB:=64}"
+  : "${MIN_CPU_PLATFORM=Intel Ice Lake}"
   : "${CLUSTER_PREFIX:=pagerank}" "${MAX_IDLE:=30m}" "${MAX_AGE:=4h}" "${YARN_NM_MEMORY_MB:=12288}"
   : "${EXECUTORS_PER_WORKER:=1}" "${EXECUTOR_CORES:=4}" "${EXECUTOR_MEMORY:=8g}"
   : "${EXECUTOR_MEMORY_OVERHEAD:=2g}" "${DRIVER_MEMORY:=8g}" "${PARTITIONS_PER_CORE:=3}"
@@ -97,8 +108,28 @@ load_env() {
   GC=(gcloud --project="$PROJECT_ID")
 }
 
+# Windows/Git Bash: find a winget/installer gcloud that is not on PATH yet, and make its sh
+# wrapper use the bundled Python. Otherwise it picks MSYS2's python3, which cannot read the
+# C:\ paths and crashes with "LayoutException: ... lib/surface does not exist".
+setup_gcloud_windows() {
+  command -v cygpath >/dev/null 2>&1 || return 0
+  local sdk="" cand
+  for cand in "${LOCALAPPDATA:+$(cygpath -u "$LOCALAPPDATA")/Google/Cloud SDK/google-cloud-sdk}" \
+              "/c/Program Files (x86)/Google/Cloud SDK/google-cloud-sdk" \
+              "/c/Program Files/Google/Cloud SDK/google-cloud-sdk"; do
+    [[ -n "$cand" && -x "$cand/bin/gcloud" ]] && { sdk="$cand"; break; }
+  done
+  [[ -n "$sdk" && -x "$sdk/platform/bundledpython/python.exe" ]] || return 0
+  # Call the bundled Python like gcloud.cmd does. The script path must be D:/... form, since
+  # MSYS_NO_PATHCONV=1 (set above for gs:// URIs) stops Git Bash from converting it.
+  GCLOUD_PYTHON="$sdk/platform/bundledpython/python.exe"
+  GCLOUD_PY="$(cygpath -m "$sdk/lib/gcloud.py")"
+  gcloud() { "$GCLOUD_PYTHON" "$GCLOUD_PY" "$@"; }
+}
+
 require_gcloud() {
   is_dry && return 0
+  setup_gcloud_windows
   command -v gcloud >/dev/null 2>&1 || die "gcloud not found: install the Google Cloud SDK (docs/cloud.md)"
 }
 
@@ -176,12 +207,29 @@ cluster_properties() {
   echo "${props[*]}"
 }
 
-# create_cluster NAME WORKERS
+# Pre-flight: the pinned CPU platform must exist in the zone, otherwise cluster creation fails
+# after a few minutes (or, without a zone, Dataproc could pick one that lacks it).
+check_cpu_platform() {
+  [[ -n "$MIN_CPU_PLATFORM" ]] || return 0
+  is_dry && return 0
+  [[ -n "$ZONE" ]] || die "MIN_CPU_PLATFORM='$MIN_CPU_PLATFORM' needs an explicit ZONE (same zone for every config)"
+  local platforms
+  platforms="$("${GC[@]}" compute zones describe "$ZONE" --format='value(availableCpuPlatforms)')"
+  [[ ";$platforms;" == *";$MIN_CPU_PLATFORM;"* ]]     || die "zone $ZONE does not offer '$MIN_CPU_PLATFORM' (available: ${platforms//;/, }); pick another ZONE"
+}
+
+# create_cluster NAME WORKERS [EXTRA gcloud ARGS...]
 create_cluster() {
-  local name="$1" w="$2" zone_args=()
+  local name="$1" w="$2" zone_args=() cpu_args=()
+  shift 2
   [[ -n "$ZONE" ]] && zone_args=(--zone="$ZONE")
+  # Same CPU generation on every VM of every config: N2 may otherwise mix Cascade Lake and
+  # Ice Lake. Ice Lake is the newest N2 platform, so "min" pins it exactly.
+  check_cpu_platform
+  [[ -n "$MIN_CPU_PLATFORM" ]] && cpu_args=(--master-min-cpu-platform="$MIN_CPU_PLATFORM"
+                                            --worker-min-cpu-platform="$MIN_CPU_PLATFORM")
   run "${GC[@]}" dataproc clusters create "$name" \
-    --region="$REGION" "${zone_args[@]}" \
+    --region="$REGION" "${zone_args[@]}" "${cpu_args[@]}" \
     --image-version="$IMAGE_VERSION" \
     --master-machine-type="$MASTER_MACHINE_TYPE" \
     --master-boot-disk-type="$MASTER_BOOT_DISK_TYPE" --master-boot-disk-size="${MASTER_BOOT_DISK_GB}GB" \
@@ -193,13 +241,58 @@ create_cluster() {
     --enable-component-gateway \
     --max-idle="$MAX_IDLE" --max-age="$MAX_AGE" \
     --properties="$(cluster_properties)" \
-    --labels="app=pagerank,workers=$w"
+    --labels="app=pagerank,workers=$w"     "$@"
 }
 
 # Rule 11 evidence: machine type and CPU platform of every VM of the cluster.
 record_platform() {
   local name="$1" out="$2"
   run_logged "$out" "${GC[@]}" compute instances list     --filter="labels.goog-dataproc-cluster-name=$name"     --format="csv(name,machineType.basename(),cpuPlatform,zone.basename())"     || warn "could not record the CPU platform of $name"
+}
+
+# record_specs NAME DIR STAMP: full hardware record of the cluster (rule 11), then a hard
+# check that every VM is identical. Writes DIR/specs_STAMP.{csv,md} and the Dataproc config.
+record_specs() {
+  local name="$1" dir="$2" stamp="$3"
+  local vms="$dir/specs_$stamp.csv" md="$dir/specs_$stamp.md"
+  run_logged "$dir/cluster_config_$stamp.yaml" "${GC[@]}" dataproc clusters describe "$name" \
+    --region="$REGION" --format=yaml || warn "could not save the cluster config of $name"
+  is_dry && { log "(dry run) would record and check the VM specs of $name"; return 0; }
+  # One row per VM: the boot disk has the VM's name; vCPU/RAM come from the machine type.
+  local inst disks mt
+  inst="$("${GC[@]}" compute instances list --filter="labels.goog-dataproc-cluster-name=$name" \
+    --format="csv[no-heading](name,machineType.basename(),cpuPlatform,zone.basename())")"
+  disks="$("${GC[@]}" compute disks list --filter="name~^$name-" \
+    --format="csv[no-heading](name,type.basename(),sizeGb)")"
+  mt="$("${GC[@]}" compute machine-types describe "$WORKER_MACHINE_TYPE" --zone="${ZONE:-${REGION}-b}" \
+    --format="csv[no-heading](guestCpus,memoryMb)")"
+  [[ -n "$inst" ]] || die "no VMs found for cluster $name"
+  {
+    echo "vm,role,machine_type,vcpu,memory_gb,cpu_platform,disk_type,disk_gb,zone,image"
+    local vm mtype plat zone role dline
+    while IFS=, read -r vm mtype plat zone; do
+      [[ "$vm" == *-m ]] && role=master || role=worker
+      dline="$(awk -F, -v v="$vm" '$1 == v {print $2 "," $3}' <<<"$disks")"
+      echo "$vm,$role,$mtype,${mt%%,*},$(( ${mt##*,} / 1024 )),$plat,${dline:-?,?},$zone,$IMAGE_VERSION"
+    done <<<"$inst"
+  } > "$vms"
+  {
+    echo "# Hardware of cluster \`$name\` ($stamp)"
+    echo
+    echo "| VM | Role | Machine type | vCPU | RAM (GB) | CPU platform | Disk | Disk (GB) | Zone | Image |"
+    echo "|---|---|---|---:|---:|---|---|---:|---|---|"
+    tail -n +2 "$vms" | awk -F, '{printf "| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10}'
+  } > "$md"
+  cat "$md" >&2
+  # Identical hardware on every VM: machine type, CPU platform, disk type and size.
+  local variants
+  variants="$(tail -n +2 "$vms" | cut -d, -f3,6,7,8 | sort -u)"
+  [[ "$(wc -l <<<"$variants")" == 1 ]] \
+    || die "VMs of $name are not identical (machine,cpu,disk,size):"$'\n'"$variants"
+  if [[ -n "$MIN_CPU_PLATFORM" ]] && [[ "$(cut -d, -f2 <<<"$variants")" != "$MIN_CPU_PLATFORM" ]]; then
+    die "$name runs on $(cut -d, -f2 <<<"$variants"), expected $MIN_CPU_PLATFORM"
+  fi
+  log "specs OK: every VM of $name is $variants"
 }
 
 delete_cluster() {

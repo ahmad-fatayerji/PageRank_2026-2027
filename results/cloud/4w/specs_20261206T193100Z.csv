@@ -1,0 +1,6 @@
+vm,role,machine_type,vcpu,memory_gb,cpu_platform,disk_type,disk_gb,zone,image
+pagerank-4w-m,master,n2-standard-4,4,16,Intel Ice Lake,pd-balanced,64,europe-west1-b,2.2-debian12
+pagerank-4w-w-0,worker,n2-standard-4,4,16,Intel Ice Lake,pd-balanced,64,europe-west1-b,2.2-debian12
+pagerank-4w-w-1,worker,n2-standard-4,4,16,Intel Ice Lake,pd-balanced,64,europe-west1-b,2.2-debian12
+pagerank-4w-w-2,worker,n2-standard-4,4,16,Intel Ice Lake,pd-balanced,64,europe-west1-b,2.2-debian12
+pagerank-4w-w-3,worker,n2-standard-4,4,16,Intel Ice Lake,pd-balanced,64,europe-west1-b,2.2-debian12

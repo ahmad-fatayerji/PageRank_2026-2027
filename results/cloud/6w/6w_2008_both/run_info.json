@@ -1,0 +1,67 @@
+{
+  "run_id": "20261206-201643-31aeb0",
+  "timestamp": "2026-12-06T20:16:43Z",
+  "label": "6w_2008_both",
+  "input": "gs://soy-tower-516711-f6-pagerank/parquet/2008/links",
+  "titles": "gs://soy-tower-516711-f6-pagerank/parquet/2008/titles",
+  "mode": "both",
+  "iters": 20,
+  "partitions": 72,
+  "source": 67453,
+  "master": "yarn",
+  "spark_version": "3.5.3",
+  "nodes": 6,
+  "executors": 6,
+  "cores_total": 24,
+  "N": 3676126,
+  "links": 50270571,
+  "prep_s": 22.07,
+  "analysis_s": 4.843,
+  "modes": {
+    "pr": {
+      "init_s": 0.869,
+      "iter_total_s": 64.382,
+      "max_abs_sum_err": 8.962830477798889e-13
+    },
+    "ppr": {
+      "init_s": 0.698,
+      "iter_total_s": 57.68,
+      "max_abs_sum_err": 6.8833827526759706e-15
+    }
+  },
+  "tau": {
+    "spec": "1/N",
+    "value": 2.7202549640572714e-07,
+    "kept": 239430,
+    "n_reach": 2253750,
+    "reason": "smallest tau on the grid 1/N, 10/N, 100/N, 1000/N whose ratio top-20 shares 20/20 pages with the top-20 at tau = 10/N (stability threshold 15)"
+  },
+  "plans": {
+    "pr": {
+      "exchanges": 1,
+      "exchange": "hashpartitioning(dst#1, 72), ENSURE_REQUIREMENTS, [plan_id=426]",
+      "file": "plan_iteration_pr.txt"
+    },
+    "ppr": {
+      "exchanges": 1,
+      "exchange": "hashpartitioning(dst#1, 72), ENSURE_REQUIREMENTS, [plan_id=2994]",
+      "file": "plan_iteration_ppr.txt"
+    }
+  },
+  "files": [
+    "top20_pr.csv",
+    "top20_pr.md",
+    "top20_ppr.csv",
+    "top20_ppr.md",
+    "top20_ratio.csv",
+    "top20_ratio.md",
+    "ratio_sensitivity.md"
+  ],
+  "timings": "gs://soy-tower-516711-f6-pagerank/results/6w/6w_2008_both/timings.csv",
+  "out": "gs://soy-tower-516711-f6-pagerank/results/6w/6w_2008_both",
+  "spark_conf": {
+    "spark.sql.adaptive.enabled": "false",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.shuffle.partitions": "72"
+  }
+}

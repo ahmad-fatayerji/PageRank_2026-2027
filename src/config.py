@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import os
 
-from pyspark import SparkConf
 from pyspark.sql import SparkSession
 
 DEFAULT_MASTER = "local[*]"
@@ -27,21 +26,39 @@ def required_confs(num_partitions: int) -> dict[str, str]:
     return {**REQUIRED_CONFS, "spark.sql.shuffle.partitions": str(int(num_partitions))}
 
 
+def resolve_master(master: str | None = None, environ=None) -> str | None:
+    """The master URL to force on the builder, or None to keep the one spark-submit chose.
+
+    Order: explicit argument, then env SPARK_MASTER, then, when the driver was started by
+    spark-submit (it sets PYSPARK_GATEWAY_PORT for the Python process), None so that
+    ``--master`` / spark-defaults (yarn on Dataproc) win; otherwise ``local[*]`` for a plain
+    ``python ...`` run. ``SparkConf().contains("spark.master")`` cannot be used for this: before
+    the JVM gateway exists, PySpark's SparkConf only sees settings made in Python, so it always
+    reported False and forced local[*] on Dataproc.
+    """
+    env = os.environ if environ is None else environ
+    if master:
+        return master
+    if env.get("SPARK_MASTER"):
+        return env["SPARK_MASTER"]
+    if env.get("PYSPARK_GATEWAY_PORT"):
+        return None
+    return DEFAULT_MASTER
+
+
 def get_spark(app_name: str, num_partitions: int, master: str | None = None,
               extra_conf: dict[str, str] | None = None) -> SparkSession:
     """Build (or reuse) a SparkSession with the mandatory settings applied.
 
-    master: explicit master URL; defaults to env SPARK_MASTER, else the master already set by
-        ``spark-submit --master`` (e.g. yarn on Dataproc), else ``local[*]``.
+    master: explicit master URL; see resolve_master for the defaults (env SPARK_MASTER, the
+        master chosen by spark-submit, else ``local[*]``).
     extra_conf: additional settings; they can never override the mandatory ones.
     """
-    master = master or os.environ.get("SPARK_MASTER")
-    if master is None and not SparkConf().contains("spark.master"):
-        master = DEFAULT_MASTER          # plain `python ...`: no spark-submit master to keep
+    master = resolve_master(master)
     confs = {**(extra_conf or {}), **required_confs(num_partitions)}
 
     builder = SparkSession.builder.appName(app_name)
-    if master is not None:               # never override spark-submit's --master with local[*]
+    if master is not None:               # None: keep spark-submit's --master (e.g. yarn)
         builder = builder.master(master)
     for key, value in confs.items():
         builder = builder.config(key, value)
