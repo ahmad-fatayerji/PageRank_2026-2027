@@ -74,7 +74,11 @@ package_code
 assert_no_cluster
 trap cleanup EXIT INT TERM
 log "creating $CLUSTER ($W workers, $(cluster_vcpus "$W") vCPU)"
-create_cluster "$CLUSTER" "$W"
+# Image 2.2 gives VMs internal IPs only ("Network is unreachable" to Zenodo); the fetch step
+# needs the internet, so only the prep cluster gets external IPs. The 2/4/6 clusters only use GCS.
+net_args=()
+[[ "$DATA_SOURCE" == cluster ]] && net_args=(--public-ip-address)
+create_cluster "$CLUSTER" "$W" "${net_args[@]}"
 record_specs "$CLUSTER" "$LOCAL_RESULTS/prep" "$(date -u +%Y%m%dT%H%M%SZ)"   # same hardware as the 2/4/6 clusters
 for s in "${steps[@]}"; do
   log "== prepare: $s"

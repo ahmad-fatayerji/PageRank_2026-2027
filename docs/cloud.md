@@ -108,8 +108,7 @@ cheap check that the cloud conversion is identical to the local one.
      Newer organisations no longer give that account Editor automatically. If your account is
      not allowed to change IAM, ask the project owner to run this step.
    - Clusters use the `default` VPC network. It must exist and must keep its
-     `default-allow-internal` firewall rule. The nodes get external IPs, which the Zenodo fetch
-     needs.
+     `default-allow-internal` firewall rule. Image 2.2 gives VMs internal IPs only, so only the prep cluster is created with `--public-ip-address` (the Zenodo fetch needs the internet; the first attempt failed with "Network is unreachable").
 
 ### Quotas
 

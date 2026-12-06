@@ -197,9 +197,10 @@ cluster_properties() {
   echo "${props[*]}"
 }
 
-# create_cluster NAME WORKERS
+# create_cluster NAME WORKERS [EXTRA gcloud ARGS...]
 create_cluster() {
   local name="$1" w="$2" zone_args=() cpu_args=()
+  shift 2
   [[ -n "$ZONE" ]] && zone_args=(--zone="$ZONE")
   # Same CPU generation on every VM of every config: N2 may otherwise mix Cascade Lake and
   # Ice Lake. Ice Lake is the newest N2 platform, so "min" pins it exactly.
@@ -218,7 +219,7 @@ create_cluster() {
     --enable-component-gateway \
     --max-idle="$MAX_IDLE" --max-age="$MAX_AGE" \
     --properties="$(cluster_properties)" \
-    --labels="app=pagerank,workers=$w"
+    --labels="app=pagerank,workers=$w"     "$@"
 }
 
 # Rule 11 evidence: machine type and CPU platform of every VM of the cluster.
