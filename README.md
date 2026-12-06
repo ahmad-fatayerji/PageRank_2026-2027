@@ -252,7 +252,7 @@ The assignment asks for **data preparation** (read Parquet, split, partition and
 
 The cloud runs are **prepared but not executed yet**: scripts in `scripts/dataproc_*.sh`, runbook in [`docs/cloud.md`](docs/cloud.md). The design:
 
-- **Machines:** an `n2-standard-4` master (4 vCPU, 16 GB) plus 2, 4 or 6 **identical** `n2-standard-4` workers, with a 100 GB pd-balanced disk each. The largest cluster uses 28 vCPU, master included, which is within the 32-vCPU cap.
+- **Machines:** an `n2-standard-4` master (4 vCPU, 16 GB) plus 2, 4 or 6 **identical** `n2-standard-4` workers, with a 64 GB pd-balanced disk each. The largest cluster uses 28 vCPU, master included, which is within the 32-vCPU cap.
 - **Executors are pinned:** 1 executor per worker with 4 cores, 8g heap and 2g overhead; dynamic allocation is off. The script checks the executor count after each job.
 - **n = 3 × executor cores** (24 / 48 / 72), with `spark.sql.shuffle.partitions = n`. AQE and auto-broadcast are off.
 - **Preparation is timed per mode.** PR and PPR run as **separate jobs** on the full 2018 graph (`prep_shared=False`), so each mode has its own preparation time.

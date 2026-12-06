@@ -16,7 +16,7 @@ which prints the `gcloud` commands without running them, so you can review a who
 | Machine type | `n2-standard-4` (4 vCPU, 16 GB) for the master and every worker | All three configs use identical hardware per node. N2 gives more consistent performance than E2, though it can still land on different Intel generations, so `dataproc_run.sh` records the CPU platform of every VM in `results/cloud/<N>w/cpu_platform_*.csv`. E2 is cheaper, but its VMs can land on different CPU platforms from run to run. You can switch with `WORKER_MACHINE_TYPE`. |
 | Workers | Primary, non-preemptible only (`--num-secondary-workers=0`) | `localCheckpoint` keeps the blocks on the executors. If an executor is lost, the lineage is gone and the job aborts. |
 | Image | `2.2-debian12`: Spark 3.5.x, Java 11, Python 3.11 **(verify)** | Same Spark minor version as the local Spark 3.5.10. Each run records the exact `spark.version` in `run_info.json` and in the plan header. |
-| Disks | 100 GB `pd-balanced` on every node | Identical across configs. `pd-standard` throughput scales with size and would make shuffles slow. |
+| Disks | 64 GB `pd-balanced` on every node | Identical across configs. 64 GB because the project's `SSD_TOTAL_GB` quota is 500 GB (7 × 64 = 448); pd-balanced throughput does not depend on size. `pd-standard` throughput scales with size and would make shuffles slow. |
 | Executors | Pinned. Dynamic allocation off; 1 executor per worker with 4 cores, 8g heap and 2g overhead; `spark.executor.instances = workers` | A fixed layout makes the 2/4/6 timings comparable. YARN gets 12 GB per worker (`yarn.nodemanager.resource.memory-mb`). 8g + 2g + 1g for the YARN application master fits. The job waits for every executor before it starts (`minRegisteredResourcesRatio=1.0`). After each job, the script checks `executors` and `cores_total` in `run_info.json` and aborts if YARN started fewer executors. |
 | Partitions | `n = 3 × executor cores` = 24, 48 or 72 | Two to three tasks per core. `spark.sql.shuffle.partitions = n`, the same value as the repartition count. |
 | Spark settings | AQE off, auto-broadcast `-1`, `shuffle.partitions = n` | `get_spark` enforces these. They are also passed as job properties and cluster defaults, so they are visible in the Dataproc console. |
@@ -121,7 +121,7 @@ cheap check that the cloud conversion is identical to the local one.
 | `N2_CPUS` (N2 machine family) | region | 28 |
 | `CPUS_ALL_REGIONS` | global | 28 |
 | `INSTANCES`, `IN_USE_ADDRESSES` | region | 7 |
-| `SSD_TOTAL_GB` (pd-balanced counts as SSD) | region | 700 |
+| `SSD_TOTAL_GB` (pd-balanced counts as SSD) | region | 448 |
 
 New projects often start below these values **(verify)**. To raise a quota, go to Console →
 IAM & Admin → Quotas & system limits, filter on the metric and the region, and use "Edit

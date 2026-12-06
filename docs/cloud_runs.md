@@ -13,8 +13,8 @@ workers, and so the executor count and n, changes.
 |---|---|
 | Region / zone | `europe-west1` / `europe-west1-b` |
 | Image | `2.2-debian12` (Spark version recorded in each `run_info.json`) |
-| Master | `n2-standard-4` (4 vCPU, 16 GB), 100 GB pd-balanced |
-| Each worker | `n2-standard-4` (4 vCPU, 16 GB), 100 GB pd-balanced, primary (no spot/preemptible) |
+| Master | `n2-standard-4` (4 vCPU, 16 GB), 64 GB pd-balanced |
+| Each worker | `n2-standard-4` (4 vCPU, 16 GB), 64 GB pd-balanced, primary (no spot/preemptible) |
 | YARN memory per worker | 12288 MB |
 | Executors | 1 per worker, 4 cores, 8g heap + 2g overhead, dynamic allocation off |
 | Driver | 8g, on the master |
