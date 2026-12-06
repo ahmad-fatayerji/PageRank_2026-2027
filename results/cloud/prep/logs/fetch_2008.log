@@ -1,0 +1,57 @@
+Job [66eafa905d6243b2876af13e09aa046d] submitted.
+Waiting for job output...
+[1/3] https://zenodo.org/api/records/2539424/files/enwiki.wikilink_graph.2008-03-01.csv.gz/content -> gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2008-03-01.csv.gz
+Copying file://- to gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2008-03-01.csv.gz
+  
+.................................................................................................................................................................  0.27 GB, 8 MB/s
+..........................................................................................  0.54 GB, 11 MB/s
+................................
+
+Average throughput: 17.5MiB/s
+OK gs://soy-tower-516711-f6-pagerank/raw/enwiki.wikilink_graph.2008-03-01.csv.gz md5=5d9b662ba291c7ade65eeb939968928d bytes=643111066 in 58s
+Job [66eafa905d6243b2876af13e09aa046d] finished successfully.
+done: true
+driverControlFilesUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/66eafa905d6243b2876af13e09aa046d/
+driverOutputResourceUri: gs://soy-tower-516711-f6-pagerank/google-cloud-dataproc-metainfo/0756447c-fe66-4b9b-95bf-51c42037bc37/jobs/66eafa905d6243b2876af13e09aa046d/driveroutput
+jobUuid: bc2c2870-e184-3bda-85df-aa5f897405fa
+labels:
+  app: pagerank
+  workers: '2'
+placement:
+  clusterName: pagerank-prep
+  clusterUuid: 0756447c-fe66-4b9b-95bf-51c42037bc37
+pysparkJob:
+  args:
+  - --year
+  - '2008'
+  - --dest
+  - gs://soy-tower-516711-f6-pagerank/raw
+  mainPythonFileUri: gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/dataproc_fetch.py
+  properties:
+    spark.driver.memory: 8g
+    spark.dynamicAllocation.enabled: 'false'
+    spark.executor.cores: '4'
+    spark.executor.instances: '2'
+    spark.executor.memory: 8g
+    spark.executor.memoryOverhead: 2g
+    spark.scheduler.maxRegisteredResourcesWaitingTime: 300s
+    spark.scheduler.minRegisteredResourcesRatio: '1.0'
+    spark.sql.adaptive.enabled: 'false'
+    spark.sql.autoBroadcastJoinThreshold: '-1'
+    spark.sql.shuffle.partitions: '64'
+  pythonFileUris:
+  - gs://soy-tower-516711-f6-pagerank/code/38767fd2173a/src.zip
+reference:
+  jobId: 66eafa905d6243b2876af13e09aa046d
+  projectId: soy-tower-516711-f6
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T18:05:17.701854Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T18:04:14.288076Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T18:04:14.358798Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T18:04:14.607581Z'
