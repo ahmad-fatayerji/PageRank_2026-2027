@@ -1,6 +1,6 @@
 # PageRank and Personalized PageRank from Nantes on Wikipedia (PySpark DataFrames)
 
-- **Group:** TODO — add names
+- **Group:** Ahmad Fatayerji, Ziad Ijja, Mohammad Nour Ali
 - **Source code:** https://github.com/ahmad-fatayerji/PageRank_2026-2027
 - **Course:** Large Scale Data Management 2026-2027 (P. Molli)
 
