@@ -62,6 +62,13 @@ cheap check that the cloud conversion is identical to the local one.
    gcloud --version
    type gcloud      # should be .../google-cloud-sdk/bin/gcloud (the sh wrapper), not gcloud.cmd
    ```
+   In Git Bash, the `gcloud` sh wrapper may pick MSYS2's `python3` and crash with
+   `LayoutException: ... lib/surface does not exist`. The scripts avoid this: when they find
+   the SDK under `%LOCALAPPDATA%` or Program Files, they call its bundled Python directly
+   (`setup_gcloud_windows` in `scripts/dataproc_common.sh`). For interactive use, export
+   `CLOUDSDK_PYTHON=".../google-cloud-sdk/platform/bundledpython/python.exe"` or use PowerShell.
+   Record every real run in [`cloud_runs.md`](cloud_runs.md).
+
    The scripts run in Git Bash. They set `MSYS_NO_PATHCONV=1` and convert local paths to the
    `D:/...` form for gcloud. If `type gcloud` only finds `gcloud.cmd`, cmd.exe may mangle
    arguments that contain `( ) , ^ *`. In that case, run the scripts from Cloud Shell or WSL
